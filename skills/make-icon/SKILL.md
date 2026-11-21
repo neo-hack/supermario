@@ -1,12 +1,12 @@
 ---
 name: make-icon
-description: Use when an app icon request is visually ambiguous or calls for minimalist symbols, tactile mascots, hand-drawn ink objects, translucent card layers, modular toy bricks, or classic skeuomorphic objects.
+description: Use for mascot logos and app icons with an ambiguous style or a request for flat black-and-white mascots, minimalist symbols, tactile mascots, hand-drawn ink objects, translucent card layers, modular toy bricks, or skeuomorphic objects.
 disable-model-invocation: true
 ---
 
 # Make Icon
 
-Choose one route. Hand-drawn ink objects use the local reference directly; other requests select exactly one downstream skill. Do not blend full rule sets.
+Choose one route. A local route uses its own reference directly. A delegated route uses exactly one downstream skill.
 
 **DOWNSTREAM SKILLS:**
 
@@ -19,6 +19,7 @@ If the selected skill is unavailable, tell the user which repository is required
 
 | Observable request signal | Select |
 |---|---|
+| Flat black-and-white mascot (such as a white silhouette or bold white contour on black), or the Recent Mascot Logo Collection reference | [Flat black-and-white mascot](references/flat-monochrome-mascot.md), directly |
 | Thick, imperfect ink contours; plain light ground; a recognizable object simplified with a few curved divisions | [Hand-drawn ink object](references/hand-drawn-ink-object.md), directly |
 | Paper clay, cut paper, paper fiber, handmade tactility, shallow relief, soft contact shadows | `pebble-logo` |
 | App-icon family, pose-aware face, side/profile crop, several crop modes | `pebble-logo` |
@@ -30,10 +31,11 @@ Generic words such as *cute*, *rounded*, *mascot*, *avatar*, and *app icon* do n
 When signals conflict, identify which requested property defines the visual identity:
 
 - Explicit tactile material usually selects `pebble-logo`; pass simplicity and small-size legibility as constraints.
+- Explicit flat black-and-white mascot styling selects the local monochrome route ahead of generic brand-symbol cues.
 - Explicit near-flat brand-symbol treatment usually selects `ip-as-logo`; do not add a clay rendering merely because the user also says “soft.”
-- If both are explicit and neither is clearly secondary, ask the choice question below.
+- If tactile material and flat graphic treatment are both explicit and neither is clearly secondary, ask which should define the result.
 
-For the hand-drawn ink route, read its reference and generate directly; it intentionally replaces mascot anatomy, corner-emergence, and filled-shape rules. Otherwise load and follow only the selected downstream skill. Preserve the user's subject, palette, quantity, crop, and platform requirements.
+Read the selected local reference or downstream skill and execute it. Preserve the user's subject, palette, quantity, crop, and platform requirements.
 
 ## Optional Style References
 
@@ -64,7 +66,7 @@ If the request concerns the current product, inspect read-only product context f
 
 ## Handoff Contract
 
-State the selected direction in one short sentence, then execute it. If the user names either downstream skill or the hand-drawn ink reference, route there without asking unless the request is internally contradictory.
+State the selected direction in one short sentence, then execute it. If the user names a route, use it without asking unless the request is internally contradictory.
 
 ## Common Mistakes
 
