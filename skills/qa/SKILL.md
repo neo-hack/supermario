@@ -67,35 +67,6 @@ Then read the mode-specific reference:
 | No qa.md | `references/free-exploration.md` |
 | Scenarios leave uncovered interactive elements | `references/free-exploration.md` |
 
-## Mode Routing
-
-```mermaid
-flowchart TD
-    start["User request with URL"] --> shared["Read shared references"]
-    shared --> scopeCheck{"Scope requested?"}
-    scopeCheck -->|Yes| scope["Resolve scope with references/scope-resolution.md"]
-    scopeCheck -->|No| modeCheck{"Mode input"}
-    scope --> modeCheck
-
-    modeCheck -->|--init| init["Init QA: generate qa.md from tests, stories, and source"]
-    init --> caseVerify["Case verification: run generated scenarios"]
-
-    modeCheck -->|qa.md exists or provided| caseVerify
-    modeCheck -->|No qa.md| free["Free exploration: aggressive fault-seeking coverage loop"]
-
-    caseVerify --> uncovered{"Uncovered elements or behavior cases?"}
-    uncovered -->|Yes| free
-    uncovered -->|No| score["Score, report, baseline"]
-
-    free --> converge{"Coverage loop converged?"}
-    converge -->|No| free
-    converge -->|Yes| score
-
-    score --> cleanup["Verify HTML, stop recording, close browser"]
-```
-
-Scope changes where QA explores; it does not change the selected mode. Multi-page exploration stays disabled unless the user explicitly requests multi-page or same-origin following.
-
 ## Mode Contract
 
 - Free exploration is aggressive fault-seeking QA by default.
@@ -110,9 +81,8 @@ Scope changes where QA explores; it does not change the selected mode. Multi-pag
 
 ## Scope Detection
 
-Detect scope before executing any mode. Read `references/scope-resolution.md` when the request describes a component, section, panel, modal, dialog, card, form, chart, table, or says `only`, `focus`, `scope`, `component`, `section`, `panel`, `modal`, `dialog`, `card`, or `form`.
-
-If a scope is resolved, execute the selected mode inside that resolved scope. Scope changes where QA explores; it does not change whether the mode is free exploration, case verification, or init QA.
+Detect scope before executing any mode. When the request focuses on part of the page, use
+`references/scope-resolution.md`. Keep the selected mode within the resolved scope.
 
 Use `templates/qa-report-template.md` and `templates/qa-report-template.html` for final artifacts. The HTML template is the only allowed report shell. Do not hand-write a replacement `report.html`; fill or extend the template instead. If the template cannot represent a required report feature, update the template first, then generate the report from it.
 
@@ -123,11 +93,7 @@ Use `templates/qa-report-template.md` and `templates/qa-report-template.html` fo
 3. Detect mode: `--init` generates qa.md then verifies it; provided/existing qa.md runs case verification; otherwise run free exploration.
 4. Start recording with `agent-browser record start {OUTPUT_DIR}/session.webm {URL}`, then `agent-browser wait --load networkidle`. If a profile was specified, apply it consistently before the subcommand.
 5. If opening reaches login/SSO, ask for a dedicated browser profile. If recording is disabled by user request, use `agent-browser open {URL}` and state that in the report.
-6. Capture initial evidence: `agent-browser screenshot --annotate {OUTPUT_DIR}/screenshots/initial.png`, `agent-browser snapshot -i`, the ARIA description scan below, `agent-browser console`, and `agent-browser errors`.
-
-```bash
-agent-browser eval '(() => Array.from(document.querySelectorAll("[aria-describedby], [aria-description]")).map(el => { const ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean); const text = node => (node?.textContent || "").replace(/\s+/g, " ").trim(); const selector = el.getAttribute("data-testid") ? `[data-testid=${JSON.stringify(el.getAttribute("data-testid"))}]` : el.id ? `#${CSS.escape(el.id)}` : el.tagName.toLowerCase(); return { selector, tag: el.tagName.toLowerCase(), role: el.getAttribute("role") || "", ariaLabel: el.getAttribute("aria-label") || "", text: text(el).slice(0, 160), ariaDescription: el.getAttribute("aria-description") || null, ariaDescribedBy: ids.map(id => { const target = document.getElementById(id); return { id, found: !!target, tag: target?.tagName.toLowerCase() || null, text: text(target) }; }) }; }))()' > {OUTPUT_DIR}/snapshots/initial-aria-descriptions.json
-```
+6. Capture initial evidence: `agent-browser screenshot --annotate {OUTPUT_DIR}/screenshots/initial.png`, `agent-browser snapshot -i`, the [initial ARIA description scan](references/behavior-testing.md#operation-guidance-extraction), `agent-browser console`, and `agent-browser errors`.
 7. Count interactive elements by role and infer behavior testing models using `references/behavior-testing.md`.
 
 ## Execution
