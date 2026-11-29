@@ -1,6 +1,7 @@
 ---
 name: ci
 description: "Automated setup of developer-experience tooling: ESLint, clippy, rustfmt, changesets, husky, lint-staged, GitHub workflows, templates, and commitizen. Supports JS, Rust, Mixed, and Tauri projects."
+disable-model-invocation: true
 ---
 
 # ci Skill

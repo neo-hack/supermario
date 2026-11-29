@@ -2,3 +2,5 @@ interface:
   display_name: "Create Tone"
   short_description: "Build a personal voice from chat history"
   default_prompt: "Use $create-tone to learn my writing voice from my own messages in scoped agent history and create or update my global Supermario tone.md for multilingual rewriting."
+policy:
+  allow_implicit_invocation: false

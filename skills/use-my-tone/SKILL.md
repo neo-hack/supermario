@@ -1,6 +1,7 @@
 ---
 name: use-my-tone
 description: "Rewrite or translate text in the user's voice using their existing Supermario tone.md. Use for 'use my tone', '用我的语气说', or requests to translate a passage while retaining the user's personal tone."
+disable-model-invocation: true
 ---
 
 # Use My Tone

@@ -1,6 +1,7 @@
 ---
 name: make-icon
 description: Use when an app icon request is visually ambiguous or calls for minimalist symbols, tactile mascots, hand-drawn ink objects, translucent card layers, modular toy bricks, or classic skeuomorphic objects.
+disable-model-invocation: true
 ---
 
 # Make Icon

@@ -1,6 +1,7 @@
 ---
 name: ui-review
 description: Review UI implementation fidelity, visual quality, and optional code compliance. Use when asked to "compare product to design", "check if this matches the mockup", "review this UI", "audit visual polish", "critique this design", "check responsive states", "review UI code", or "check Web Interface Guidelines".
+disable-model-invocation: true
 ---
 
 # UI Review

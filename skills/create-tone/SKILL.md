@@ -1,6 +1,7 @@
 ---
 name: create-tone
 description: "Create or update a personal tone.md from the user's own messages in agent conversation history. Use when asked to learn their voice, extract writing preferences, or build a reusable multilingual tone profile."
+disable-model-invocation: true
 ---
 
 # Create Tone

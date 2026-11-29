@@ -184,10 +184,12 @@ test('ux-explore cleanup generates and verifies markdown and html artifacts', ()
   assert.match(reporting, /Re-read `ux-report\.md` and update the summary counts/);
   assert.match(reporting, /Re-read `usage\.md` and make sure every usage entry has evidence/);
   assert.match(reporting, /usage entry has before, target, and after screenshot references/);
-  const htmlVerification = reporting.split('\n').find((line) => line.includes('Open both HTML files and verify'));
-  assert.ok(htmlVerification, 'cleanup must open both HTML reports');
-  assert.match(htmlVerification, /relative links/);
-  assert.match(htmlVerification, /image references/);
+  const htmlVerificationStep = reporting
+    .split('\n')
+    .find((line) => line.includes('Open both HTML files and verify'));
+  assert.ok(htmlVerificationStep, 'cleanup must open both HTML reports');
+  assert.match(htmlVerificationStep, /relative links/);
+  assert.match(htmlVerificationStep, /image references/);
   assert.match(reporting, /Tell the user both Markdown and HTML artifacts are ready/);
   assert.match(reporting, /Journey mode can use `usage\.md` as source material/);
   assert.match(reporting, /does not parse or replay `usage\.md` automatically/);

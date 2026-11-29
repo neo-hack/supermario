@@ -9,6 +9,7 @@ argument-hint: "[--init] [--converge-stable-passes N] <url> [output-dir]"
 arguments:
   - url
   - output-dir
+disable-model-invocation: true
 ---
 
 # QA

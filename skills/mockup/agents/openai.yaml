@@ -2,3 +2,5 @@ interface:
   display_name: "Mockup"
   short_description: "Frame screenshots for product mockups"
   default_prompt: "Use $mockup to create a polished framed PNG mockup from this image, URL, or local HTML file."
+policy:
+  allow_implicit_invocation: false

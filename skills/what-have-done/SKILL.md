@@ -13,8 +13,8 @@ needs a human to check. By default, cover the whole current session, including
 earlier task segments and work already reported. Use diagrams to explain
 meaningful flow changes.
 
-Its companion [in-your-own-words](../in-your-own-words/SKILL.md) is explicitly
-invoked to align on the user's intended outcome before or during work. Here,
+Its companion [in-your-own-words](../in-your-own-words/SKILL.md) helps align
+on the user's intended outcome before or during work. Here,
 explain what was actually delivered and how it was verified against that goal.
 The pairing does not automatically invoke either skill.
 

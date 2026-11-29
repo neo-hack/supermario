@@ -1,6 +1,7 @@
 ---
 name: request-plan-review
 description: Convert markdown plan/spec files into styled HTML review pages with code syntax highlighting, Mermaid diagram rendering, inline comments, and light/dark theme toggle. Use when asked to preview, render, or display a markdown file as HTML for review.
+disable-model-invocation: true
 ---
 
 # Request Plan Review
