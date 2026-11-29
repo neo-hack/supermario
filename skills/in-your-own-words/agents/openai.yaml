@@ -1,0 +1,6 @@
+interface:
+  display_name: "In Your Own Words"
+  short_description: "Restate the user's goal before taking action"
+  default_prompt: "Use $in-your-own-words to restate what you understand I want to achieve, the problem I want to solve, and any important constraints or uncertain assumptions."
+policy:
+  allow_implicit_invocation: false

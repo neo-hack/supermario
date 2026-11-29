@@ -1,11 +1,21 @@
 ---
 name: fix-ci
-description: Use when asked to inspect, debug, fix, push, or monitor failing GitHub CI for a pull request or merge request. Fetches PR/MR CI jobs with GitHub CLI (`gh`), applies `superpowers:systematic-debugging` before changing code, verifies the fix locally, pushes the branch, and creates an automation to watch reruns and repeat the fetch/fix/push loop when CI is still failing.
+description: Use when asked to check GitHub pull request or merge request CI status, diagnose or repair failures, or continuously monitor CI, including checks that are still pending.
 ---
 
 # Fix CI
 
-Use this workflow to repair failing GitHub CI from evidence, not guesses. Treat "MR" and "PR" as the same GitHub pull request unless the repository uses another hosting provider.
+Use this workflow to inspect, repair, and follow GitHub CI from evidence. Treat "MR" and "PR" as the same GitHub pull request unless the repository uses another hosting provider.
+
+## Requested Scope
+
+Use the current request and existing authorization to choose the scope:
+
+- **Status only:** collect CI status once and report it. Do not edit, push, or schedule monitoring.
+- **Repair:** investigate failures, verify a targeted fix, and push within the authorized scope. Report rerun status without automatically scheduling ongoing monitoring.
+- **Continuous follow-up:** monitor pending checks and reruns until the requested checks finish. Repair failures only when repair is also authorized; otherwise report them. This skill owns any cron or heartbeat needed for the requested follow-up.
+
+A handoff from `create-mr` carries the user's existing scope; it does not add authorization or require asking again. Monitoring can start before any failure or repair push. It does not authorize merging the PR.
 
 ## Preconditions
 
@@ -28,6 +38,8 @@ gh pr view <pr> --json number,url,headRefName,baseRefName,headRefOid,statusCheck
 gh run list --branch <headRefName> --limit 20 --json databaseId,displayTitle,workflowName,headSha,status,conclusion,createdAt,updatedAt,url
 ```
 
+Match results to the current PR head SHA. For a status-only request, report this snapshot and stop. If checks are pending without a confirmed failure, proceed to step 5 only when continuous follow-up was requested. Pending, cancelled, skipped, or missing checks alone are not evidence of a code defect.
+
 For each failed or cancelled run that belongs to the PR head SHA, inspect jobs and logs:
 
 ```bash
@@ -36,6 +48,8 @@ gh run view <run-id> --log-failed
 ```
 
 Capture the failing workflow name, job name, step name, command, exit code, and the first actionable error. If the logs are too large, search within them for `error`, `failed`, `Exception`, `Traceback`, `ERR!`, `not found`, and compiler or test runner failure markers.
+
+Continue to repair only when authorized. Otherwise report the failure evidence without changing code.
 
 ### 2. Apply Systematic Debugging
 
@@ -97,28 +111,29 @@ git push -u origin HEAD
 
 Report only verification commands that actually ran and their outcomes.
 
-### 5. Arrange a CI Rerun Monitor
+### 5. Follow CI When Requested
 
-After pushing, arrange a scheduled follow-up to watch the PR CI rerun and continue the fetch, debug, fix, and push loop if failures remain.
+For continuous follow-up, watch both initial checks and reruns after a repair. For a one-time repair, read the current rerun status and report it without creating a monitor. A successful local check or push does not establish that remote CI passed.
 
-When running in the Codex app and `automation_update` is available, use that tool. If it is not in the active tool list but `tool_search` is available, discover it with a query such as `automation_update recurring monitor`.
+For requested background or scheduled follow-up, use the host's supported automation tool and scheduling rules. Reuse an existing monitor for this PR rather than creating a duplicate. When running in the Codex app, use `automation_update` if available, or discover it through the host's tool discovery mechanism.
 
-If no automation tool is available in the current agent environment, do not pretend a monitor was created. Instead, provide a concise follow-up prompt and suggested check interval for the host system or human operator to schedule.
+If no supported automation tool is available, continue in the current session where possible and report the background-monitoring limitation. Do not claim a monitor exists or silently substitute another scheduling mechanism.
 
 Choose automation type:
 
-- Use `heartbeat` with `destination: "thread"` for a short follow-up in this same thread, especially under one hour.
-- Use `cron` for detached workspace monitoring that should run independently of this thread.
+- Use `heartbeat` for same-thread follow-up when the host supports it.
+- Use `cron` when the user requests standalone scheduled monitoring and the host supports it. Preserve any interval already specified by the user.
 
 Set the automation prompt to include:
 
 - PR number or URL.
 - Repository path.
-- Branch name and last pushed SHA.
-- Instruction to fetch current CI status with `gh`, inspect failed logs, apply `superpowers:systematic-debugging`, make a minimal root-cause fix if needed, verify locally, push, and schedule another monitor only if CI is still failing or pending.
-- Instruction to stop and report success when all required checks pass.
+- Head and base branches, tracked head SHA, and the authorized monitoring and repair scope.
+- Instruction to recheck PR identity, current head SHA, and local worktree state before acting. Inspect logs for the matching execution; advance the tracked SHA after an authorized repair push, and report unexpected branch or commit changes instead of silently switching targets.
+- Instruction to repeat evidence collection and, when authorized, systematic debugging, a minimal fix, local verification, and push. Keep the same monitor while requested checks remain pending or a repair needs verification.
+- Instruction to handle failures within the authorized scope before reporting the final result and stopping/removing the monitor. An authorized repair still needs its new CI result. Finish when the requested checks reach a final result with no further authorized repair to perform, or when the user cancels. Missing checks or PR merge alone do not prove CI passed. If permissions or repeated failures block further repair, report the blocker and stop automatic writes.
 
-When an automation tool is available, do not hand-write raw automation directives in the final response; use the tool call. When no automation tool is available, clearly state that monitoring was not created and provide the follow-up prompt that should be scheduled elsewhere.
+Use the automation tool to create or update the monitor; do not hand-write raw automation directives in the final response. Report only the monitoring state actually established.
 
 ## Reporting
 
@@ -129,4 +144,4 @@ Keep the final response concise:
 - Files changed.
 - Verification run.
 - Push result.
-- Automation created or blocker encountered.
+- Current CI status and monitoring state: not requested, active in-session, scheduled, completed, or blocked.

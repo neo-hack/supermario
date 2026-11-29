@@ -225,7 +225,8 @@ In the final response, say:
 - References read.
 - Which repository facts supported the content.
 - Badge sources checked, when the target is README.
-- Missing facts that blocked required identity elements, when applicable.
+- Omitted badges and their missing sources, when applicable.
+- Missing facts that limited the requested documentation.
 - Whether README boundaries were enforced, when the target is README.
 - Product references read and product facts verified, when the target is `PRODUCT.md`.
 - Feature references read and feature facts verified, when the target is `FEATURES.md`.
