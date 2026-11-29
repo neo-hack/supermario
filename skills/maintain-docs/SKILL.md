@@ -1,48 +1,24 @@
 ---
-name: write-docs
-description: Use when asked to create, rewrite, audit, or maintain README, PRODUCT, FEATURES, ARCHITECTURE, CONTRIBUTING, TUTORIAL, docs navigation, project options, badges, or documentation signatures.
+name: maintain-docs
+description: Maintain a repository's README.md, PRODUCT.md, FEATURES.md, ARCHITECTURE.md, CONTRIBUTING.md, and TUTORIAL.md. Use to create, update, or audit these files, including their links, options, and badges.
 ---
 
-# Write Docs
+# Maintain Docs
 
-Write useful project documentation by reading the repository first. Default to improving existing docs before creating new files.
+Keep these six repository documents aligned with the project they describe. Prefer updating an existing document that serves the same role. Preserve its location and casing unless the user requests a rename. Use the canonical filename for new documents.
 
-<required_reading>
-Before drafting or editing any document, read:
-- `references/elements-of-style.md`
-- the matching document reference for the target type
+## Supported Documents
 
-Required mapping:
-- `README.md` -> `references/readme.md`
-- `PRODUCT.md` -> `references/product.md`
-- `FEATURES.md` -> `references/features.md`
-- `ARCHITECTURE.md` -> `references/architecture.md`
-- `CONTRIBUTING.md` -> `references/contributing.md`
-- `TUTORIAL.md` -> `references/tutorial.md`
+| Document | Purpose | Reference |
+| --- | --- | --- |
+| `README.md` | Project entry point and quick start | `references/readme.md` |
+| `PRODUCT.md` | Product intent and scope | `references/product.md` |
+| `FEATURES.md` | User-visible behavior, states, and acceptance checks | `references/features.md` |
+| `ARCHITECTURE.md` | System boundaries, responsibilities, and flows | `references/architecture.md` |
+| `CONTRIBUTING.md` | Contributor setup, checks, and PR workflow | `references/contributing.md` |
+| `TUTORIAL.md` | Guided completion of a project task | `references/tutorial.md` |
 
-For unsupported document types, read `references/elements-of-style.md`,
-choose the closest supported reference, and tell the user which fallback
-reference was used.
-
-Do not draft until required reading is complete.
-The final response must list the references read.
-</required_reading>
-
-## When to Use
-
-- "Write a README"
-- "Improve the README"
-- "Write PRODUCT.md"
-- "Audit product docs"
-- "Write FEATURES.md"
-- "Document product features"
-- "Create architecture docs"
-- "Write CONTRIBUTING.md"
-- "Make a tutorial"
-- "Audit these docs"
-- "Document these options"
-- "Add docs badges"
-- "Fix documentation navigation"
+Read `references/elements-of-style.md` and the matching reference before drafting or editing.
 
 ## Baseline Failures This Skill Prevents
 
@@ -59,58 +35,11 @@ Agents without this skill tend to:
 
 Treat those as red flags. Read repository facts first.
 
-## File Organization
-
-```text
-skills/write-docs/
-  SKILL.md                         # Main workflow, hard gates, reporting rules
-  references/
-    elements-of-style.md           # General writing rules for all docs
-    readme.md                      # README identity, badge rules, boundaries
-    product.md                     # Product intent, UX layers, scope, flows
-    features.md                    # Functional specs, user behavior, states
-    architecture.md                # System boundary, modules, flows, decisions
-    contributing.md                # Setup, checks, PR workflow, option changes
-    tutorial.md                    # Goal-led teaching path
-```
-
-## Supported Documents
-
-Canonical filenames:
-
-```text
-README.md
-PRODUCT.md
-FEATURES.md
-ARCHITECTURE.md
-CONTRIBUTING.md
-TUTORIAL.md
-```
-
-If creating a new document, use the canonical filename. If editing an existing document with different casing, preserve that file unless the user asks to normalize names or the repository already has a clear casing convention.
-
-## Required References
-
-Always read `references/elements-of-style.md`.
-
-Then read the matching document reference:
-
-| Target | Reference |
-| --- | --- |
-| `README.md` | `references/readme.md` |
-| `PRODUCT.md` | `references/product.md` |
-| `FEATURES.md` | `references/features.md` |
-| `ARCHITECTURE.md` | `references/architecture.md` |
-| `CONTRIBUTING.md` | `references/contributing.md` |
-| `TUTORIAL.md` | `references/tutorial.md` |
-
-If the user asks for another document type, use `references/elements-of-style.md`, scan the repository, and adapt the closest supported reference. Tell the user which reference you used.
-
 ## Workflow
 
 ### Phase 1: Identify the Target
 
-Determine the requested document type from the user's words or the target filename.
+Identify the supported document type by its filename or its role in the repository.
 
 If multiple documents are requested, handle them in this order unless the user gives another order:
 
@@ -248,4 +177,3 @@ If no file changed, say what blocked the edit and what facts were missing.
 | Milestone notes become feature specs | Keep delivery planning in roadmap or milestone docs unless a user-visible behavior is accepted into product scope. |
 | README signature is not a cat signature | Use only the README cat signature rule. |
 | Docs links have casual casing | Match real filenames exactly. |
-| User asks for an implementation plan, task plan, or planning document | Do not use `write-docs`; use the planning workflow unless the user is explicitly creating or editing project documentation. |

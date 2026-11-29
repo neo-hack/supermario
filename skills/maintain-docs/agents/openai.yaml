@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maintain Docs"
+  short_description: "Maintain the repository’s six standard docs"
+  default_prompt: "Use $maintain-docs to audit this repository’s README.md or another supported project document and update it from repository facts."
