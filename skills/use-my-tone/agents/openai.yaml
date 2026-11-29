@@ -1,0 +1,6 @@
+interface:
+  display_name: "Use My Tone"
+  short_description: "Rewrite or translate using your personal tone"
+  default_prompt: "Use $use-my-tone to rewrite the selected text in my voice using my Supermario tone.md, keeping its meaning and using the language I request."
+policy:
+  allow_implicit_invocation: false

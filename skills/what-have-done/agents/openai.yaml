@@ -1,4 +1,4 @@
 interface:
   display_name: "What Have Done"
-  short_description: "Summarize completed work and review needs"
-  default_prompt: "Use $what-have-done to summarize what was completed and what still needs human verification."
+  short_description: "Summarize the full session or changes since last run"
+  default_prompt: "Use $what-have-done to summarize all work in this session by default. Support --args full and --args incremental; incremental mode compares with the last completed what-have-done report in this session. Explain meaningful flow changes and why they work using actual evidence, and separate verified results from untested reasoning and human review needs."

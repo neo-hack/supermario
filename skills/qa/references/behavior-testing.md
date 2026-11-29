@@ -50,6 +50,12 @@ Operation guidance sources include:
 - Snapshot text that describes keyboard, pointer, selection, filtering, drag, upload, command, or recovery behavior.
 - Labels that imply a non-obvious workflow, such as multi-select, apply, clear, retry, manage, expand, choose, or request access.
 
+During setup, run this initial ARIA description scan. Apply the `--profile` prefix when using a dedicated profile.
+
+```bash
+agent-browser eval '(() => Array.from(document.querySelectorAll("[aria-describedby], [aria-description]")).map(el => { const ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean); const text = node => (node?.textContent || "").replace(/\s+/g, " ").trim(); const selector = el.getAttribute("data-testid") ? `[data-testid=${JSON.stringify(el.getAttribute("data-testid"))}]` : el.id ? `#${CSS.escape(el.id)}` : el.tagName.toLowerCase(); return { selector, tag: el.tagName.toLowerCase(), role: el.getAttribute("role") || "", ariaLabel: el.getAttribute("aria-label") || "", text: text(el).slice(0, 160), ariaDescription: el.getAttribute("aria-description") || null, ariaDescribedBy: ids.map(id => { const target = document.getElementById(id); return { id, found: !!target, tag: target?.tagName.toLowerCase() || null, text: text(target) }; }) }; }))()' > {OUTPUT_DIR}/snapshots/initial-aria-descriptions.json
+```
+
 When guidance is in scope, record each extracted instruction in `operationGuidance` and convert it into behavior cases using the product's own language. Each instruction must become one of:
 
 - `operationGuidance.pending` when it should be exercised, with a linked or newly created behavior case.

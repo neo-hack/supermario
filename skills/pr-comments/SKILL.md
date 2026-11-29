@@ -1,6 +1,7 @@
 ---
 name: pr-comments
 description: Use when the user wants to fetch, list, or check GitHub pull request review comments — inline code-review feedback presented as author / comment / referenced code. Triggers on requests like "show the review comments on PR 123", "what did reviewers say", "check the PR feedback", "获取/查看 PR 的 review 评论", "代码评审意见", even when the word "review" is the only hint.
+disable-model-invocation: true
 ---
 
 # PR Comments

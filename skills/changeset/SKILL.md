@@ -1,6 +1,7 @@
 ---
 name: changeset
 description: Use when asked to add a Changesets release note, create a .changeset markdown file, choose semver impact, or satisfy a missing changeset check before a pull request.
+disable-model-invocation: true
 ---
 
 # Changeset

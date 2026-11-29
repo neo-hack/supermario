@@ -16,12 +16,13 @@ This reference follows the core shape from Make a README: name, description, bad
 <readme_identity>
 README must open with project identity:
 - title
-- at least one verified plain Markdown badge
 - one sharp description sentence
 
+Add verified plain Markdown badges near the top when sources are available.
 Use plain Markdown badge syntax, not HTML.
-If no badge source can be verified, stop and report the missing source
-instead of silently omitting badges.
+If no badge source can be verified, omit badges and continue with the
+verified README content. Report which sources were checked and why badges
+were omitted.
 
 Future visual identity additions, such as a hero image, product screenshot,
 terminal recording, or demo GIF, belong in this block and require a real
@@ -64,7 +65,7 @@ Choose sections by project need. Do not force every section into every README.
 Useful sections:
 
 - Title.
-- Required plain Markdown badge block.
+- Plain Markdown badge block, when verified sources are available.
 - One sharp description sentence.
 - Visuals, when there is a real screenshot, GIF, video, or example output.
 - Quick Start.
@@ -119,7 +120,7 @@ Keep this section short. If the project needs more background, add a `## Backgro
 
 ## Badges
 
-README must include at least one verified plain Markdown badge near the top. Use badges only when they communicate true project facts.
+Include plain Markdown badges near the top when verified sources are available. Use badges only when they communicate true project facts.
 
 Functional badges come first:
 
@@ -160,7 +161,7 @@ If a source exists but has not been read, the badge is not verified.
 Rules:
 
 - Do not invent CI, package, license, version, marketplace, or coverage badges.
-- If no badge source can be verified, stop and report the missing source instead of silently omitting badges.
+- If no badge source can be verified, omit badges, continue with verified README content, and report the sources checked and the missing facts.
 - Use plain Markdown badge syntax, not HTML.
 - Use `style=flat-square` for Shields.io badges unless the repository already uses another style.
 - Use the exact provider format for non-Shields badges, such as skills.sh.
@@ -481,10 +482,10 @@ Before finishing, verify:
 - The project name is self-explaining or immediately explained.
 - The first sentence says what this project actually does.
 - The description names the audience or use case when it is not obvious.
-- At least one verified plain Markdown badge appears near the top.
+- Any badges included near the top use plain Markdown and have verified sources.
 - Badge sources were checked and can be named.
-- If no badge source was verified, drafting stopped and reported the missing source.
-- Agent Skills repositories use the current skills.sh install command and badge format after reading `https://skills.sh/docs`.
+- If no badge source was verified, badges were omitted, the gap was reported, and the remaining verified README content was completed.
+- Agent Skills repositories use the current skills.sh install command and, for any included skills.sh badge, the verified badge format after reading `https://skills.sh/docs`.
 - Agent Skills repositories do not use `git clone` as the primary Quick Start unless skills.sh installation is verified as unavailable.
 - Visuals use real assets, or the visual section is omitted.
 - Installation, Requirements, Quick Start, Usage, and Development commands exist.

@@ -1,6 +1,7 @@
 ---
 name: mockup
 description: Create framed PNG screenshot mockups from image files, URLs, or local HTML. Use when asked to wrap screenshots or webpages in Chrome, Safari, iPhone 17 series, or iPad frames; generate polished, tight, or transparent mockup assets; or prepare product screenshots for docs, landing pages, READMEs, and social posts.
+disable-model-invocation: true
 ---
 
 # Mockup

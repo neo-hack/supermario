@@ -5,6 +5,7 @@ argument-hint: '[--journey "<goal>"] <url> [output-dir]'
 arguments:
   - url
   - output-dir
+disable-model-invocation: true
 ---
 
 # UX Explore
