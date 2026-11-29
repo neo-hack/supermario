@@ -44,8 +44,8 @@ Name modules from real directories or files. Include each module's responsibilit
 ```markdown
 | Module | Responsibility |
 | --- | --- |
-| `skills/write-docs/SKILL.md` | Routes document requests and defines the writing workflow. |
-| `skills/write-docs/references/` | Stores document-specific writing rules. |
+| `skills/maintain-docs/SKILL.md` | Routes document requests and defines the writing workflow. |
+| `skills/maintain-docs/references/` | Stores document-specific writing rules. |
 ```
 
 ## Diagrams

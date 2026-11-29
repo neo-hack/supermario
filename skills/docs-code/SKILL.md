@@ -14,7 +14,7 @@ Deliver a scoped maintenance diff and verification results.
 - The request is only to explain code, architecture, or design history: answer through a read-only explanation workflow. Do not edit code or comments as part of that request.
 - The primary goal is a general simplification or refactoring pass: use `clean-code`. This skill starts from a comment or documentation need and uses `clean-code` for the specific structural problems it exposes.
 - The goal is deleting unused code: use `fire` instead.
-- The goal is documentation beyond code comments (README, guides, tutorials): use `write-docs` instead.
+- To maintain the repository’s README, product, feature, architecture, contributing, or tutorial files, use `maintain-docs`.
 
 ## Structure Before Comments
 

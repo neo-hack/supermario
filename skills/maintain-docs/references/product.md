@@ -150,7 +150,7 @@ Use this shape when scope matters:
 
 | Status | Item | Why It Belongs Here | Evidence |
 | --- | --- | --- | --- |
-| Included | README, PRODUCT, FEATURES, ARCHITECTURE, CONTRIBUTING, and TUTORIAL guidance | Maintainers need consistent docs that route to the right reference before drafting. | `skills/write-docs/SKILL.md` supported documents |
+| Included | README, PRODUCT, FEATURES, ARCHITECTURE, CONTRIBUTING, and TUTORIAL guidance | Maintainers need consistent docs that route to the right reference before drafting. | `skills/maintain-docs/SKILL.md` supported documents |
 | Excluded | Publishing a documentation website | The product objective is repository-grounded documentation editing, not docs hosting or distribution. | No publishing workflow exists in the repository |
 | Deferred | More product research examples | Product guidance would benefit from more examples, but no verified source defines them yet. | No verified source exists yet |
 
