@@ -35,6 +35,53 @@ Agents without this skill tend to:
 
 Treat those as red flags. Read repository facts first.
 
+## Maintenance Runs
+
+Every update or audit of an existing document is a maintenance run. A run is finished when every coverage unit in the target document has a result, not when the prose reads well.
+
+### Coverage Units
+
+| Document | Coverage unit |
+| --- | --- |
+| `README.md` | Each command, option, badge, and link |
+| `PRODUCT.md` | Each section in the reference's Maintained Structure, and each Sitemap row |
+| `FEATURES.md` | Each feature |
+| `ARCHITECTURE.md` | Each component and flow |
+| `CONTRIBUTING.md` | Each setup step and check command |
+| `TUTORIAL.md` | Each step |
+
+Give every unit one verification level:
+
+- **Live-verified**: observed by running the product or the command.
+- **Source-checked**: confirmed by reading code, routes, configuration, or tests.
+- **Unverified**: could not be checked. Name the reason, such as a missing prerequisite, a command that is unsafe to run, or no source.
+
+### Verify Behavior, Not Just Code
+
+When a document describes what the user sees or what a command does, such as a screen, a label, a route's behavior, or command output, reading the code is source-checking, not live verification. Report it as source-checked.
+
+Live-verify when the project offers a safe way: a project verification skill, a documented dev server or preview, or a command that only reads or writes inside a temporary directory. Do not run commands that deploy, publish, send messages, change real user data, or need credentials the user has not provided. When live verification is not possible, keep the claim, report it as source-checked or unverified, and do not describe it in the document as verified.
+
+Save screenshots and command output in a scratch directory outside the repository, such as the system temp directory, and name that location in the report. Keep short run notes there too: units covered, unverified items, drift found, and the outcome. Do not commit them.
+
+### Triage
+
+Classify each mismatch between a document and the product:
+
+- **Doc drift**: the product works and the document is wrong or missing something. Fix the document.
+- **Product gap**: the product visibly fails, such as a documented command that errors, a route that crashes, or a control that does nothing. Report it for the user. Do not rewrite the document to match the failure.
+- **Goal conflict**: the document and the product disagree, and either could be intended. List both sides with evidence and ask the user. For `PRODUCT.md`, follow Code and Docs in `references/product.md`.
+
+Never edit product code, tests, or configuration during a maintenance run. Only the target documents change.
+
+### Outcomes
+
+End every run with one outcome:
+
+- **clean**: every unit was covered and nothing needed to change.
+- **changed**: the document was edited, and every edit traces to a covered unit. In audit mode, `changed` means changes are recommended but not applied.
+- **blocked**: coverage could not finish, or an edit is waiting on a user decision. Say what blocked it.
+
 ## Workflow
 
 ### Phase 1: Identify the Target
@@ -68,7 +115,7 @@ rg --files -g 'README*' -g 'PRODUCT*' -g 'FEATURES*' -g 'ARCHITECTURE*' -g 'CONT
 
 If a `.gitignore` exists, read it and add its top-level directory patterns as `-g '!<pattern>'` globs to the `rg` command.
 
-Read any existing target document. Preserve accurate project-specific content. Remove or rewrite content that conflicts with current repository facts.
+Read any existing target document. Preserve accurate project-specific content. Fix content that is doc drift; classify every other mismatch with [Triage](#triage) before changing it.
 
 ### Phase 3: Scan Repository Facts
 
@@ -140,8 +187,12 @@ Before finishing, check:
 - `PRODUCT.md` ties product claims to repository facts, user-provided requirements, existing docs, visible UI, or clearly marked assumptions.
 - `PRODUCT.md` covers Strategy, Scope, Structure, Skeleton, and Surface either directly or by an intentional omission.
 - `PRODUCT.md` justifies scope decisions by user need, product objective, and feasibility or constraints instead of listing features by enthusiasm.
+- `PRODUCT.md` has every section in the reference's Maintained Structure, including a sitemap built from current routes or commands and an interface model that answers the trunk test.
+- `PRODUCT.md` conflicts between code and docs about the product goal, current behavior, or feature status were asked about with both sides' evidence, not resolved by the agent. Claims marked as assumptions, unknown, or to be verified became facts only with evidence from code, routes, configuration, tests, the running interface, or the user.
 - `FEATURES.md` explains user-visible behavior, system response, states, and acceptance checks instead of only listing feature names.
 - `FEATURES.md` does not turn milestone ideas, release sequencing, or delivery tasks into feature specs unless product scope evidence accepts the behavior.
+- Every coverage unit has a verification level. UI and behavior claims checked only by reading code are reported as source-checked, not live-verified.
+- No product code, tests, or configuration changed during the run.
 - README cat signature appears only at the end.
 - Internal links use correct path casing.
 - Instructions for adding options or workflows mention related docs or tests when relevant.
@@ -150,6 +201,12 @@ Before finishing, check:
 
 In the final response, say:
 
+- The outcome: `clean`, `changed`, or `blocked`, and what blocked it.
+- Coverage: how many units were live-verified, source-checked, or unverified, out of the total.
+- Each unverified unit and why it could not be checked.
+- Each actual edit, by coverage unit.
+- Product gaps and goal conflicts found, kept out of the edits.
+- Where screenshots, command output, and run notes were saved, when any were captured.
 - Which document changed.
 - References read.
 - Which repository facts supported the content.
@@ -157,7 +214,7 @@ In the final response, say:
 - Omitted badges and their missing sources, when applicable.
 - Missing facts that limited the requested documentation.
 - Whether README boundaries were enforced, when the target is README.
-- Product references read and product facts verified, when the target is `PRODUCT.md`.
+- Product references read and product facts verified, when the target is `PRODUCT.md`, plus the per-section status table from the reference's Maintained Structure, the baseline used, missing evidence paths, conflicts asked or still open, gaps in both directions, and pending claims confirmed or left open.
 - Feature references read and feature facts verified, when the target is `FEATURES.md`.
 - Which checks or commands were run.
 
@@ -177,3 +234,6 @@ If no file changed, say what blocked the edit and what facts were missing.
 | Milestone notes become feature specs | Keep delivery planning in roadmap or milestone docs unless a user-visible behavior is accepted into product scope. |
 | README signature is not a cat signature | Use only the README cat signature rule. |
 | Docs links have casual casing | Match real filenames exactly. |
+| A component was read, so the screen is called verified | Report it as source-checked, or run the product and observe it. |
+| The doc is rewritten to match a broken command or screen | Report a product gap and leave the documented intent in place. |
+| The run ends when the prose looks finished | Finish when every coverage unit has a result, then report `clean`, `changed`, or `blocked`. |
