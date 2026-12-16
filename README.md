@@ -8,6 +8,7 @@ A collection of agent skills for documentation, code annotation, visual mockups,
 
 | Skill | Description | Gitmoji | Status |
 | --- | --- | --- | --- |
+| [agent-ready](skills/agent-ready/SKILL.md) | Audit architecture and test discovery, plan changes, implement an approved plan, or review a diff. Includes HTML reports and supports pstack or local execution. Invoke explicitly. | `:building_construction:` | ✅ Available |
 | [changeset](skills/changeset/SKILL.md) | Create Changesets release notes from package metadata and the diff. Invoke explicitly. | `:memo:` | ✅ Available |
 | [ci](skills/ci/SKILL.md) | Set up developer tooling including ESLint, Changesets, Husky, lint-staged, GitHub workflows, templates, and commitizen. | `:construction_worker:` | ✅ Available |
 | [clean-code](skills/clean-code/SKILL.md) | Simplify live code in successive Clean Code passes without changing behavior. | `:recycle:` | ✅ Available |

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Agent Ready"
+  short_description: "Audit and improve how agents work in a codebase"
+  default_prompt: "Use $agent-ready audit to trace a representative change from the user action to its tests and report which architecture decisions could mislead an agent."
+policy:
+  allow_implicit_invocation: false
