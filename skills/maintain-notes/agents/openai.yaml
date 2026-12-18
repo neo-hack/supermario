@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maintain Notes"
+  short_description: "Keep engineering notes few, current, and verified"
+  default_prompt: "Use $maintain-notes to check this repository’s engineering notes against the current code, delete what no longer holds, and merge the rest into decisions, follow-ups, and directions."
