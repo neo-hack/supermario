@@ -20,6 +20,8 @@ Keep these six repository documents aligned with the project they describe. Pref
 
 Read `references/elements-of-style.md` and the matching reference before drafting or editing.
 
+Engineering notes, such as `docs/notes/`, belong to `maintain-notes`. Keep validation steps, thresholds, and phased plans out of `PRODUCT.md`: they expire, so they go in notes or an issue.
+
 ## Baseline Failures This Skill Prevents
 
 Agents without this skill tend to:

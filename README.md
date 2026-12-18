@@ -20,6 +20,7 @@ A collection of agent skills for documentation, code annotation, visual mockups,
 | [fire](skills/fire/SKILL.md) | Dispatch parallel explorer agents to find, prove, and remove dead code, and report duplicated code. | `:fire:` | ✅ Available |
 | [in-your-own-words](skills/in-your-own-words/SKILL.md) | Restate the user's goal and problem when it helps align on the intended outcome. | `:speech_balloon:` | ✅ Available |
 | [maintain-docs](skills/maintain-docs/SKILL.md) | Maintain README, PRODUCT, FEATURES, ARCHITECTURE, CONTRIBUTING, and TUTORIAL from repository facts. | `:memo:` | ✅ Available |
+| [maintain-notes](skills/maintain-notes/SKILL.md) | Verify engineering notes against the code, delete what no longer holds, and merge the rest into decisions, follow-ups, and directions. | `:memo:` | ✅ Available |
 | [mockup](skills/mockup/SKILL.md) | Create framed PNG screenshot mockups from images, URLs, or local HTML in Chrome, Safari, iPhone, or iPad frames. | `:camera_flash:` | 🚧 WIP |
 | [qa](skills/qa/SKILL.md) | Systematically QA test a web page with agent-browser, record evidence, and produce Markdown and HTML reports. | `:mag:` | 🚧 WIP |
 | [request-plan-review](skills/request-plan-review/SKILL.md) | Convert markdown plan/spec files into styled HTML review pages with code highlighting, Mermaid diagrams, inline comments, and a theme toggle. | `:mag:` | ✅ Available |
