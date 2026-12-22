@@ -24,16 +24,17 @@ test('agent-ready is manual in Claude and Codex and routes to four playbooks', (
   }
 });
 
-function preflight(t, install, files = [], override = false) {
+function preflight(t, installs = {}, override) {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'agent ready '));
   t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
   const env = { HOME: cwd, PATH: '/usr/bin:/bin' };
-  const base = path.join(cwd, install);
-  if (override) env.PSTACK_ROOT = base;
-  for (const file of files) {
-    const target = path.join(base, 'skills', 'poteto-mode', file);
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, 'fixture');
+  if (override) env.PSTACK_ROOT = path.join(cwd, override);
+  for (const [install, files] of Object.entries(installs)) {
+    for (const file of files) {
+      const target = path.join(cwd, install, 'skills', file);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, 'fixture');
+    }
   }
   const result = spawnSync('bash', [path.join(root, 'scripts/preflight.sh')], {
     cwd, env, encoding: 'utf8',
@@ -43,16 +44,28 @@ function preflight(t, install, files = [], override = false) {
   return result.stdout;
 }
 
-const stack = ['SKILL.md', ...['autopilot-stack', 'autopilot-full', 'opening-a-pr',
-  'refactoring', 'shipping', 'babysit'].map(name => 'playbooks/' + name + '.md')];
+const stack = ['poteto-mode/SKILL.md', ...['autopilot-stack', 'autopilot-full', 'opening-a-pr',
+  'refactoring', 'shipping', 'babysit'].map(name => 'poteto-mode/playbooks/' + name + '.md')];
 
 test('an empty home selects local execution without pstack or GitHub CLI', (t) => {
-  assert.match(preflight(t, ''), /^execution +local$/m);
+  const report = preflight(t);
+  assert.match(report, /^execution +local$/m);
+  assert.match(report, /^impact +native$/m);
+});
+
+test('impact analysis is optional and independent of the stack execution route', t => {
+  const blast = 'blast-radius/SKILL.md';
+  assert.match(preflight(t, { '.codex': stack }), /^impact +native$/m);
+  for (const files of [[blast], [...stack, blast]]) {
+    const report = preflight(t, { 'custom root': files }, 'custom root');
+    assert.match(report, /^impact +blast-radius$/m);
+    assert.match(report, files.length === 1 ? /^execution +local$/m : /^execution +autopilot-stack$/m);
+  }
 });
 
 test('Codex, plugin caches and explicit paths can each provide autopilot-stack', (t) => {
   for (const dir of ['.codex', '.claude/plugins/cache/vendor/pstack/1.2', 'custom root']) {
-    const report = preflight(t, dir, stack, dir === 'custom root');
+    const report = preflight(t, { [dir]: stack }, dir === 'custom root' ? dir : undefined);
     assert.match(report, /^execution +autopilot-stack$/m);
     assert.match(report, /native +skills\/poteto-mode\/scripts\/check-plan\.mjs/);
   }
@@ -60,9 +73,57 @@ test('Codex, plugin caches and explicit paths can each provide autopilot-stack',
 
 test('a partial install cannot promote autopilot-full to the execution route', (t) => {
   for (const missing of ['autopilot-stack', 'autopilot-full', 'refactoring']) {
-    const report = preflight(t, '.codex', stack.filter(file => !file.includes(missing)));
+    const report = preflight(t, { '.codex': stack.filter(file => !file.includes(missing)) });
     assert.match(report, /^execution +local$/m);
   }
+});
+
+const proof = 'principle-prove-it-works/SKILL.md';
+const measurement = 'principle-explain-the-number/SKILL.md';
+
+function principles(report) {
+  return Object.fromEntries([...report.matchAll(/^principle +(\S+) (.+)$/gm)].map(m => [m[1], m[2]]));
+}
+
+test('every decision in the guide resolves with and without a plugin cache', t => {
+  const names = [...read('references/principles.md').matchAll(/\bprinciple-([\w-]+)`/g)]
+    .map(match => match[1]);
+  assert.ok(names.length > 0);
+  const plugin = '.claude/plugins/cache/vendor/pstack/1.2';
+  const files = names.map(name => 'principle-' + name + '/SKILL.md');
+  const installed = principles(preflight(t, { [plugin]: files }));
+  const absent = principles(preflight(t));
+  assert.deepEqual(Object.keys(absent).sort(), [...names].sort());
+  for (const [i, name] of names.entries()) {
+    assert.equal(absent[name], 'native');
+    assert.ok(installed[name].endsWith('/' + plugin + '/skills/' + files[i]));
+    assert.ok(fs.statSync(installed[name]).isFile());
+  }
+});
+
+test('standalone principles work locally, with a native fallback for each missing skill', t => {
+  const report = preflight(t, { '.agents': [proof, 'principle-unrelated/SKILL.md'] });
+  assert.match(report, /^execution +local$/m);
+  const sources = principles(report);
+  assert.ok(sources['prove-it-works']?.endsWith('/.agents/skills/' + proof), report);
+  assert.equal(sources['explain-the-number'], 'native');
+  assert.ok(!Object.hasOwn(sources, 'unrelated'));
+});
+
+test('prefer principles beside the chosen playbooks, then fill gaps from standalone skills', t => {
+  const report = preflight(t, { '.codex': [proof, measurement], '.agents': [...stack, proof] });
+  assert.match(report, /^execution +autopilot-stack$/m);
+  const sources = principles(report);
+  assert.ok(sources['prove-it-works']?.endsWith('/.agents/skills/' + proof), report);
+  assert.ok(sources['explain-the-number']?.endsWith('/.codex/skills/' + measurement));
+});
+
+test('an explicit root confines both principles and playbooks to that installation', t => {
+  const report = preflight(t, { '.agents': [...stack, measurement], 'custom root': [proof] }, 'custom root');
+  assert.match(report, /^execution +local$/m);
+  const sources = principles(report);
+  assert.ok(sources['prove-it-works']?.endsWith('/custom root/skills/' + proof), report);
+  assert.equal(sources['explain-the-number'], 'native');
 });
 
 test('audit and plan share default HTML reports independent of the execution route', () => {
@@ -91,6 +152,7 @@ test('inaccessible branch protection leaves required checks unknown', (t) => {
   run('git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
     'commit', '--allow-empty', '-qm', 'fixture');
   const report = run('bash', path.join(root, 'scripts/repo-facts.sh'));
+  assert.match(report, /merge options unavailable/i);
   assert.match(report, /branch protection unavailable, required checks unknown/i);
   assert.equal(run('git', 'status', '--porcelain'), '');
 });

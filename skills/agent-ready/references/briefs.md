@@ -47,7 +47,7 @@ Track checklists. Keep the items that apply to the stack. The examples come from
   - multi-line calls, imported short names, other quote styles
   - relative imports, dynamic imports
   - test-only code blocks the check skips
-- Confirm every check runs in CI, and whether any check is required.
+- Confirm which checks run in CI, which are required and which are one-off or release evidence. Check that a broken behavior fails the test and a behavior-preserving refactor can still pass.
 - Find folders the linter ignores globally.
 - Confirm mocks throw on unknown commands, and find per-test mocks that skip that.
 - Confirm lane isolation covers the database, logs, settings, and browser storage.
@@ -55,6 +55,7 @@ Track checklists. Keep the items that apply to the stack. The examples come from
 - List every suppression added in the range: lint disables, allow attributes, type-check suppressions, skipped or focused tests.
 
 **Contract and codegen**
+- If copying the nearest example can leave a generated artifact incomplete, [exercise the affected consumer path](principles.md#verify-what-ships) in isolation.
 - Find how the bindings are generated, and whether the CI drift check bites. Add a field in a worktree.
 - Look for leftover hand-written mirrors, and hand-written unions or wrappers that can drift (for example `Omit` with keys that no longer exist).
 - Check numeric types that cross the boundary, such as 64-bit integers.
