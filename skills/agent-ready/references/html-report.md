@@ -5,15 +5,16 @@ Use these defaults with pstack and with the local workflow. Both pages work as l
 | Mode | Default output | Location |
 |---|---|---|
 | Audit | `architecture-review-<date>.html` | Scratch, unless the operator requests a repo copy |
-| Plan | `architecture-comparison-<date>.html` | Beside the Markdown plan |
+| Plan | `architecture-comparison-<date>.html` | Scratch, unless the operator requests a repo copy |
 
 Use the repo's terminology. Trace a real user action across its boundaries. For a CLI this might follow a command to storage, for a library a public call to its result. Omit inapplicable sections and flag gaps in evidence. Escape source snippets, paths and other repository data before inserting them into HTML. Keep credentials and private payloads out of the page. Return the local path and check result. Publish only on explicit request.
 
 ## Audit report
 
 Sections, in order:
-1. A header with the verdict in two sentences, the base SHA, and the date.
-2. The nine-question scorecard and the key numbers behind the verdict, rechecked by hand.
+1. A header with the verdict in two sentences, the audited SHA, local changes, the date, the selected mode and any fallback reason.
+2. The nine-question scorecard and the key numbers behind the verdict. On repeat runs show previous and current scores, each row's verification SHA, and whether it was rechecked, reused or blocked. Highlight new problems, regressions and confirmed fixes. Label any unavailable details from earlier local reports.
+   When changes were traced, show the route used, the changed contract, affected callers outside the diff, the probe result and any unresolved risk.
 3. The layer stack: one row per folder, with a state pill (clean, leaky, thick, split owner).
 4. Diagrams:
    - which modules own each resource or interface and where ownership overlaps

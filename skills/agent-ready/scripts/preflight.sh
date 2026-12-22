@@ -40,7 +40,7 @@ else
 	roots+=("${CODEX_HOME:-$HOME/.codex}" "$HOME/.agents")
 fi
 for r in "${roots[@]}"; do
-	[ -d "$r/skills/poteto-mode" ] || continue
+	[ -d "$r/skills/poteto-mode" ] || [ -f "$r/skills/blast-radius/SKILL.md" ] || continue
 	[ -n "$pstack" ] || pstack="$r"
 	if has_stack "$r"; then
 		pstack="$r"
@@ -50,14 +50,38 @@ for r in "${roots[@]}"; do
 done
 
 say execution "$execution"
+if [ -n "$pstack" ] && [ -f "$pstack/skills/blast-radius/SKILL.md" ]; then
+	say impact blast-radius
+else
+	say impact native
+fi
+
+# A principle can be installed on its own. Report paths without loading the skills.
+if [ -z "${PSTACK_ROOT:-}" ]; then
+	roots+=("$HOME/.claude" "$HOME/.cursor")
+fi
+guide="$(dirname "${BASH_SOURCE[0]}")/../references/principles.md"
+while IFS= read -r name; do
+	source_file=native
+	for r in "$pstack" "${roots[@]}"; do
+		[ -n "$r" ] || continue
+		f="$r/skills/principle-$name/SKILL.md"
+		if [ -f "$f" ] && [ -r "$f" ] && [ -s "$f" ]; then
+			source_file="$f"
+			break
+		fi
+	done
+	say principle "$name $source_file"
+done < <(sed -nE 's/^\|.*`principle-([a-z][a-z0-9-]*)`.*/\1/p' "$guide")
+
 if [ -z "$pstack" ]; then
-	say native "pstack not found, use the native method for every step"
+	say native "no pstack playbooks found, use the local workflow"
 	exit 0
 fi
 say pstack "$pstack"
 for f in "${stack_files[@]}" \
 	docs/harness/claude-code.md \
-	skills/{how,architect,correct,technical-writing,unslop,interrogate,reflect}/SKILL.md \
+	skills/{how,blast-radius,architect,correct,technical-writing,unslop,interrogate,reflect}/SKILL.md \
 	skills/how/references/explorer-prompt.md \
 	skills/architect/references/design-red-flags.md \
 	skills/poteto-mode/playbooks/{multi-phase-plan,bug-fix}.md \

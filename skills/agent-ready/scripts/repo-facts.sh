@@ -41,6 +41,11 @@ if [ "$has_gh" = 0 ]; then
 	echo "== forge facts"
 	echo "  gh unavailable, required checks and CI results unknown"
 else
+	echo "== merge options (confirm rules on $trunk separately)"
+	gh repo view --json mergeCommitAllowed,squashMergeAllowed,rebaseMergeAllowed,deleteBranchOnMerge \
+		--jq '"  merge=\(.mergeCommitAllowed) squash=\(.squashMergeAllowed) rebase=\(.rebaseMergeAllowed) delete-head=\(.deleteBranchOnMerge)"' \
+		2>/dev/null || echo "  merge options unavailable, check before planning a stack"
+
 	echo "== required checks on $trunk"
 	if prot=$(gh api "repos/{owner}/{repo}/branches/$trunk/protection" --jq '.required_status_checks.contexts // "none"' 2>/dev/null); then
 		echo "  branch protection checks: $prot (check rulesets separately)"
