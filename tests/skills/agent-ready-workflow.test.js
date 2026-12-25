@@ -135,6 +135,16 @@ test('audit and plan share default HTML reports independent of the execution rou
   }
 });
 
+test('directory audits and plans share a scope and keep outside edits explicit', () => {
+  for (const mode of ['audit', 'plan']) {
+    assert.ok(read('SKILL.md').includes('$agent-ready ' + mode + ' --scope packages/editor'));
+    assert.ok(read('playbooks/' + mode + '.md').includes('--scope'));
+  }
+  assert.match(read('playbooks/plan.md'), /same HEAD, local edits and directory/);
+  assert.match(read('playbooks/implement.md'), /outside files only when explicitly authorized/);
+  assert.match(read('references/audit-baseline.md'), /verifiedScopes/);
+});
+
 test('inaccessible branch protection leaves required checks unknown', (t) => {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-ready-'));
   t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));

@@ -4,8 +4,10 @@ Answers "is the layering reasonable" and "is this repo agent-friendly". Read-onl
 
 **Inputs.** The repo you are in. Optional: a focus area, known incidents, and a user action to sample for test discovery. Handoff in: none.
 
+For `--scope <directory>`, choose an edit owned by that directory. For example, add an editor command, follow the nearest command through registration, then find and run its focused test. Score all nine questions from that agent's perspective. Read applicable ancestor instructions, workspace settings, CI filters and sibling examples. Trace incoming dependencies and downstream consumers across the repo even on the first full directory audit. Record outside findings and integration points separately.
+
 1. **Restate the goal.** Pick a representative edit in scope, such as adding a command beside an existing one. Replay it in scratch following the nearest instructions and example. Prefer an affected task on repeat runs. Even with no code changes, retrace one example and run its focused check in this environment.
-2. **Read the diff and repo facts.** Follow [Audit baseline](../references/audit-baseline.md). Run `scripts/audit-baseline.py` from the target root with the selected audit flag. Treat the initial scope as provisional when `needsImpact` is true. Always run `scripts/repo-facts.sh [trunk]` and work through `references/repo-preflight.md`.
+2. **Read the diff and repo facts.** Follow [Audit baseline](../references/audit-baseline.md). Run `scripts/audit-baseline.py` from the Git root with the selected mode and `--scope` when supplied. Keep those flags on every call. Treat the initial scope as provisional when `needsImpact` is true. Always run `scripts/repo-facts.sh [trunk]` and work through `references/repo-preflight.md`.
    - Find the branch that holds the code. It may not be the default branch.
    - Note whether it is pushed, the CI trigger filters, whether any check is required, and which checks already fail on trunk.
    - Note which source folders the linter ignores.
@@ -38,6 +40,6 @@ Answers "is the layering reasonable" and "is this repo agent-friendly". Read-onl
 
 **Gate.** Stop after the verdict. In the full workflow, continue to planning when the operator agrees.
 
-**Handoff out.** The report path, for plan mode.
+**Handoff out.** The report path, audited HEAD, directory or whole repo, and any external integration points for plan mode.
 
 **Reply.** The verdict, the scope and score changes, the top problems with evidence, the report path, whether a baseline was prepared or saved, and the offer of plan mode.

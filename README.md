@@ -8,7 +8,7 @@ A collection of agent skills for documentation, code annotation, visual mockups,
 
 | Skill | Description | Gitmoji | Status |
 | --- | --- | --- | --- |
-| [agent-ready](skills/agent-ready/SKILL.md) | Follow a common edit to find misleading examples, hidden dependencies and hard-to-find tests. Plan structural improvements and check that the next agent can make the edit safely. Supports [repeat audits](skills/agent-ready/references/audit-baseline.md) and optional [pstack principles](skills/agent-ready/references/principles.md). Invoke explicitly. | `:building_construction:` | ✅ Available |
+| [agent-ready](skills/agent-ready/SKILL.md) | Follow a common edit to find misleading examples, hidden dependencies and hard-to-find tests. Audit or plan for a whole repo or one directory with `--scope packages/editor`. Supports [repeat audits](skills/agent-ready/references/audit-baseline.md) and optional [pstack principles](skills/agent-ready/references/principles.md). Invoke explicitly. | `:building_construction:` | ✅ Available |
 | [changeset](skills/changeset/SKILL.md) | Create Changesets release notes from package metadata and the diff. Invoke explicitly. | `:memo:` | ✅ Available |
 | [ci](skills/ci/SKILL.md) | Set up developer tooling including ESLint, Changesets, Husky, lint-staged, GitHub workflows, templates, and commitizen. | `:construction_worker:` | ✅ Available |
 | [clean-code](skills/clean-code/SKILL.md) | Simplify live code in successive Clean Code passes without changing behavior. | `:recycle:` | ✅ Available |

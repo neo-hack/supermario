@@ -1,6 +1,6 @@
 ---
 name: agent-ready
-description: Make a codebase agent-friendly. Trace a representative edit from the nearest example to the code and tests. Find hidden steps, misleading boundaries and mistakes that pass unnoticed. Audit is read-only by default. Plan structural improvements, implement explicitly approved work or review whether the same edit is safer. Supports repeat audits and handoff for PRs in an agent-ready plan. Use for /agent-ready, "is this repo agent-friendly", "audit changes since the last run", "plan an agent-friendly refactor", "implement the agent-ready plan" or "review the agent-ready changes".
+description: Make a repository or one package agent-friendly. Trace a representative edit from the nearest example to the code and tests. Find hidden steps, misleading boundaries and mistakes that pass unnoticed. Audit is read-only by default. Plan structural improvements, implement explicitly approved work or review whether the same edit is safer. Supports repeat audits and handoff for PRs in an agent-ready plan. Use for /agent-ready, "is this repo agent-friendly", "audit changes since the last run", "plan an agent-friendly refactor", "implement the agent-ready plan" or "review the agent-ready changes".
 disable-model-invocation: true
 ---
 
@@ -23,6 +23,7 @@ Use `$agent-ready audit`, `$agent-ready plan`, `$agent-ready implement`, or `$ag
 
 - A bare invocation runs the read-only audit and stops at the verdict, even with pstack installed. A request for the full workflow follows the sequence below, stopping at each decision. A named mode stops at its handoff. Never infer implement.
 - `$agent-ready` and `$agent-ready audit` select incremental or full coverage automatically. Use `$agent-ready audit --full` for a fresh scorecard or `$agent-ready audit --diff` to focus on changes. In both workflows follow `references/audit-baseline.md` and trace indirect effects before reusing scores.
+- To onboard a package, run `$agent-ready audit --scope packages/editor` or `$agent-ready plan --scope packages/editor`. Accept one directory relative to the Git root. Keep the same scope through the handoff. Score edits in that directory and follow dependencies and consumers across the repo. Both `--full` and `--diff` apply within the selected scope.
 - Implement needs explicit authorization for the plan and scope. Keep work local unless the operator explicitly authorizes remote actions such as pushing, opening draft PRs or changing a PR base. Approval of a plan is not authorization to build it. Quote the authorization in the implement report.
 - Use `references/guided-shipping.md` only for PRs identified in an agent-ready plan or its implementation log. A general PR question does not trigger this skill. Start follow-ups with a read-only status check. Resume writes only within authorized implement scope. The operator always merges.
 - A mode never raises its own permissions. Moving from audit or plan to implement needs a new authorization.
@@ -81,7 +82,7 @@ When the host supports delegation and the operator permits it, run independent l
 
 ## Where output goes
 
-- Scratch: `${TMPDIR:-/tmp}/agent-ready/<repo>/<date>/`.
+- Use `${TMPDIR:-/tmp}/agent-ready/<repo>/<date>/` for scratch. For scoped runs append `scopes/<scope>/` inside scratch and the plans folder, using the directory validated by the baseline helper. Put the exact scope in every report and plan.
 - In plan mode, save the Markdown target and plan in the repo's existing plans or design folder, falling back to `docs/agent-ready/`. Honor an explicit destination. Keep them self-contained and local. Never stage, commit or publish them as part of planning.
 - Keep HTML reports, review notes, raw evidence and logs in scratch unless the operator requests another destination. Both rules apply to pstack templates too.
 - The only shared audit state is `docs/agent-ready/baseline.json` in the target repo. Preview it in scratch. Saving requires explicit approval and never stages, commits or pushes it.
