@@ -1,0 +1,6 @@
+interface:
+  display_name: "Less Is More"
+  short_description: "Deliver outcomes with the smallest sufficient product surface"
+  default_prompt: "Use $principle-less-is-more to identify the essential outcome, simplify the primary path, and remove additions that do not serve a demonstrated user need."
+policy:
+  allow_implicit_invocation: false
