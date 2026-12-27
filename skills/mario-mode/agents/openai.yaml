@@ -3,4 +3,4 @@ interface:
   short_description: "Build, polish, refactor, and redesign web and mobile UI"
   default_prompt: "Use $mario-mode to select the appropriate UI playbook, implement the requested change, and verify it on the rendered surface."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
