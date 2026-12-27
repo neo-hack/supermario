@@ -70,7 +70,7 @@ Read the named skill or document through the host when its condition applies. De
 | --- | --- |
 | Web | Drive the browser across relevant states, widths, themes, and input modes. |
 | Expo / React Native | Run the matching simulator or device flow and test gestures on the appropriate surface. |
-| Native iOS / SwiftUI | Run the project build and inspect previews or simulator behavior on the affected surface. |
+| Native iOS / SwiftUI | Capture and inspect screenshots of every affected state. Do not substitute a successful build or HTML prototype for native rendered evidence. |
 
 Run the platform checks required by the delegated skills instead of maintaining a second checklist here.
 
