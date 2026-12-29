@@ -31,6 +31,16 @@ Only an inapplicable live or perf block can use a reasoned skip. Keep it out of 
 
 Apply this when a sampled edit or approved change affects a generated or packaged result. For example, an agent adds a helper import but the package omits the helper. Check the current artifact in a clean consumer before regeneration, then repeat with the candidate. A fresh manifest alone cannot prove the import resolves. Prefer removing the separate manual listing that made the omission possible.
 
+## Verify suspected dead code
+
+Start with the exact file or symbol an agent might copy or needlessly update. On repeat audits, follow only candidates implicated by the selected checks, their consumers or the replay. A single caller, a stub or a duplicate alone cannot establish that code is dead. Report duplication separately.
+
+When `cleanup` reports a path, read that `fire` skill and use its analysis for the candidate. Pass the narrowest relevant path as a positional argument, for example `$fire packages/editor` for an edit confined to the editor package. Keep explorers read-only, reuse evidence already collected and follow the host's delegation permissions. Audit, plan and review use analysis only.
+
+With `native`, use the project's unused-code checks and trace references through tests, manifests, generated registrations, dynamic lookups and public exports. On either route, trace callers across the repo. Corroborate an unused-code signal with independent evidence that the entry point is unreachable. Keep uncertain cases, including unresolved external consumers, in the report.
+
+Only in implement, when the approved PR explicitly includes removal, recheck the evidence on the working revision. Limit writes to approved candidates and their authorized files. If removal requires another file outside that boundary, defer the candidate. Otherwise use `$fire --fix <path>` if available or make the same narrow removal locally. Verify small batches with focused checks and the applicable repo gates. Record the removed symbols, evidence and results for review.
+
 ## Decide what stays
 
 Keep experiments in scratch. If a recurring mistake, demonstrated bypass or serious regression remains possible, prefer a small, repeatable check the next agent can find and run locally. Show what it catches. Keep network installs and timing experiments on demand unless the project requires them.

@@ -22,7 +22,7 @@ Use the approved execution route. If unspecified, use the plan's verification ne
 ## Build one PR
 
 1. **Pin behavior.** Before a move, run the existing test for the behavior. If missing, capture it before the move. Keep it green. If the edit affects generated output, [exercise the old artifact](../references/principles.md#verify-what-ships) before regenerating.
-2. **Subtract.** Delete dead code, stubs, and one-caller wrappers in scope before adding structure.
+2. **Subtract.** When the approved PR includes dead-code removal, [verify suspected dead code](../references/principles.md#verify-suspected-dead-code) before deleting it. Preserve live wrappers and stubs unless the plan explicitly changes their behavior or structure.
 3. **Move in small steps.** Each step preserves behavior and keeps the pin green. When you replace an internal API, migrate every caller and delete the old one in the same PR, with no shim.
 4. **Move tests carefully.** Follow the migration checks in `references/test-discovery.md`. Keep behavior changes separate from moves, and account for every changed test ID with `scripts/check-test-inventory.py`.
 5. **Prove it.** Replay the representative edit in scratch using only the updated guidance and nearest example. Run the [applicable checks](../references/principles.md#scope-verification-before-choosing-a-template) and show which mistake is now prevented or caught. Keep reasons for inapplicable checks. Review-gated PRs need their screenshots and video.

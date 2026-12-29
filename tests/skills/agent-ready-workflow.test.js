@@ -29,6 +29,13 @@ function preflight(t, installs = {}, override) {
   t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
   const env = { HOME: cwd, PATH: '/usr/bin:/bin' };
   if (override) env.PSTACK_ROOT = path.join(cwd, override);
+  // Isolate sibling discovery from the skills bundled in this checkout.
+  const installed = path.join(cwd, 'test bundle', 'skills', 'agent-ready');
+  for (const file of ['scripts/preflight.sh', 'references/principles.md']) {
+    const target = path.join(installed, file);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.copyFileSync(path.join(root, file), target);
+  }
   for (const [install, files] of Object.entries(installs)) {
     for (const file of files) {
       const target = path.join(cwd, install, 'skills', file);
@@ -36,7 +43,7 @@ function preflight(t, installs = {}, override) {
       fs.writeFileSync(target, 'fixture');
     }
   }
-  const result = spawnSync('bash', [path.join(root, 'scripts/preflight.sh')], {
+  const result = spawnSync('bash', [path.join(installed, 'scripts/preflight.sh')], {
     cwd, env, encoding: 'utf8',
   });
   if (result.error) throw result.error;
@@ -51,6 +58,39 @@ test('an empty home selects local execution without pstack or GitHub CLI', (t) =
   const report = preflight(t);
   assert.match(report, /^execution +local$/m);
   assert.match(report, /^impact +native$/m);
+  assert.match(report, /^cleanup +native$/m);
+});
+
+const fire = ['fire/SKILL.md', 'fire/references/dead-code-risk.md'];
+
+test('cleanup prefers bundled fire and does not select a pstack route', t => {
+  const report = preflight(t, { 'test bundle': fire, '.agents': fire });
+  assert.match(report, /^cleanup +.*\/test bundle\/skills\/fire\/SKILL\.md$/m);
+  assert.match(report, /^execution +local$/m);
+  assert.match(report, /^impact +native$/m);
+});
+
+test('standalone fire works with an explicit pstack root and incomplete installs fall back', t => {
+  const report = preflight(t, {
+    'custom root': stack, '.codex': [fire[0]], '.agents': fire,
+  }, 'custom root');
+  assert.match(report, /^execution +autopilot-stack$/m);
+  assert.match(report, /^cleanup +.*\/\.agents\/skills\/fire\/SKILL\.md$/m);
+  const partial = preflight(t, { '.codex': [fire[0]], '.agents': [fire[1]], '.': fire });
+  assert.match(partial, /^cleanup +native$/m);
+});
+
+test('all four modes share the same scoped deletion rules and reserve fixes for implement', () => {
+  for (const mode of ['audit', 'plan', 'implement', 'review']) {
+    const playbook = read('playbooks/' + mode + '.md');
+    assert.ok(playbook.includes('principles.md#verify-suspected-dead-code'), mode);
+    if (mode !== 'implement') assert.doesNotMatch(playbook, /--fix\b/);
+  }
+  const policy = read('references/principles.md').split('## Verify suspected dead code\n')[1].split('\n## ')[0];
+  assert.match(policy, /narrowest relevant path.*\$fire packages\/editor/);
+  assert.match(policy, /Audit, plan and review use analysis only/);
+  assert.match(policy, /Only in implement,.*explicitly includes removal.*\$fire --fix/);
+  assert.match(policy, /outside that boundary, defer the candidate/);
 });
 
 test('impact analysis is optional and independent of the stack execution route', t => {
@@ -110,12 +150,27 @@ test('standalone principles work locally, with a native fallback for each missin
   assert.ok(!Object.hasOwn(sources, 'unrelated'));
 });
 
-test('prefer principles beside the chosen playbooks, then fill gaps from standalone skills', t => {
-  const report = preflight(t, { '.codex': [proof, measurement], '.agents': [...stack, proof] });
+test('principles prefer the selected complete stack when only standalone guides are global', t => {
+  const report = preflight(t, {
+    '.agents': [proof, measurement], '.codex': [...stack, proof],
+  });
   assert.match(report, /^execution +autopilot-stack$/m);
   const sources = principles(report);
+  assert.ok(sources['prove-it-works'].endsWith('/.codex/skills/' + proof));
+  assert.ok(sources['explain-the-number'].endsWith('/.agents/skills/' + measurement));
+});
+
+test('a global pstack installation keeps playbooks and principles off older host copies', t => {
+  const report = preflight(t, {
+    '.claude/plugins/cache/vendor/pstack/1.2': [...stack, proof, measurement, 'blast-radius/SKILL.md'],
+    '.codex': [proof, measurement], '.agents': [...stack, proof],
+  });
+  assert.match(report, /^execution +autopilot-stack$/m);
+  assert.match(report, /^pstack +.*\/\.agents$/m);
+  assert.match(report, /^impact +native$/m);
+  const sources = principles(report);
   assert.ok(sources['prove-it-works']?.endsWith('/.agents/skills/' + proof), report);
-  assert.ok(sources['explain-the-number']?.endsWith('/.codex/skills/' + measurement));
+  assert.equal(sources['explain-the-number'], 'native');
 });
 
 test('an explicit root confines both principles and playbooks to that installation', t => {

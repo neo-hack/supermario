@@ -4,6 +4,7 @@
 set -u
 
 say() { printf '%-8s %s\n' "$1" "$2"; }
+readable_file() { [ -f "$1" ] && [ -r "$1" ] && [ -s "$1" ]; }
 
 for tool in git python3 node rg; do
 	if command -v "$tool" >/dev/null 2>&1; then say ok "$tool"; else say note "$tool not found"; fi
@@ -22,25 +23,25 @@ stack_files=(
 has_stack() {
 	local f
 	for f in "${stack_files[@]}"; do
-		[ -f "$1/$f" ] || return 1
+		readable_file "$1/$f" || return 1
 	done
 }
 
+roots=("${PSTACK_ROOT:-$HOME/.agents}")
+if [ -z "${PSTACK_ROOT:-}" ] && [ ! -s "$HOME/.agents/skills/poteto-mode/SKILL.md" ]; then
+	codex="${CODEX_HOME:-$HOME/.codex}"
+	for host in "$HOME/.claude" "$HOME/.cursor" "$codex"; do
+		while IFS= read -r dir; do
+			[ -d "$dir/skills" ] && roots+=("$dir")
+		done < <(printf '%s\n' "$host"/plugins/cache/*/pstack/* | sort -Vr)
+	done
+	roots+=("$codex" "$HOME/.claude" "$HOME/.cursor")
+fi
+
 pstack=""
 execution=local
-if [ -n "${PSTACK_ROOT:-}" ]; then
-	roots=("$PSTACK_ROOT")
-else
-	roots=()
-	for host in .claude .cursor .codex; do
-		while IFS= read -r dir; do
-			roots+=("$dir")
-		done < <(ls -d "$HOME/$host"/plugins/cache/*/pstack/* 2>/dev/null | sort -Vr)
-	done
-	roots+=("${CODEX_HOME:-$HOME/.codex}" "$HOME/.agents")
-fi
 for r in "${roots[@]}"; do
-	[ -d "$r/skills/poteto-mode" ] || [ -f "$r/skills/blast-radius/SKILL.md" ] || continue
+	[ -d "$r/skills/poteto-mode" ] || readable_file "$r/skills/blast-radius/SKILL.md" || continue
 	[ -n "$pstack" ] || pstack="$r"
 	if has_stack "$r"; then
 		pstack="$r"
@@ -50,23 +51,32 @@ for r in "${roots[@]}"; do
 done
 
 say execution "$execution"
-if [ -n "$pstack" ] && [ -f "$pstack/skills/blast-radius/SKILL.md" ]; then
+if [ -n "$pstack" ] && readable_file "$pstack/skills/blast-radius/SKILL.md"; then
 	say impact blast-radius
 else
 	say impact native
 fi
 
+# Fire ships beside agent-ready or as a standalone skill, independently of pstack.
+skill_dir="$(CDPATH= cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+cleanup=native
+for dir in "${skill_dir%/*}" "$HOME/.agents/skills" "${CODEX_HOME:-$HOME/.codex}/skills" \
+	"$HOME/.claude/skills" "$HOME/.cursor/skills"; do
+	if readable_file "$dir/fire/SKILL.md" && readable_file "$dir/fire/references/dead-code-risk.md"; then
+		cleanup="$dir/fire/SKILL.md"
+		break
+	fi
+done
+say cleanup "$cleanup"
+
 # A principle can be installed on its own. Report paths without loading the skills.
-if [ -z "${PSTACK_ROOT:-}" ]; then
-	roots+=("$HOME/.claude" "$HOME/.cursor")
-fi
-guide="$(dirname "${BASH_SOURCE[0]}")/../references/principles.md"
+guide="$skill_dir/references/principles.md"
 while IFS= read -r name; do
 	source_file=native
 	for r in "$pstack" "${roots[@]}"; do
 		[ -n "$r" ] || continue
 		f="$r/skills/principle-$name/SKILL.md"
-		if [ -f "$f" ] && [ -r "$f" ] && [ -s "$f" ]; then
+		if readable_file "$f"; then
 			source_file="$f"
 			break
 		fi
@@ -86,6 +96,6 @@ for f in "${stack_files[@]}" \
 	skills/architect/references/design-red-flags.md \
 	skills/poteto-mode/playbooks/{multi-phase-plan,bug-fix}.md \
 	skills/poteto-mode/scripts/check-plan.mjs; do
-	if [ -f "$pstack/$f" ]; then say ok "$f"; else say native "$f missing, use the native method"; fi
+	if readable_file "$pstack/$f"; then say ok "$f"; else say native "$f missing, use the native method"; fi
 done
 exit 0
