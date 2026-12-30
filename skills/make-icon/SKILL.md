@@ -1,12 +1,12 @@
 ---
 name: make-icon
-description: Use when an app icon request is visually ambiguous or calls for minimalist symbols, tactile mascots, hand-drawn ink objects, translucent card layers, modular toy bricks, or classic skeuomorphic objects.
+description: Use when an app icon request is visually ambiguous or calls for minimalist symbols, tactile mascots, hand-drawn ink objects, painterly translucent objects, translucent card layers, modular toy bricks, or classic skeuomorphic objects.
 disable-model-invocation: true
 ---
 
 # Make Icon
 
-Choose one route. Hand-drawn ink objects use the local reference directly; other requests select exactly one downstream skill. Do not blend full rule sets.
+Choose one route. Hand-drawn ink objects and painterly translucent objects use their local reference directly; other requests select exactly one downstream skill. Do not blend full rule sets.
 
 **DOWNSTREAM SKILLS:**
 
@@ -20,6 +20,7 @@ If the selected skill is unavailable, tell the user which repository is required
 | Observable request signal | Select |
 |---|---|
 | Thick, imperfect ink contours; plain light ground; a recognizable object simplified with a few curved divisions | [Hand-drawn ink object](references/hand-drawn-ink-object.md), directly |
+| Hand-painted light on rounded 3D objects; translucent color overlap; pastel brush patches and fine dither grain; Jelly Painting reference | [Painterly translucent object](references/painterly-translucent-object.md), directly |
 | Paper clay, cut paper, paper fiber, handmade tactility, shallow relief, soft contact shadows | `pebble-logo` |
 | App-icon family, pose-aware face, side/profile crop, several crop modes | `pebble-logo` |
 | Brand IP, logo-like symbol, extreme simplification, geometric compression, two subject colors, 32 px recognition | `ip-as-logo` |
@@ -33,7 +34,7 @@ When signals conflict, identify which requested property defines the visual iden
 - Explicit near-flat brand-symbol treatment usually selects `ip-as-logo`; do not add a clay rendering merely because the user also says “soft.”
 - If both are explicit and neither is clearly secondary, ask the choice question below.
 
-For the hand-drawn ink route, read its reference and generate directly; it intentionally replaces mascot anatomy, corner-emergence, and filled-shape rules. Otherwise load and follow only the selected downstream skill. Preserve the user's subject, palette, quantity, crop, and platform requirements.
+For either direct route, read its reference and generate directly; it intentionally replaces mascot anatomy, corner-emergence, and filled-shape rules. A painterly translucent request uses painted volume and transmission rather than paper-clay material or flat brand-symbol rules. Otherwise load and follow only the selected downstream skill. Preserve the user's subject, palette, quantity, crop, and platform requirements.
 
 ## Optional Style References
 
@@ -64,7 +65,7 @@ If the request concerns the current product, inspect read-only product context f
 
 ## Handoff Contract
 
-State the selected direction in one short sentence, then execute it. If the user names either downstream skill or the hand-drawn ink reference, route there without asking unless the request is internally contradictory.
+State the selected direction in one short sentence, then execute it. If the user names either downstream skill or either direct reference, route there without asking unless the request is internally contradictory.
 
 ## Common Mistakes
 
