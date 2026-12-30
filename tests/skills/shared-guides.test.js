@@ -6,51 +6,109 @@ const test = require('node:test');
 
 const skills = path.resolve(__dirname, '../../skills');
 const plugin = path.resolve(skills, '../plugins/supermario/skills');
-const adapter = '_shared/pstack-adapter.md';
-const principle = 'principle-prove-code-is-unused/SKILL.md';
-const consumers = [
-  ['fire', 'SKILL.md', adapter],
-  ['agent-ready', 'SKILL.md', adapter],
-  ['fire', 'SKILL.md', principle],
-  ['agent-ready', 'references/principles.md', principle],
-  ['clean-code', 'SKILL.md', principle],
-];
+const sources = {
+  'pstack-adapter.md': '_shared/pstack-adapter.md',
+  'prove-code-is-unused.md': 'principle-prove-code-is-unused/SKILL.md',
+  'less-is-more.md': 'principle-less-is-more/SKILL.md',
+};
 
-function linkedGuide(dir, entry, source) {
-  const caller = path.join(dir, entry);
-  const filename = source === adapter ? 'pstack-adapter.md' : 'prove-code-is-unused.md';
-  const links = fs.readFileSync(caller, 'utf8').matchAll(/\]\(([^)#]+)(?:#([\w-]+))?\)/g);
-  const link = [...links].find(([, file]) => path.basename(file) === filename);
-  assert.ok(link, caller + ' must link to ' + filename);
-  const file = path.resolve(path.dirname(caller), link[1]);
-  assert.equal(file, path.join(dir, 'references', filename));
-  if (link[2]) {
-    const headings = fs.readFileSync(file, 'utf8').matchAll(/^## (.+)$/gm);
-    assert.ok([...headings].some(m => m[1].toLowerCase().replaceAll(' ', '-') === link[2]), link[2]);
+function guideLinks(dir) {
+  const pages = ['SKILL.md'];
+  for (const folder of ['references', 'playbooks']) {
+    if (!fs.existsSync(path.join(dir, folder))) continue;
+    for (const file of fs.readdirSync(path.join(dir, folder), { recursive: true })) {
+      if (file.endsWith('.md') && !Object.hasOwn(sources, path.basename(file))) pages.push(path.join(folder, file));
+    }
   }
-  return file;
+  const links = [];
+  for (const page of pages) {
+    const text = fs.readFileSync(path.join(dir, page), 'utf8');
+    for (const [, label, file, anchor] of text.matchAll(/\[([^\]\n]+)\]\(([^)#\n]+)(?:#([\w-]+))?\)/g)) {
+      const name = path.basename(file);
+      if (Object.hasOwn(sources, name)) links.push({ page, label, file, name, anchor });
+    }
+  }
+  return links;
 }
 
-test('skill references resolve to one source in the checkout and plugin', () => {
-  for (const root of [skills, plugin]) {
-    for (const [name, entry, source] of consumers) {
-      const file = linkedGuide(path.join(root, name), entry, source);
-      assert.ok(!path.isAbsolute(fs.readlinkSync(file)));
-      assert.equal(fs.realpathSync(file), fs.realpathSync(path.join(skills, source)));
+const consumers = fs.readdirSync(skills)
+  .filter(name => fs.existsSync(path.join(skills, name, 'SKILL.md')))
+  .map(name => ({ name, links: guideLinks(path.join(skills, name)) }));
+
+test('shared references resolve to one source in the checkout and plugin', () => {
+  for (const { name, links } of consumers) {
+    const refs = path.join(skills, name, 'references');
+    const installed = Object.keys(sources).filter(file => fs.existsSync(path.join(refs, file)));
+    assert.deepEqual([...new Set(links.map(link => link.name))].sort(), installed.sort(), name);
+    for (const link of links) {
+      const relative = path.join(path.dirname(link.page), link.file);
+      assert.equal(relative, path.join('references', link.name), name);
+      for (const root of [skills, plugin]) {
+        const file = path.join(root, name, relative);
+        assert.ok(!path.isAbsolute(fs.readlinkSync(file)));
+        assert.equal(fs.realpathSync(file), fs.realpathSync(path.join(skills, sources[link.name])));
+      }
+      if (link.anchor) {
+        const guide = fs.readFileSync(path.join(refs, link.name), 'utf8');
+        const headings = [...guide.matchAll(/^## (.+)$/gm)].map(m => m[1].toLowerCase().replaceAll(' ', '-'));
+        assert.ok(headings.includes(link.anchor), name + '#' + link.anchor);
+      }
     }
   }
 });
 
-test('standalone copies retain each guide without sibling skills or pstack', async t => {
+test('standalone copies retain the guides without sibling skills or pstack', async t => {
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'shared guides '));
   t.after(() => fs.rmSync(scratch, { recursive: true, force: true }));
-  for (const [name, entry, source] of consumers) {
+  for (const { name, links } of consumers) {
+    if (!links.length) continue;
     const dir = path.join(scratch, name);
-    if (!fs.existsSync(dir)) {
-      await fs.promises.cp(path.join(skills, name), dir, { recursive: true, dereference: true });
+    await fs.promises.cp(path.join(skills, name), dir, { recursive: true, dereference: true });
+    for (const link of links) {
+      const file = path.resolve(dir, path.dirname(link.page), link.file);
+      assert.ok(fs.lstatSync(file).isFile());
+      assert.deepEqual(fs.readFileSync(file), fs.readFileSync(path.join(skills, sources[link.name])));
     }
-    const file = linkedGuide(dir, entry, source);
-    assert.ok(fs.lstatSync(file).isFile());
-    assert.equal(fs.readFileSync(file, 'utf8'), fs.readFileSync(path.join(skills, source), 'utf8'));
+  }
+});
+
+test('Mario Mode exposes every playbook and its local references in Cursor and standalone', async t => {
+  const standalone = fs.mkdtempSync(path.join(os.tmpdir(), 'mario-mode-'));
+  t.after(() => fs.rmSync(standalone, { recursive: true, force: true }));
+  const source = path.join(skills, 'mario-mode');
+  await fs.promises.cp(source, standalone, { recursive: true, dereference: true });
+  const playbooks = fs.readdirSync(path.join(source, 'playbooks')).map(file => 'playbooks/' + file);
+  for (const dir of [standalone, path.resolve(skills, '../.cursor/skills/mario-mode')]) {
+    const linked = new Set();
+    for (const page of ['SKILL.md', ...playbooks]) {
+      const file = path.join(dir, page);
+      const text = fs.readFileSync(file, 'utf8');
+      for (const [, target] of text.matchAll(/\]\((?!https?:)([^)#\n]+\.md)(?:#[^)]+)?\)/g)) {
+        const dest = path.resolve(path.dirname(file), target);
+        assert.ok(fs.existsSync(dest), page + ' → ' + target);
+        if (page === 'SKILL.md') linked.add(path.relative(dir, dest));
+      }
+    }
+    for (const page of playbooks) assert.ok(linked.has(page), page);
+  }
+});
+
+test('named adapter links identify pstack skills or Markdown files', () => {
+  const methods = new Set();
+  for (const { links } of consumers) {
+    for (const { name, label } of links) {
+      if (name !== 'pstack-adapter.md') continue;
+      if (label === 'pstack adapter' || label === 'Host compatibility') continue;
+      assert.match(label, /^`[a-z0-9-]+(?:\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\.md)?`$/);
+      methods.add(label.slice(1, -1));
+    }
+  }
+  assert.ok(methods.has('technical-writing'));
+  assert.ok(methods.has('poteto-mode/playbooks/opening-a-pr.md'));
+  if (!process.env.PSTACK_TEST_ROOT) return;
+  const root = path.join(process.env.PSTACK_TEST_ROOT, 'skills');
+  for (const method of methods) {
+    const guide = method.endsWith('.md') ? method : path.join(method, 'SKILL.md');
+    assert.ok(fs.readFileSync(path.join(root, guide), 'utf8').trim(), guide);
   }
 });

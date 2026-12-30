@@ -5,8 +5,6 @@ description: "Use to restate your understanding of the user's goal and the probl
 
 # In Your Own Words
 
-Explain, in your own words, what you understand the user wants to achieve and which problem they are trying to solve. Use the current request and conversation context. Keep the user's important constraints, distinguish assumptions from stated intent, and mention material uncertainty without inventing requirements.
+Use the distinct pstack [`in-your-own-words`](references/pstack-adapter.md) guide when available. Otherwise restate the user's goal and the problem in your own words. Keep important constraints and separate assumptions from stated intent.
 
-Keep the response concise. This is an understanding check, not an implementation plan, a completion report, or an imitation of the user's voice. If the user asks only for a restatement, end there. When using this skill as part of another request, continue the requested work without adding a confirmation gate.
-
-Pair this with [what-have-done](../what-have-done/SKILL.md): this skill aligns on the intended outcome before or during work; its companion explains the actual outcome and verification afterward. Do not automatically chain the two skills.
+Keep it brief. If the user asked only for a restatement, stop there. Otherwise continue the task without waiting for confirmation. Never start `what-have-done` automatically.

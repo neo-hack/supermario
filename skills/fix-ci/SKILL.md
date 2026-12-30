@@ -51,18 +51,15 @@ Capture the failing workflow name, job name, step name, command, exit code, and 
 
 Continue to repair only when authorized. Otherwise report the failure evidence without changing code.
 
-### 2. Apply Systematic Debugging
+### 2. Diagnose the failure
 
-Use `superpowers:systematic-debugging` before proposing or applying fixes.
+Use [`principle-fix-root-causes`](references/pstack-adapter.md) to locate the first wrong decision. For a regression, use [`why`](references/pstack-adapter.md) to check the intent of the introducing change.
 
-Follow its phases explicitly:
+Follow the reproduction and verification steps of [`poteto-mode/playbooks/bug-fix.md`](references/pstack-adapter.md) within the requested scope. Without those guides, compare the failing job to a passing run and test one explanation at a time.
 
-1. Root cause investigation: read the full relevant CI error, reproduce locally when possible, inspect recent changes, and trace the failing path.
-2. Pattern analysis: find a similar passing workflow, script, config, or test in this repository and compare differences.
-3. Hypothesis and testing: state one concrete root-cause hypothesis and test it with the smallest useful command or code change.
-4. Implementation: create or run the narrowest failing test/reproduction, make one root-cause fix, then verify.
+Never patch from a log fragment alone. Confirm the cause with a reproduction or job evidence that distinguishes it from other explanations. Replay the same command after the smallest supported fix. A local pass still needs confirmation on CI.
 
-Never make speculative "try this" changes from a log fragment alone. If three fix attempts fail, stop and ask for architectural direction instead of stacking more patches.
+If three fixes fail, stop and ask for direction. Keep commits, pushes, and monitoring under steps 4 and 5.
 
 ### 3. Reproduce Locally
 

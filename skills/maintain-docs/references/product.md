@@ -179,7 +179,7 @@ Prefer flow descriptions that show dependency between steps:
 
 1. The user asks for a documentation change.
 2. The agent identifies the target document.
-3. The agent reads the general style reference and matching document reference.
+3. The agent reads the reference for the selected document.
 4. The agent scans repository facts before drafting.
 5. The agent edits the document and self-checks claims against evidence.
 6. The agent reports changed files, references read, verified facts, and checks run.
@@ -253,7 +253,7 @@ The product should feel clean, modern, and beautiful.
 
 When creating a new `PRODUCT.md`:
 
-1. Read `references/elements-of-style.md` and this reference.
+1. Identify the product decision the reader needs to make.
 2. Search for existing product, roadmap, design, issue, route, screen, command, prompt, example, and test evidence.
 3. Read the files that support product claims.
 4. Draft only claims that are supported or marked as assumptions.

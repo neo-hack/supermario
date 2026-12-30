@@ -4,86 +4,85 @@ description: >-
   Use proactively for UI building, polishing, refactoring, redesigning,
   reference adaptation, motion, and mobile tasks on Web, Expo, and SwiftUI/iOS,
   even when the user does not name Mario Mode. Select the matching playbook
-  before editing UI files. Combines Emil Kowalski's design-engineering craft,
-  official aiforui.dev workflows, and poteto-mode's engineering discipline.
+  before editing UI files.
 ---
 
-# Mario Mode Playbook (Emil × Poteto)
+# Mario Mode
 
-Own routing, sequencing, and verification. Do not restate rules owned by delegated skills. Read the current leaf skill when its trigger fires and keep its detailed guidance in that skill.
+Choose one UI playbook. Keep design decisions, user approvals, and verification here. Use specialists for the step that needs them.
 
-Resolve external skills through the host's discovery and reading mechanism by name. Do not infer installation paths. Use file reference links only for Supermario-owned skills bundled with this mode.
+## Choose a playbook
 
-## Mode Routing
+State the goal, surface, platform, and smallest sufficient change. Open the matching playbook and put its steps in the task list before editing. If no task list is available, keep a short plan in the session.
 
-Pick one playbook, open it, and copy its steps into the todo list before editing any file.
-
-| Request shape | Playbook | Orchestration focus |
-| --- | --- | --- |
-| Improve feel, spacing, typography, states, layout stability, or motion on existing UI | [playbooks/polish.md](./playbooks/polish.md) | Baseline → subtract → specialist polish → real-surface proof |
-| Reshape component structure, primitives, tokens, or styles without changing look or behavior | [playbooks/refactor.md](./playbooks/refactor.md) | Pin equivalence → reshape in verified slices |
-| Change layout/interactions, add UI states, or adapt UI to a reference | [playbooks/modify.md](./playbooks/modify.md) | Lock the delta → choose research/prototype/direct build → implement and verify |
-| Clean-slate visual/interaction overhaul (`redesign` / `forget-design`) | [playbooks/redesign.md](./playbooks/redesign.md) | Preserve product contracts → explore → promote a chosen direction |
-| Build a brand-new UI piece | [playbooks/build-something-new.md](./playbooks/build-something-new.md) | Prototype if needed → build → stress-test → verify |
-| Full motion sweep on an existing app | [playbooks/existing-app.md](./playbooks/existing-app.md) | Remove → audit → find → build accepted proposals → performance |
-| Touch-first mobile UI, drawers, sheets, or gestures | [playbooks/build-for-mobile.md](./playbooks/build-for-mobile.md) | Primitive → platform specialists → device verification |
-
-If a request mixes refactor and polish or feature changes, ship the behavior-preserving refactor slice first.
-
-## Non-Negotiables
-
-1. **Goal and scope first.** Restate the goal, target surface, platform, and smallest sufficient change. Apply `principle-never-block-on-the-human` for reversible work.
-2. **Design sources before pixels.** Read `DESIGN.md`, `PRODUCT.md`, token files, and existing primitives before implementation. Only `playbooks/redesign.md` may suspend the old visual sources during exploration.
-3. **Less is more.** Read and apply [$principle-less-is-more](../principle-less-is-more/SKILL.md). Apply `principle-subtract-before-you-add` before adding surface.
-4. **Experience and diff discipline.** Read `principle-experience-first` and `principle-laziness-protocol` when tradeoffs arise.
-5. **State modeling.** Read `principle-model-the-domain` before implementing complex UI state.
-6. **Motion guidance.** Read `emil-design-eng` and the relevant `improve-animations` documents for all motion decisions and values.
-7. **Real-surface proof.** Apply `principle-prove-it-works` on the matching browser, simulator, preview, or device. Cover the states required by the delegated skills and the user's request.
-8. **Subagent kickoff.** When delegating through `poteto-mode`, follow its current worker instructions and keep design judgment and final sign-off in the lead thread.
-9. **Verifiable slices.** Apply `principle-sequence-verifiable-units` and run the project's relevant checks before finishing.
-
-## Specialist Delegation Table
-
-Read the named skill or document through the host when its condition applies. Detailed rules belong to these references.
-
-| Need | Delegate to |
+| Request | Playbook |
 | --- | --- |
-| Core design-engineering craft and single-element motion | `emil-design-eng` |
+| Improve spacing, typography, feel, stability, or individual animations | [Polish](./playbooks/polish.md) |
+| Reshape components, primitives, or tokens while preserving appearance and behavior | [Refactor](./playbooks/refactor.md) |
+| Change layout, interactions, or states, or adapt a reference | [Modify](./playbooks/modify.md) |
+| Replace the visual system or interaction model, including `forget-design` | [Redesign](./playbooks/redesign.md) |
+| Create a new component or surface | [Build something new](./playbooks/build-something-new.md) |
+| Review motion across an existing app | [Existing app](./playbooks/existing-app.md) |
+| Build touch-first UI, drawers, or gestures | [Build for mobile](./playbooks/build-for-mobile.md) |
+
+For mixed work, verify the behavior-preserving refactor before making intentional visual or interaction changes.
+
+## Use the right guide
+
+Read [Less Is More](references/less-is-more.md), `DESIGN.md`, `PRODUCT.md`, and the project's tokens and primitives where present. Only redesign may set aside the old visual system during exploration. Keep the product constraints.
+
+Use the [pstack adapter](references/pstack-adapter.md) for linked pstack methods. Read only the guide for the current decision. Keep the selected UI playbook and its approval steps. If a guide is missing, follow the local action in that step. A small visual fix needs no engineering playbook.
+
+| When | Action |
+| --- | --- |
+| The work is reversible and the goal is clear | Proceed within scope using [`principle-never-block-on-the-human`](references/pstack-adapter.md). Respect explicit selection steps. |
+| The user asks to resume a design | Use [`recall`](references/pstack-adapter.md) with authorized sources. Check the last approved direction against the current brief and files. |
+| An existing interaction is unclear | Trace the input to rendered state with [`how`](references/pstack-adapter.md). For disputed intent, use [`why`](references/pstack-adapter.md) to check the design record. |
+| A new control or option competes with the primary task | Apply [`principle-subtract-before-you-add`](references/pstack-adapter.md). Remove redundant UI before expanding the surface. |
+| A design tradeoff affects the user | Use [`principle-experience-first`](references/pstack-adapter.md) to protect the main task and [`principle-laziness-protocol`](references/pstack-adapter.md) to limit the diff. |
+| UI states interact | Map events, valid states, and transitions with [`principle-model-the-domain`](references/pstack-adapter.md) before implementation. |
+| A new feature changes shared behavior | Use [`poteto-mode/playbooks/feature.md`](references/pstack-adapter.md) to trace consumers and plan how to update and test them. |
+| Several surfaces need independent checks | If delegation is permitted, use [`swarm`](references/pstack-adapter.md) for read-only checks with one owner per surface. Otherwise check them in sequence. Reconcile the evidence yourself. |
+
+When delegating through Poteto Mode, follow its [`poteto-mode/worker.md`](references/pstack-adapter.md) instructions. Keep design judgment and final verification with the lead.
+
+## UI specialists
+
+Resolve these skills by name through the host. For motion decisions, read `emil-design-eng` and the relevant `improve-animations` documents. If a specialist is unavailable, use project conventions and report any checks you could not perform.
+
+| Need | Specialist |
+| --- | --- |
+| Design craft and single-element motion | `emil-design-eng` |
 | Motion review, removal, interruption, performance, audit, or discovery | `improve-animations` |
 | Multi-element motion | `choreograph` |
 | Drag, swipe, sheets, and snap points | `gestures` |
 | Layout stability | `fix-layout-shift` |
+| Web or Expo primitives | `pick-ui-library` |
 | Expo animation | `animate-expo` |
-| Apple and SwiftUI interaction feel | `apple-design` |
+| Apple interaction and SwiftUI implementation | `apple-design`, `write-swift` |
 | Mobile web ergonomics | `mobile-native` |
-| Worst-case UI data and states | `break-ui` |
-| UI pattern research | `ui-research` |
-| Competing design directions | `prototype` |
-| Encode approved design lessons | `learn-taste` |
-| Swift and SwiftUI implementation | `write-swift` |
-| Pixel-exact migration | `poteto-mode` visual-parity playbook |
-| Final prose | `unslop` |
+| Worst-case data and states | `break-ui` |
+| Unfamiliar patterns or competing directions | `ui-research`, `prototype` |
+| Approved design lessons | `learn-taste` |
 
-## Platform Verification Matrix
+## Verify the result
 
-| Stack | Real-surface proof |
+For multi-step changes use [`principle-sequence-verifiable-units`](references/pstack-adapter.md). Check each change before building on it. Run the relevant project checks and apply [`principle-prove-it-works`](references/pstack-adapter.md) to the requested behavior and specialist checks.
+
+| Platform | Evidence |
 | --- | --- |
 | Web | Drive the browser across relevant states, widths, themes, and input modes. |
-| Expo / React Native | Run the matching simulator or device flow and test gestures on the appropriate surface. |
-| Native iOS / SwiftUI | Capture and inspect screenshots of every affected state. Do not substitute a successful build or HTML prototype for native rendered evidence. |
+| Expo or React Native | Replay the flow and gestures on a matching simulator or device. Flag checks that need hardware. |
+| Native iOS or SwiftUI | Capture and inspect every affected state on a native preview, simulator, or device. A build or HTML mockup cannot prove native rendering. |
 
-Run the platform checks required by the delegated skills instead of maintaining a second checklist here.
+If the surface is unavailable, identify the unverified states. A failed check stays failed.
 
-## Required Reply Format
+## Reply
 
-Apply `unslop` to the reply and lead with what changed for the user.
-
-1. **Goal & mode** — Name the playbook, target surface, and principles whose leaf `SKILL.md` you read.
-2. **Changes** — Use one table for concrete UI changes:
+Use [`unslop`](references/pstack-adapter.md) for the final wording. Lead with the user-visible result. Name the playbook, surface, and any principles you read that changed a decision. Include any evidence the playbook requests.
 
 | Location | Before | After | Why |
 | --- | --- | --- | --- |
 | `file:line` | Previous behavior | New behavior | User-facing or structural reason |
 
-3. **Verification** — List exact checks and surfaces, labeled `verified`, `measured`, or `inferred`.
-4. **Open decisions** — Include only genuine product or design tradeoffs.
+List the exact checks and surfaces. Distinguish verified results, measurements, inferences, and gaps. Include only open decisions that require product or design judgment.

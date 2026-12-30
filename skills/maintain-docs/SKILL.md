@@ -18,7 +18,7 @@ Keep these six repository documents aligned with the project they describe. Pref
 | `CONTRIBUTING.md` | Contributor setup, checks, and PR workflow | `references/contributing.md` |
 | `TUTORIAL.md` | Guided completion of a project task | `references/tutorial.md` |
 
-Read `references/elements-of-style.md` and the matching reference before drafting or editing.
+Read the matching document reference before drafting or editing.
 
 Engineering notes, such as `docs/notes/`, belong to `maintain-notes`. Keep validation steps, thresholds, and phased plans out of `PRODUCT.md`: they expire, so they go in notes or an issue.
 
@@ -114,7 +114,7 @@ Do not invent commands, defaults, paths, badges, options, types, examples, capab
 
 ### Phase 4: Write or Edit
 
-Use the matching reference and `references/elements-of-style.md`.
+Use [`technical-writing`](references/pstack-adapter.md) to organize the material around the reader's task. Apply its [`unslop`](references/pstack-adapter.md) pass to new prose. Keep the project's vocabulary and the document rules above. Without these guides, use direct language and verified examples. Consult [The Elements of Style](references/elements-of-style.md) only for a specific English usage question.
 
 For README targets, obey the extra hard blocks in `references/readme.md`:
 

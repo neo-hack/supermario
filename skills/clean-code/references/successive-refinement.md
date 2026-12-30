@@ -1,13 +1,10 @@
 # Successive Refinement
 
-Each pass leaves the code simpler than it found it.
+Pick one issue in the requested scope. Start with names and local control flow. For structural decisions, use the matching guide.
 
-- Start with names and local structure. Simplify control flow, then choose extraction or inlining according to which reduces reader load.
-- DRY: one rule, one place. Extract only when the duplication is the same rule, not similar-looking code.
-- KISS: prefer the obvious local fix over a new abstraction.
-- YAGNI: do not add extension points, extra types, or layers for a future need.
-- One class of issue per pass when several issues remain.
-- Re-read the code after each pass. Do not keep a stale plan.
-- Stop when a pass would only reshuffle style or rename without adding clarity.
-- Verification after every pass is part of the refinement, not a final extra.
-- Leave remaining issues in the report instead of forcing a speculative rewrite.
+| Decision | pstack guide | Local check |
+| --- | --- | --- |
+| Extract or inline a helper? | [`principle-minimize-reader-load`](pstack-adapter.md) | Prefer the version where the reader follows fewer calls and tracks less mutable state. |
+| Share an abstraction? | [`principle-laziness-protocol`](pstack-adapter.md) | Extract only if the same rule must change in both places. Leave coincidental similarity alone. |
+
+Skip abstractions that serve only a possible future need. Verify the pass and reread the diff. Stop when another change would only reshuffle the code.

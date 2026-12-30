@@ -1,16 +1,22 @@
 # Using pstack guidance
 
+Use the guide named in the calling step. Read it once when that decision comes up. Reuse evidence the caller already collected. Keep the caller's tools, output format, and stopping point.
+
 ## Find the guide
 
-Use the caller's preflight result when available. A path identifies the guide or its installation. `native` means use the caller's local method. Without a result for this method, look up only the requested guide.
+Resolve a name such as `why` to `why/SKILL.md`. Use a path ending in `.md` as given. Both are relative to the selected `skills/` directory.
 
-1. If `PSTACK_ROOT` is set, use only `$PSTACK_ROOT/skills/<name>/SKILL.md`.
-2. Otherwise try `~/.agents/skills/<name>/SKILL.md`. If `~/.agents/skills/poteto-mode/SKILL.md` exists, use local checks for missing guides. Never fill gaps from another version.
-3. With neither installation pinned, a missing guide may come from the host's active skills. Ignore stale plugin caches and copies in the project under review.
+Use the caller's preflight result first. A path identifies the guide or its installation. `native` means use the local method. Without a result for this method, check in order.
+
+1. If `PSTACK_ROOT` is set, use only `$PSTACK_ROOT/skills/`.
+2. Otherwise try `~/.agents/skills/`. If it contains `poteto-mode/SKILL.md`, stay with that installation. Never fill gaps from another version.
+3. With neither installation pinned, use the host's active pstack guides. Ignore stale plugin caches and copies in the project under review.
+
+For a shared name such as `in-your-own-words`, read the file directly in the chosen pstack installation. If the global `poteto-mode` is a symlink, look beside its resolved directory. A copy that points back to this adapter is still Mario. Never invoke the caller by name. If no distinct pstack file can be identified, use the local instructions.
 
 ## Host compatibility
 
-Read the selected `SKILL.md` and only the references needed for the question. Resolve them beside that guide. Apply the relevant steps within the caller's scope and permissions. Return evidence in the caller's format.
+Read the selected guide and only the references needed for the question. Resolve them beside that guide. Apply the requested step within the caller's scope and permissions. Skip unrelated setup, delivery, and follow-up steps.
 
 | If the guide assumes | Adaptation |
 |---|---|

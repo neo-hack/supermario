@@ -4,7 +4,7 @@ Use this reference when generating `build-up.html` or deciding whether a module 
 
 ## Purpose
 
-Build-Up teaches the project as a learning order: start with the smallest useful behavior, then add one capability at a time until the reader can understand the complete system. It is not the actual development order and not a historical commit sequence unless git history is explicitly cited.
+Use the progressive diagram technique in [`teach`](pstack-adapter.md) with the existing Mermaid renderer. Start with the smallest useful behavior. Reuse the previous diagram and add one capability per step. The route is not a historical commit sequence unless you cite Git evidence.
 
 ## Project-Level Build-Up
 

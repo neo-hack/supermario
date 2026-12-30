@@ -31,7 +31,7 @@ A collection of agent skills for documentation, code annotation, visual mockups,
 | [ux-explore](skills/ux-explore/SKILL.md) | Systematically explore a web page's interactive elements, record interactions, and produce a UX audit report. | `:compass:` | 🚧 WIP |
 | [what-have-done](skills/what-have-done/SKILL.md) | Summarize the full session by default, or changes since its last completed report when incremental mode is requested. | `:memo:` | ✅ Available |
 
-**Mario Mode optional dependencies** — The playbooks link to separately installed skills such as `emil-design-eng` and `poteto-mode`. Install the skills your workflow uses alongside `mario-mode` so those relative links resolve.
+Mario Mode includes its seven UI playbooks and the Less Is More principle. It looks up optional design skills such as `emil-design-eng` by name through your agent. For engineering guidance, see [Optional pstack integration](#optional-pstack-integration).
 
 ## Quick Start
 
@@ -77,6 +77,21 @@ Use the mockup skill to wrap this screenshot in a Chrome frame.
 
 Review skills before installing. The skills.sh ecosystem runs routine security audits, but cannot guarantee the quality or security of every skill.
 
+### Optional pstack integration
+
+Run the same Supermario commands with or without pstack. Skills with a matching guide read it when the decision comes up. If the guide is missing, they use local instructions. A global `~/.agents/skills` installation needs no setup. Set `PSTACK_ROOT` to the directory containing pstack's `skills/` to select a particular installation.
+
+| Task | What pstack contributes | What Supermario keeps |
+| --- | --- | --- |
+| Write docs or release notes | `technical-writing` and `unslop` | Project facts, document structure, package names, and release impact |
+| Prepare a PR or diagnose CI | The PR outline and bug reproduction steps | Repository templates, check status for the current commit, and authorization to publish or repair |
+| Refactor or explain code | Reader load, `how`, and `why` | Edit boundaries, rollback, and source evidence |
+| Build or change UI with `mario-mode` | Feature planning, refactoring, pixel comparisons, and `blast-radius` | Playbook selection, design approvals, and checks on the target platform |
+| Split independent work | `swarm` for modules, reviewers, or batches of notes | File ownership, coverage checks, and the final report |
+| Check a user journey | Behavior and verification principles | Browser evidence, supplied scenarios, and scoring |
+
+The [shared adapter](skills/_shared/pstack-adapter.md) explains how to use an installed guide within the current host's permissions. A guide cannot authorize a push, a provider change, or new access to user history.
+
 ## Development
 
 Skills are authored in `skills/<name>/SKILL.md` and mirrored into `.agents/skills/` for local agent consumption.
@@ -91,7 +106,7 @@ Each skill directory contains its own `SKILL.md` with usage instructions, workfl
 
 ### Reusing pstack guides
 
-`fire` and `agent-ready` share a short [pstack adapter](skills/_shared/pstack-adapter.md). Link it from a skill's references and tell the agent when to read it. Skills with their own availability checks can link directly to [Host compatibility](skills/_shared/pstack-adapter.md#host-compatibility).
+Link the adapter into the skill that needs it. Keep the trigger, expected result, and local fallback beside the decision.
 
 ```bash
 skill=skills/my-skill
@@ -99,7 +114,14 @@ mkdir -p "$skill/references"
 ln -s ../../_shared/pstack-adapter.md "$skill/references/pstack-adapter.md"
 ```
 
-Keep method selection and local fallbacks in the calling skill. For example, `fire` chooses `how` for a dynamic registration and can trace it locally if the guide is missing.
+In `SKILL.md`, use the pstack skill name or the file path relative to its `skills/` directory as the link label.
+
+```markdown
+For disputed design intent, use [`why`](references/pstack-adapter.md).
+If unavailable, inspect the introducing diff and label any inference.
+```
+
+Run `node --test tests/skills/shared-guides.test.js` to check links and standalone copies. Set `PSTACK_TEST_ROOT` to a full pstack checkout to check named links against the installed files too.
 
 `skills add` copies the linked Markdown file into individual skill installations. For a manual copy, use `cp -RL` to include the file. Refresh copied skills after changing the adapter.
 

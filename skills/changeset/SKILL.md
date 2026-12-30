@@ -69,7 +69,7 @@ Use this bump guide:
 
 ### 3. Write the File
 
-Use the standard Changesets shape:
+Apply [`technical-writing`](references/pstack-adapter.md) to the release note body. Name the behavior users will notice and any action they need to take. Preserve the selected package names and bumps.
 
 ```markdown
 ---

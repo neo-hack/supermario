@@ -1,14 +1,9 @@
-# Playbook: Build for Mobile
+# Build for mobile
 
-Use for touch-first Web, Expo, and native iOS interfaces.
+1. **Choose the primitive.** Check tokens and platform constraints. Use `pick-ui-library` for Web and Expo. Use `apple-design` and `write-swift` for native iOS.
+2. **Implement gestures.** Use `gestures` and the platform specialist, such as `animate-expo` or `apple-design`.
+3. **Check ergonomics.** Use `mobile-native` for mobile web and the matching platform guidance for native surfaces.
+4. **Check motion performance.** Use `improve-animations/PERFORMANCE.md` for changed gestures and animations.
+5. **Verify on the target platform.** Replay touch interactions on the appropriate mobile viewport, simulator, or device.
 
-Copy these steps into the todo list before editing:
-
-1. **Ground in tokens and platform.** Read `DESIGN.md`, token files, and the target platform constraints.
-2. **Choose the primitive.** Follow `pick-ui-library` for Web and Expo. Follow `apple-design` and `write-swift` for native iOS component choices.
-3. **Implement gestures.** Follow `gestures`, with `animate-expo` or `apple-design` for the target platform.
-4. **Check mobile ergonomics.** Follow `mobile-native` for Web and the relevant platform guidance for native surfaces.
-5. **Check motion performance.** Follow `improve-animations/PERFORMANCE.md` for changed gestures and animations.
-6. **Verify on the real surface.** Apply `principle-prove-it-works` using the appropriate mobile viewport, simulator, or physical device. Identify checks that require hardware.
-
-**Reply:** follow the parent `SKILL.md` Required Reply Format and include physical-device verification status.
+Report what you verified on physical hardware and which checks still require it.

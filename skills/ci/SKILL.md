@@ -203,7 +203,7 @@ If install fails, capture stderr, display a concise error, and advise the user t
 
 ### Verification
 
-List everything that was created, modified, or skipped in a final summary. Include:
+Apply [`principle-prove-it-works`](references/pstack-adapter.md) to the installed configuration. Read the generated files and check that hooks and workflows reference real scripts. Run available non-mutating validators. Report untested deployment steps separately.
 
 - Project type detected (JS / Mixed / Tauri / Pure Rust)
 - All files created, modified, or skipped
@@ -211,7 +211,7 @@ List everything that was created, modified, or skipped in a final summary. Inclu
 - **Tauri projects**: reminder that `tauri-action` requires `GITHUB_TOKEN` with `contents: write` permission
 - **Pure Rust projects**: reminder that `cargo-husky` hooks activate on first `cargo test`
 
-Confirm successful completion.
+Report completion only for verified steps.
 
 ## Error Handling
 

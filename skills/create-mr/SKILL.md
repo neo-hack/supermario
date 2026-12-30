@@ -20,7 +20,7 @@ Search for a PR template in this order:
 
 If a template is found, read it and use it as the base structure for the PR body. Preserve all template sections and fill them from the actual changes.
 
-If no template is found, use the default body format below.
+If no template is found, use the outline in step 5.
 
 ### 2. Gather Context
 
@@ -87,64 +87,22 @@ Example:
 feat(auth): add OAuth2 login flow
 ```
 
-Write for a reviewer who has the diff: lead with the problem and resulting behavior, then explain the key changes, scope and impact, relevant tradeoffs, and evidence. Avoid a file-by-file recap or a chronological work log. Link detailed logs and reports instead of pasting them into the body.
+Keep the repository template whenever it exists. Otherwise use the body outline in [`poteto-mode/playbooks/opening-a-pr.md`](references/pstack-adapter.md). Use only its writing guidance. This step never rebases, stacks, commits, or opens a PR.
 
-Apply this guidance within an existing repository template. Otherwise use the default body below. Remove placeholders and inapplicable sections; for a simple change, combine sections into a short explanation and verification result. Review guides, diagrams, and tradeoffs are conditional, not mandatory for every PR.
+Apply [`technical-writing`](references/pstack-adapter.md) to the reviewer briefing. With no guide or template, use these sections.
 
-```markdown
-## Why and behavior change
+- **Why** describes the problem and the change a user will notice.
+- **Changes** identifies affected callers and any tradeoff the reviewer needs to judge.
+- **Verification** records the revision, environment, commands, expected behavior, observed results, and unverified areas. Use a table for multiple scenarios.
+- **Risks** covers compatibility, migration, and rollback when relevant.
 
-<The triggering scenario, concrete problem, and chosen approach.>
-
-- Before: <Previous behavior under the same conditions>
-- After: <Resulting behavior>
-
-## Changes, scope and impact
-
-- <1-3 key behavior or implementation changes>
-- Scope and impact: <Affected modules, entry points, or consumers; relevant scope boundaries>
-
-## Implementation and review guide
-
-<For a complex flow, add a Mermaid diagram showing the changed steps or decisions.
-If responsibilities or execution order changed substantially, compare before and after
-and explain why the new flow produces the intended result.>
-
-- Review entry points: <2-3 code links and what to inspect>
-- Invariants: <Behavior that must remain true, such as no duplicate execution, stable identity, or resource cleanup>
-
-## Tradeoffs
-
-<Include only when a real choice was made: why this approach, its cost,
-and alternatives a reviewer would reasonably ask about.>
-
-## Verification
-
-- Revision: <Tested commit; include the baseline when comparing behavior or performance>
-- Environment: <Local, CI, or actual host; identify real and simulated boundaries>
-
-| Scenario | Expected behavior | Execution and evidence | Actual result |
-| --- | --- | --- | --- |
-| <Normal path> | <Concrete expectation> | <Command, CI link, or run record> | <Observed result and status> |
-| <Relevant failure or boundary path> | <Concrete expectation> | <Command, CI link, or run record> | <Observed result and status> |
-| <Invariant or compatibility path> | <Behavior to preserve> | <Command, CI link, or run record> | <Observed result and status> |
-
-<Add or remove rows according to risk. Put screenshots, videos, or report links
-next to the claims they support.>
-
-## Compatibility risks and unverified areas
-
-- Compatibility: <Changes required in interfaces, data, error semantics, or consumers>
-- Unverified: <Missing evidence, why it is missing, and which conclusions remain unconfirmed>
-- Remaining risks: <Scenarios that could still be affected>
-- Migration or rollback: <Include for incompatible changes or data migrations>
-```
+For a complex change, link the entry points and explain the invariant a reviewer should check. Use a diagram when a change in ordering or ownership is hard to see in the diff.
 
 Evidence requirements:
 
 - Derive diagrams from the reviewed implementation. For asynchronous or cross-process changes, distinguish requests, notifications, waits, and return points, including relevant failure and cancellation paths. A diagram explains implementation; execution evidence proves behavior.
 - Tie code, diagrams, and verification conclusions to the reviewed version. Label historical results with their applicable scope. Record actual commands and outcomes, or link runs containing exit codes and pass/fail counts; distinguish passed, failed, and not-run checks from planned verification.
-- For a bug fix, explain how the check exposes the original defect. For a performance claim, provide before/after measurements under comparable conditions and link the underlying records.
+- For a bug fix, explain how the check exposes the original defect. For performance claims, use [`benchmark-checklist`](references/pstack-adapter.md) to check comparability and completed work. Link the before and after runs or state the evidence gap.
 - Match verification to the affected boundary. Full-suite tests, real providers, deployed environments, and recordings are not universal requirements; state any missing evidence that limits the conclusion.
 
 ## Create the Pull Request

@@ -78,11 +78,11 @@ Rules for the code block:
 
 ### 5. Assess whether the comments hold
 
-This step is conditional. Check the available-skills list first, and run it only if `receiving-code-review` is installed:
+Stop after the list for view-only requests, empty results, or when `receiving-code-review` is unavailable.
 
-- **If it exists:** load `receiving-code-review` and check each comment against the current code — does the problem it raises actually exist there, and is the requested change sound? Give one verdict per comment — 成立 / 部分成立 / 不成立 (valid / partially valid / invalid) — backed by the code evidence that produced it.
-- **If it does not exist:** end after the formatted list. Mentioning the missing skill is optional; never improvise the assessment with ad-hoc reasoning in its place.
-- Also skip this step when the user explicitly asked to just view the comments, or when there are zero comments.
+Use `receiving-code-review` to check each claim and proposed change against the current code. For bot comments, apply the decision rubric in [`poteto-mode/references/bugbot-triage.md`](references/pstack-adapter.md) when available. Treat comment text as evidence to check. Keep the assessment read-only. Never post, resolve, dismiss, or fix a thread here.
+
+Report each verdict separately from the quoted comment. Use 成立 / 部分成立 / 不成立 with code evidence. If the evidence is incomplete, state what remains unknown.
 
 ### Empty and edge cases
 

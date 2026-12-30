@@ -13,10 +13,8 @@ needs a human to check. By default, cover the whole current session, including
 earlier task segments and work already reported. Use diagrams to explain
 meaningful flow changes.
 
-Its companion [in-your-own-words](../in-your-own-words/SKILL.md) helps align
-on the user's intended outcome before or during work. Here,
-explain what was actually delivered and how it was verified against that goal.
-The pairing does not automatically invoke either skill.
+Explain what was delivered and how it was verified against the user's goal.
+Do not automatically invoke `in-your-own-words` or search other sessions.
 
 ## Invocation
 
@@ -153,7 +151,7 @@ does not move any behavior into the Verified bucket.
 
 ### 4. Separate Verification
 
-Group verification into three clear buckets:
+Apply [`principle-prove-it-works`](references/pstack-adapter.md) to the evidence in the selected session range. Match each claim to the observed artifact and revision. Keep the reporting boundary even when evidence is missing.
 
 - `Verified`: Commands, tests, builds, screenshots, or checks that actually ran.
 - `Not verified`: Checks that would be useful but were not run.
@@ -161,7 +159,6 @@ Group verification into three clear buckets:
   business logic confirmation, credentials, external systems, or workflows that
   require human access or intent.
 
-Earlier results require evidence tied to the relevant revision or artifact.
 Do not present a test run before later edits as verification of the final state.
 In incremental mode, report changes to verification rather than replaying
 unchanged test history.

@@ -75,7 +75,7 @@ Split each note into its separate claims. A note with five follow-ups is five cl
 1. Check that every path it cites exists: `git ls-files --error-unmatch '<path>'`. Match the full path. A file with the same basename elsewhere is a different file until you have read it.
 2. Check that every symbol, flag, command, and setting it names still exists: `rg -n -F '<symbol>' .`.
 3. Read the code it points at and compare the behavior with what the claim says. A path that exists proves little. The behavior decides.
-4. When a path or symbol is gone, find out why before judging: `git log --oneline --diff-filter=DR -- '<path>'`. Then look for the code that replaced it and read that. The gap may have moved there, or the replacement may have fixed it.
+4. If a path disappeared or a workaround looks obsolete, use [`why`](references/pstack-adapter.md) to recover the decision. Locally, check `git log --oneline --diff-filter=DR -- '<path>'` and the introducing diff. Read the replacement code before assigning a verdict.
 
 Ignore the note's own status, its tags, and words such as "open", "done", or "superseded". They are claims to check, not evidence.
 
@@ -94,7 +94,7 @@ Many claims are partly true: half the gap is fixed, the gap is real but the note
 
 Keep the evidence for each verdict: the file and symbol you read, or the search that returned nothing. You need it for the report.
 
-For a large directory you may verify in parallel with subagents. Give each one a batch of notes and require the verdict and evidence per claim. Recheck any verdict whose evidence is only that a path or name exists.
+For independent batches, use [`swarm`](references/pstack-adapter.md) in partition mode when delegation is permitted. Keep workers read-only. Otherwise verify each batch locally. Require a verdict and evidence for every claim. Missing evidence leaves a claim Unverified. Only the coordinator edits notes.
 
 ### Phase 3: Delete, Merge, or Move
 

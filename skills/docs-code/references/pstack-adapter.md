@@ -1,0 +1,1 @@
+../../_shared/pstack-adapter.md

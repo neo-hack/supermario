@@ -111,6 +111,8 @@ Set `riskLevel` from the linked behavior case when one exists. If no behavior ca
 
 ## Case Generation
 
+For new cases, apply [`principle-test-behavior-not-implementation`](pstack-adapter.md) to choose a visible outcome. For example, after saving a preference, reopen the settings and check the value. Keep supplied scenarios unchanged and judge results only through the browser.
+
 Generate baseline behavior cases before processing raw element actions, then keep adding snapshot-derived behavior cases as the page reveals new states. Behavior cases have priority over mechanical element clicks. Generate normal behavior first when needed to understand the workflow, then generate boundary, interruption, sequence, recovery, state, and console-risk variants for high-risk models such as editors, forms, pickers, uploads, dialogs, search, and destructive actions. If a behavior case covers an element, do not repeat that element only to satisfy element coverage.
 
 Do not mark a feature complete after only opening a control, menu, picker, or popover. Opening reveals capability; it does not prove the capability works.
