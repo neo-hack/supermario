@@ -11,7 +11,7 @@ arguments:
 
 ## Core Rule
 
-Start with local evidence. Establish how the candidate could be reached and what would break if it disappeared. Treat untested code as high risk. Keep duplication report-only. A separate refactor needs its own request.
+Start with local evidence. Apply [Prove Code Is Unused](references/prove-code-is-unused.md) to each candidate and identify what could break if it disappeared. Treat untested code as high risk. Keep duplication report-only. A separate refactor needs its own request.
 
 ## Invocation Arguments
 

@@ -37,7 +37,7 @@ For example, a current writer may never emit version 1.2 while a reader still op
 
 ## Evidence Checklist
 
-Before deleting a non-local symbol or file, collect at least two independent signals:
+Before deleting a non-local symbol or file, collect at least two independent signals. Include a check of how consumers reach the code. A live caller or an unresolved contract blocks deletion regardless of the count.
 
 - Language-aware unused/dependency analyzer reports it.
 - No inbound references in source, tests, config, docs, manifests, generated registries, or templates.

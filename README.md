@@ -22,6 +22,7 @@ A collection of agent skills for documentation, code annotation, visual mockups,
 | [maintain-docs](skills/maintain-docs/SKILL.md) | Maintain README, PRODUCT, FEATURES, ARCHITECTURE, CONTRIBUTING, and TUTORIAL from repository facts. | `:memo:` | ✅ Available |
 | [maintain-notes](skills/maintain-notes/SKILL.md) | Verify engineering notes against the code, delete what no longer holds, and merge the rest into decisions, follow-ups, and directions. | `:memo:` | ✅ Available |
 | [mockup](skills/mockup/SKILL.md) | Create framed PNG screenshot mockups from images, URLs, or local HTML in Chrome, Safari, iPhone, or iPad frames. | `:camera_flash:` | 🚧 WIP |
+| [principle-prove-code-is-unused](skills/principle-prove-code-is-unused/SKILL.md) | Check whether a supported input or consumer still needs the code. Shared by `fire`, `agent-ready` and `clean-code`. | `:mag:` | ✅ Available |
 | [qa](skills/qa/SKILL.md) | Systematically QA test a web page with agent-browser, record evidence, and produce Markdown and HTML reports. | `:mag:` | 🚧 WIP |
 | [request-plan-review](skills/request-plan-review/SKILL.md) | Convert markdown plan/spec files into styled HTML review pages with code highlighting, Mermaid diagrams, inline comments, and a theme toggle. | `:mag:` | ✅ Available |
 | [ui-review](skills/ui-review/SKILL.md) | Review UI implementation fidelity, visual quality, and code compliance against design or Web Interface Guidelines. | `:art:` | ✅ Available |

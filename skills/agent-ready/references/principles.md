@@ -33,11 +33,11 @@ Apply this when a sampled edit or approved change affects a generated or package
 
 ## Verify suspected dead code
 
-Start with the exact file or symbol an agent might copy or needlessly update. On repeat audits, follow only candidates implicated by the selected checks, their consumers or the replay. A single caller, a stub or a duplicate alone cannot establish that code is dead. Report duplication separately.
+Apply [Prove Code Is Unused](prove-code-is-unused.md) to the exact file or symbol an agent might copy or needlessly update. On repeat audits, follow only candidates implicated by the selected checks, their consumers or the replay. Report duplication separately.
 
 When `cleanup` reports a path, read that `fire` skill and use its analysis for the candidate. Pass the narrowest relevant path as a positional argument, for example `$fire packages/editor` for an edit confined to the editor package. Keep explorers read-only, reuse evidence already collected and follow the host's delegation permissions. Audit, plan and review use analysis only.
 
-With `native`, use the project's unused-code checks and trace references through tests, manifests, generated registrations, dynamic lookups and public exports. On either route, trace callers across the repo. Corroborate an unused-code signal with independent evidence that the entry point is unreachable. Keep uncertain cases, including unresolved external consumers, in the report.
+With `native`, use the project's unused-code checks and trace callers across the repo. On either route, explain how the example affects the sampled edit and report any unresolved consumer.
 
 Only in implement, when the approved PR explicitly includes removal, recheck the evidence on the working revision. Limit writes to approved candidates and their authorized files. If removal requires another file outside that boundary, defer the candidate. Otherwise use `$fire --fix <path>` if available or make the same narrow removal locally. Verify small batches with focused checks and the applicable repo gates. Record the removed symbols, evidence and results for review.
 

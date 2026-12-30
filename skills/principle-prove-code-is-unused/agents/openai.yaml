@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prove Code Is Unused"
+  short_description: "Check reachability before recommending removal"
+  default_prompt: "Use $principle-prove-code-is-unused to check whether this code still has a supported caller and report the evidence without editing files."
