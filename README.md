@@ -21,14 +21,17 @@ A collection of agent skills for documentation, code annotation, visual mockups,
 | [in-your-own-words](skills/in-your-own-words/SKILL.md) | Restate the user's goal and problem when it helps align on the intended outcome. | `:speech_balloon:` | ✅ Available |
 | [maintain-docs](skills/maintain-docs/SKILL.md) | Maintain README, PRODUCT, FEATURES, ARCHITECTURE, CONTRIBUTING, and TUTORIAL from repository facts. | `:memo:` | ✅ Available |
 | [maintain-notes](skills/maintain-notes/SKILL.md) | Verify engineering notes against the code, delete what no longer holds, and merge the rest into decisions, follow-ups, and directions. | `:memo:` | ✅ Available |
+| [mario-mode](skills/mario-mode/SKILL.md) | Build, polish, refactor, redesign, or match a reference across web, Expo, and SwiftUI, including motion and gesture checks. | `:art:` | ✅ Available |
 | [mockup](skills/mockup/SKILL.md) | Create framed PNG screenshot mockups from images, URLs, or local HTML in Chrome, Safari, iPhone, or iPad frames. | `:camera_flash:` | 🚧 WIP |
+| [principle-less-is-more](skills/principle-less-is-more/SKILL.md) | Prefer the smallest sufficient product, UI, code, or prompt surface, with every added element serving a demonstrated need. Invoke explicitly. | `:bulb:` | ✅ Available |
 | [principle-prove-code-is-unused](skills/principle-prove-code-is-unused/SKILL.md) | Check whether a supported input or consumer still needs the code. Shared by `fire`, `agent-ready` and `clean-code`. | `:mag:` | ✅ Available |
 | [qa](skills/qa/SKILL.md) | Systematically QA test a web page with agent-browser, record evidence, and produce Markdown and HTML reports. | `:mag:` | 🚧 WIP |
 | [request-plan-review](skills/request-plan-review/SKILL.md) | Convert markdown plan/spec files into styled HTML review pages with code highlighting, Mermaid diagrams, inline comments, and a theme toggle. | `:mag:` | ✅ Available |
-| [ui-review](skills/ui-review/SKILL.md) | Review UI implementation fidelity, visual quality, and code compliance against design or Web Interface Guidelines. | `:art:` | ✅ Available |
 | [use-my-tone](skills/use-my-tone/SKILL.md) | Rewrite or translate text in your voice using your existing personal tone.md. | `:speech_balloon:` | ✅ Available |
 | [ux-explore](skills/ux-explore/SKILL.md) | Systematically explore a web page's interactive elements, record interactions, and produce a UX audit report. | `:compass:` | 🚧 WIP |
 | [what-have-done](skills/what-have-done/SKILL.md) | Summarize the full session by default, or changes since its last completed report when incremental mode is requested. | `:memo:` | ✅ Available |
+
+**Mario Mode optional dependencies** — The playbooks link to separately installed skills such as `emil-design-eng` and `poteto-mode`. Install the skills your workflow uses alongside `mario-mode` so those relative links resolve.
 
 ## Quick Start
 
