@@ -312,6 +312,6 @@ Do not add a keyboard-specific checklist. Keyboard behavior is tested when the p
 - **Never read the target app's source code.** You are testing as a user. All findings must come from what you observe in the browser.
 - **Never delete output files.** Do not `rm` screenshots, videos, or the report mid-session. Work forward, not backward.
 - **Pace the exploration.** Use `agent-browser wait 1000` between actions to let the page settle and make the video watchable.
-- **Be thorough but use judgment.** Not every element needs the same depth of investigation. Spend more time on complex interactions (forms, modals, multi-state controls) and less on simple static buttons.
+- **Prioritize the journey.** When several issues compete for attention, use [`principle-experience-first`](references/pstack-adapter.md). Investigate the friction that most affects the user's goal first. Keep the same coverage, scoring, and first-person evidence requirements.
 - **Skip navigation links.** This is a single-page exploration. Do not follow links that would navigate away from the current URL. Note their existence but do not click them.
 - **Only use `agent-browser` directly.** Never use `npx agent-browser` or any other browser automation tool. The direct binary is faster.

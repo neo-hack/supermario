@@ -34,7 +34,7 @@ Each HTML page links `style.css`, `runtime.js`, `beautiful-mermaid.bundle.js`, a
 
 ## Parallel Generation Mode
 
-If subagents are available and the repo has enough independent modules, read `references/subagent-generation.md` before dispatching work.
+For independent modules, use [`swarm`](references/pstack-adapter.md) in partition mode when delegation is allowed. Use native workers or generate serially if needed. Always read `references/subagent-generation.md` before dispatching work.
 
 The main agent remains coordinator and owns the module registry, filename registry, perspective list, index page, link graph, and final validation. Subagents may only work inside assigned scopes.
 
@@ -94,7 +94,7 @@ This becomes the edge list for Mermaid diagrams. Use Glob and Grep extensively. 
 From scan results:
 
 1. **Architecture pattern** — MVC, microservices, monolith, event-driven, hexagonal, layered, etc.
-2. **Data flow** — trace the primary request path entry → response, and secondary flows
+2. **Data flow.** Use [`how`](references/pstack-adapter.md) for the primary request and its branches. Trace each edge from input to response in source. For a design decision, use [`why`](references/pstack-adapter.md) or cite the introducing diff. Label inferred motives.
 3. **Module graph** — full dependency graph from Phase 1.3, identify cycles and layers
 4. **Key abstractions** — interfaces, base classes, core types that define the system's vocabulary
 5. **Module categorization** — group modules into layers:
@@ -404,7 +404,7 @@ For each page in the file list (Phase 5):
    - [ ] Every `whoa.angle` is `code`, `product`, `ux`, or `architecture`
    - [ ] `whoa` units use one visual treatment; no angle-specific color classes
    - [ ] Every rendered file action with `data-copy-path` points to a real source file path and includes a line number
-5. **Dispatch a subagent reviewer** to validate the generated HTML
+5. Have an independent reviewer validate the HTML when permitted. Otherwise validate it locally and disclose that the independent review was skipped.
 6. **Write** the completed HTML to `docs/codemermaid/<filename>.html`
 
 ### Essay page slots

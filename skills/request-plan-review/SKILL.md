@@ -18,10 +18,10 @@ Generate a styled HTML review page from a markdown file. The output is a self-co
    - Read `skills/request-plan-review/references/review-template.md`.
    - Discover available reviewer CLIs directly in the main agent with `command -v` for `claude`, `gemini`, `codex`, `opencode`, and `qwen`.
    - Build one prompt with `buildReviewPrompt({ sourcePath, markdown, reviewTemplate })`, where `sourcePath` is the target `.md` plan/spec address and `markdown` is the full target file contents.
-   - Dispatch one subagent per detected reviewer, in parallel. Give each subagent the reviewer id, CLI path, source path, and full review prompt.
-   - Each subagent runs only its assigned reviewer CLI, asks it to review the source markdown, and returns only the finding markdown in the exact template format.
+   - For permitted parallel reviews, use [`swarm`](references/pstack-adapter.md) in partition mode. Assign one authorized reviewer CLI per worker. Pass its ID, CLI path, source path, and full prompt. Each worker returns only findings in the exact template format. Keep one result per reviewer, including disagreements.
+   - Without the guide, use the host's workers or run the eligible CLIs sequentially. Record unavailable or disallowed reviews as skipped. Discovering a CLI grants no permission to send the plan.
    - Do not use a short fixed timeout such as 120 seconds. Let reviewers complete a full review. If the host environment requires a timeout, use a long soft limit and record timeout as a reviewer failure.
-   - After all subagents finish, the main agent writes `docs/request-plan-review/<filename>.reviews.md`.
+   - After all reviews finish, the main agent writes `docs/request-plan-review/<filename>.reviews.md`.
    - If no reviewer CLI is detected, still write a `.reviews.md` file that records automated reviews were not run.
    - If a reviewer fails, times out, or returns invalid output, record the failure in `.reviews.md` and continue rendering.
    - The main agent parses valid findings from the completed `.reviews.md` file and builds automated comment data for the HTML page.

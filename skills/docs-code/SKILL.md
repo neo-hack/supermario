@@ -31,7 +31,9 @@ Preserve observable behavior, public contracts, side-effect ordering, and compat
 
 If the user explicitly requests comments only, change only comments (add, rewrite, or delete) and report structural findings separately. A proactive trigger does not expand the current task: make structural changes only inside its authorized code scope. When a needed refactor or bug fix exceeds that scope, report the exact location and required follow-up instead of adding a reassuring explanation or deleting a still-needed warning.
 
-Keep legal and license notices, public API contracts, external constraints and source links, and durable internal ownership or compatibility reasons that code alone does not explain. A useful comment may remain beside a type or test when it explains why the enforced rule exists. When a constraint is uncertain, inspect callers, tests, and relevant history before deleting it. If evidence is still missing, keep it and report the uncertainty.
+Keep legal and license notices, public API contracts, external constraints and source links, and durable internal ownership or compatibility reasons that code alone does not explain. A useful comment may remain beside a type or test when it explains why the enforced rule exists.
+
+For a disputed warning, use [`why`](references/pstack-adapter.md) to recover the decision that introduced it. When a constraint is uncertain, inspect callers, tests, and relevant history before deleting it. If evidence is still missing, keep it and report the uncertainty.
 
 ## Trigger Scope
 
@@ -91,7 +93,7 @@ Complete this phase before editing. Analysis supports the maintenance diff; it i
 After scope analysis, follow the authorized plan. Apply Structure Before Comments before adding or rewriting an annotation.
 
 1. For an accepted structural finding, use `clean-code` for one pass on the exact accepted scope. Pass the existing authorization and preserve any comment-only restriction. If that skill is unavailable, follow the narrow refactor and verification rules here; do not invent a replacement cleanup framework.
-2. Verify each structural change before removing the explanation it replaces. Re-read the resulting code before deciding which comments remain necessary.
+2. For a recurring mistake, use [`principle-encode-lessons-in-structure`](references/pstack-adapter.md) to decide whether an existing type or check can enforce the rule. In comment-only mode, report the idea. Verify each structural change before removing the explanation it replaces. Re-read the resulting code before deciding which comments remain necessary.
 3. Add, rewrite, or delete the remaining annotations using the rules below. For an explicit comment-only task, skip code edits and include unresolved structural findings in the report.
 
 - Add comments where missing and valuable, following "What to Add".

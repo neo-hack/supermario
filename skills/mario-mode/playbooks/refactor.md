@@ -1,15 +1,11 @@
-# Playbook: Refactor UI
+# Refactor UI
 
-Use for structural changes that must preserve the visual and behavioral contract. Route intentional visual or interaction changes to [polish.md](./polish.md) or [modify.md](./modify.md) after the refactor is verified.
+Preserve the visual and behavioral contract. Route intentional changes to [Polish](./polish.md) or [Modify](./modify.md) after verifying the refactor.
 
-Copy these steps into the todo list before editing:
+1. **Capture the contract.** Record the current interactions, states, and rendered output before moving code. For pixel-exact migrations use [`poteto-mode/playbooks/visual-parity.md`](../references/pstack-adapter.md). Freeze the baseline and compare screenshots under the same conditions. A missing baseline or nonzero diff rules out a parity claim.
+2. **Plan the move.** Use [`poteto-mode/playbooks/refactoring.md`](../references/pstack-adapter.md) to choose the target structure and the order of changes. For cross-module work, use [`architect`](../references/pstack-adapter.md) to clarify interfaces and ownership.
+3. **Migrate callers.** Remove redundant structure first. Move one component at a time, check its callers, and retire the old path once all consumers have moved.
+4. **Replay the contract.** Check interaction and motion with the relevant UI specialists. Compare the same states, input sequences, and rendered output against the baseline.
+5. **Check readability.** Apply [`principle-minimize-reader-load`](../references/pstack-adapter.md). Show which branches, files, or concepts a maintainer can now skip.
 
-1. **Pin the contract.** Capture the rendered and behavioral baseline with existing tests and previews. Use the `poteto-mode` visual-parity playbook for pixel-exact migrations.
-2. **Name the target shape.** Follow `principle-model-the-domain` and the `poteto-mode` refactoring playbook. Use `architect` when the change crosses module boundaries.
-3. **Subtract first.** Apply `principle-subtract-before-you-add` before introducing the new structure.
-4. **Reshape in verified slices.** Migrate callers and retire legacy paths according to the refactoring playbook. Follow `poteto-mode` worker instructions when delegating.
-5. **Check affected craft behavior.** Use `emil-design-eng` and `improve-animations` for motion or interaction behavior touched by the reshape.
-6. **Prove equivalence.** Compare the rendered result and behavior against the baseline with `principle-prove-it-works`.
-7. **Evaluate and slice.** Apply `principle-minimize-reader-load` and `principle-sequence-verifiable-units` before finishing.
-
-**Reply:** state the contract, structural change, equivalence proof, reader-load delta, and follow-up work routed to another playbook.
+Report the preserved contract, the change in structure, the evidence for equivalence, and any intentional changes left for another playbook.

@@ -1,14 +1,9 @@
-# Playbook: Fix an Existing App (Motion Sweep)
+# Review motion across an existing app
 
-Use for motion problems across an existing app or a defined area.
+1. **Remove.** Follow `improve-animations/REMOVE.md`. Verify the removal before continuing.
+2. **Audit.** Use `improve-animations/AUDIT.md` to prioritize remaining issues. Apply and verify approved fixes.
+3. **Find.** Use `improve-animations/FIND.md` for missing motion. Present proposals and wait for the user to choose what to build.
+4. **Build.** Apply `emil-design-eng` and the relevant interaction or platform specialists to accepted proposals.
+5. **Verify.** Replay changed interactions on the target surface and follow `improve-animations/PERFORMANCE.md` for each changed animation.
 
-Copy these steps into the todo list before editing:
-
-1. **Remove.** Follow `improve-animations/REMOVE.md` and `principle-subtract-before-you-add`. Verify the removal slice before continuing.
-2. **Audit.** Follow `improve-animations/AUDIT.md` to prioritize the remaining findings and apply the approved fixes.
-3. **Find.** Follow `improve-animations/FIND.md` for missing-motion opportunities. Present the proposals and wait for the user to choose what to build.
-4. **Build accepted proposals.** Follow `emil-design-eng` and the relevant interaction or platform specialists.
-5. **Check performance.** Follow `improve-animations/PERFORMANCE.md` for every changed animation.
-6. **Verify and slice.** Apply `principle-prove-it-works` on the matching surface and separate removal, fixes, and additions into verified slices.
-
-**Reply:** follow the parent `SKILL.md` Required Reply Format and identify any checks that still require physical hardware.
+Identify any checks that still require physical hardware.

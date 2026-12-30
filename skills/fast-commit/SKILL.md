@@ -36,7 +36,7 @@ Identify:
 
 ### 3. Generate Three Candidates
 
-Generate exactly three candidates. Each candidate has:
+Use [`unslop`](references/pstack-adapter.md) to replace vague claims with the specific change in the staged diff. Keep exactly three candidates and apply these rules to each one.
 
 - A title of 50 characters or fewer.
 - Imperative mood.

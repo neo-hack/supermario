@@ -1,0 +1,1 @@
+../../principle-less-is-more/SKILL.md

@@ -1,15 +1,9 @@
-# Playbook: Modify / Reference-Adapt UI
+# Modify UI or adapt a reference
 
-Use for intentional layout, interaction, or state changes, including adaptation from a screenshot, Figma/spec, competitor, or written brief.
+1. **Define the change.** Identify what must stay the same. For a screenshot, design file, or brief, record which details to adopt, translate to project conventions, or reject.
+2. **Choose the approach.** Use `ui-research` for an unfamiliar pattern or `prototype` for an open design choice. Respect the selected skill's approval steps. Implement bounded changes directly.
+3. **Update the UI.** Remove obsolete elements before adding their replacements. Preserve existing contracts outside the agreed change and use the relevant UI specialists.
+4. **Check the result.** Use `improve-animations`, `fix-layout-shift`, and `break-ui` where the change affects motion, layout, or edge states. Compare the rendered result with the agreed changes and any adopted reference details.
+5. **Clean up.** Remove throwaway prototypes you created unless the user keeps them.
 
-Copy these steps into the todo list before editing:
-
-1. **Lock the brief.** Restate the target and read the project's design sources. For a visual reference, write a **Reference Delta** with `Adopt`, `Translate`, and `Reject` decisions.
-2. **Choose the route.** Use `ui-research` for an unfamiliar pattern, `prototype` for an open design fork, or direct implementation for a bounded change. Follow the selected skill's confirmation gates.
-3. **Subtract obsolete UI.** Apply `principle-subtract-before-you-add` before adding the replacement structure.
-4. **Model and implement.** Read `principle-model-the-domain` for complex state. Follow the `poteto-mode` feature playbook for shared changes and route implementation craft to `emil-design-eng`, `choreograph`, `gestures`, `animate-expo`, `apple-design`, or `write-swift` as applicable.
-5. **Run the gates.** Use `improve-animations`, `fix-layout-shift`, and `break-ui` for the changed behavior.
-6. **Verify the delta.** Apply `principle-prove-it-works` on the real surface and compare adopted reference decisions with the result.
-7. **Slice and clean up.** Apply `principle-sequence-verifiable-units` and remove throwaway prototypes unless the user keeps them.
-
-**Reply:** include the Reference Delta when relevant, then follow the parent `SKILL.md` Required Reply Format.
+Include the reference decisions in the reply when applicable.
