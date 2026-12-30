@@ -11,7 +11,7 @@ Turns audit findings into a target architecture, then a PR plan an owner runs bo
 3. Sketch the target shape per layer as a folder map, one line per folder. Include the allowed import directions and where data access lives.
 4. For each sampled behavior from test discovery, show where its regression test belongs. When the current layout misleads, propose the smallest change that makes the right test and its command easy to find.
 5. Map each proposed change to an audit finding and the edit that gets simpler or safer. Mark deferred findings explicitly. Leave unrelated cleanup out.
-6. Order the work in phases. Each phase leaves the product shippable. Delete dead code and stubs first. Add guardrails early (lint in CI, strict mocks, generated contracts) so later phases are checked.
+6. Order the work in phases. Each phase leaves the product shippable. For a [verified dead path](../references/principles.md#verify-suspected-dead-code), name the proposed removal, evidence, file boundary and regression check. Defer uncertain candidates. Add guardrails early (lint in CI, strict mocks, generated contracts) so later phases are checked.
 7. List the decisions and risks. Mark which a prototype or a measurement settles, and which only the operator can decide.
 8. Use the plans folder from `SKILL.md` under Where output goes. Save `<date>-agent-ready-target.md` there. Avoid overwriting an unrelated plan from the same day.
 
