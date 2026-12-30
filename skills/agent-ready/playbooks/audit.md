@@ -19,6 +19,8 @@ Answers "is the layering reasonable" and "is this repo agent-friendly". Read-onl
    - An app with a frontend and a backend: backend layering, frontend layering, and contract plus guardrails.
    - A library or service: public interface, internals and data access, tests plus tooling.
 
+   When the edit leads to a potentially obsolete path, [verify suspected dead code](../references/principles.md#verify-suspected-dead-code) read-only. Show how the example misleads the agent and which entry points you checked. Separate confirmed findings from uncertain candidates.
+
    Give test discovery to the guardrails angle, per `references/test-discovery.md`. Reassess the [three environment-dependent checks](../references/audit-baseline.md#current-evidence) every run. Promote any reused row contradicted by the replay to a fresh check. For a reused result, cite the previous evidence and SHA. Relay each explorer as it lands.
 5. **Mine the history.** For repeat audits start with changes since each affected check's SHA and its prior findings. Look further back when confirming a recurring mistake. Search commit messages, reverts, PR bodies, review notes, and open design notes for repeated mistakes, with terms such as fix, stale, revert, mock, drift, and invalidate.
    - A recurring mistake class needs two occurrences. List each by commit, PR, or note path. Report a serious regression or proven bypass on its first occurrence too.

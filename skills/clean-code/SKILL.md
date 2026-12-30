@@ -74,7 +74,7 @@ Local readability first, architecture later.
 
 - Preserve observable behavior.
 - Do not run a comment-only campaign.
-- Do not delete unused code as the primary goal.
+- If a simplification depends on a branch or helper being unused, apply [Prove Code Is Unused](references/prove-code-is-unused.md). Keep the code in this pass. Report likely dead code for separate investigation with `fire`.
 - Match existing project style. Do not reformat unrelated code.
 - Prefer making code obvious over adding comments; extract or inline only when it reduces the reader's work.
 - Apply `references/comments.md` when changing comments. Uncertainty about a comment is a reason to investigate, not delete it.

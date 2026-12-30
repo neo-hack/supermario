@@ -16,6 +16,7 @@ A deep review of an implementation, merged or open, against its plan. Read-only 
    - each applicable local check on the reviewed snapshot: typecheck, lint, the repo's check scripts, and the test suites
    - each failing check, rerun at the base SHA in a worktree, to tell old failures from new ones
 4. **Review by track.** Use the reviewer brief in `references/briefs.md`, one reviewer per track. Pick the tracks the change touched:
+   - for [dead-code removals](../references/principles.md#verify-suspected-dead-code), check reachability on the base revision, inspect the deletion against the approved files and rerun the affected consumer checks on HEAD in scratch
    - tooling and guardrails, with the test-discovery and migration checks for affected features
    - the contract and codegen
    - the backend domain and data layer

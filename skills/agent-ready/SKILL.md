@@ -55,7 +55,9 @@ audit [reads the verdict] → plan target [settles decisions] → plan PRs [auth
 
 ## Choose the workflow
 
-Run `scripts/preflight.sh` before choosing tools. Its `execution` line reports capability only. It lists individual principles separately. Set `PSTACK_ROOT` to the directory containing pstack’s `skills/` to restrict both to one installation.
+Run `scripts/preflight.sh` before choosing tools. Its `execution` line reports capability only. Use the reported paths for individual guides and the reported root for `<pstack>`. When a pstack method applies, read [Host compatibility](references/pstack-adapter.md#host-compatibility) once and use the selected guide. If the adapter or guide is unavailable, use the native method.
+
+The independent `cleanup` line gives the path to the optional `fire` skill or `native`. Only [verify suspected dead code](references/principles.md#verify-suspected-dead-code) when a stale example or unused path could mislead the sampled edit. Discovery alone starts no scan and adds no scorecard row.
 
 In every mode use [Principles](references/principles.md) to select guidance by decision. Read only the matching skills from the reported paths, even on the local route. Fall back per missing principle. Finding a principle never selects a plan template, starts a swarm or changes permissions.
 
@@ -75,7 +77,7 @@ Use pstack tools where available and applicable. Choose local execution when req
 | Adversarial review | `playbooks/review.md` tracks | `interrogate` |
 | Closing lessons | `playbooks/implement.md` › Close | `reflect` |
 
-Resolve `<pstack>` to the reported root. In Claude Code, read its `docs/harness/claude-code.md` first if present. Read each selected skill’s SKILL.md before using it. These playbooks cannot expand the authorized scope.
+In Claude Code, read `<pstack>/docs/harness/claude-code.md` first if present.
 
 When the host supports delegation and the operator permits it, run independent lanes in parallel. Otherwise run them one at a time and write each result to scratch before starting the next.
 

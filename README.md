@@ -17,11 +17,12 @@ A collection of agent skills for documentation, code annotation, visual mockups,
 | [create-tone](skills/create-tone/SKILL.md) | Learn your voice from your own conversation history and create a personal tone.md for multilingual rewriting. | `:speech_balloon:` | ✅ Available |
 | [docs-code](skills/docs-code/SKILL.md) | Maintain code comments with scoped structural improvements, preserving useful contracts and constraints. | `:bulb:` | ✅ Available |
 | [fast-commit](skills/fast-commit/SKILL.md) | Stage all changes and commit with an automatically selected message. | `:wrench:` | ✅ Available |
-| [fire](skills/fire/SKILL.md) | Dispatch parallel explorer agents to find, prove, and remove dead code, and report duplicated code. | `:fire:` | ✅ Available |
+| [fire](skills/fire/SKILL.md) | Investigate dead code and report duplicates. Use [optional pstack guidance](skills/fire/references/dead-code-risk.md) for uncertain cases and [swarm](skills/fire/references/parallel-analysis.md) for parallel checks across packages. Read-only by default. | `:fire:` | ✅ Available |
 | [in-your-own-words](skills/in-your-own-words/SKILL.md) | Restate the user's goal and problem when it helps align on the intended outcome. | `:speech_balloon:` | ✅ Available |
 | [maintain-docs](skills/maintain-docs/SKILL.md) | Maintain README, PRODUCT, FEATURES, ARCHITECTURE, CONTRIBUTING, and TUTORIAL from repository facts. | `:memo:` | ✅ Available |
 | [maintain-notes](skills/maintain-notes/SKILL.md) | Verify engineering notes against the code, delete what no longer holds, and merge the rest into decisions, follow-ups, and directions. | `:memo:` | ✅ Available |
 | [mockup](skills/mockup/SKILL.md) | Create framed PNG screenshot mockups from images, URLs, or local HTML in Chrome, Safari, iPhone, or iPad frames. | `:camera_flash:` | 🚧 WIP |
+| [principle-prove-code-is-unused](skills/principle-prove-code-is-unused/SKILL.md) | Check whether a supported input or consumer still needs the code. Shared by `fire`, `agent-ready` and `clean-code`. | `:mag:` | ✅ Available |
 | [qa](skills/qa/SKILL.md) | Systematically QA test a web page with agent-browser, record evidence, and produce Markdown and HTML reports. | `:mag:` | 🚧 WIP |
 | [request-plan-review](skills/request-plan-review/SKILL.md) | Convert markdown plan/spec files into styled HTML review pages with code highlighting, Mermaid diagrams, inline comments, and a theme toggle. | `:mag:` | ✅ Available |
 | [ui-review](skills/ui-review/SKILL.md) | Review UI implementation fidelity, visual quality, and code compliance against design or Web Interface Guidelines. | `:art:` | ✅ Available |
@@ -84,6 +85,20 @@ git clone git@github.com:neo-hack/supermario.git
 ```
 
 Each skill directory contains its own `SKILL.md` with usage instructions, workflow steps, and examples.
+
+### Reusing pstack guides
+
+`fire` and `agent-ready` share a short [pstack adapter](skills/_shared/pstack-adapter.md). Link it from a skill's references and tell the agent when to read it. Skills with their own availability checks can link directly to [Host compatibility](skills/_shared/pstack-adapter.md#host-compatibility).
+
+```bash
+skill=skills/my-skill
+mkdir -p "$skill/references"
+ln -s ../../_shared/pstack-adapter.md "$skill/references/pstack-adapter.md"
+```
+
+Keep method selection and local fallbacks in the calling skill. For example, `fire` chooses `how` for a dynamic registration and can trace it locally if the guide is missing.
+
+`skills add` copies the linked Markdown file into individual skill installations. For a manual copy, use `cp -RL` to include the file. Refresh copied skills after changing the adapter.
 
 ## Contributing
 
