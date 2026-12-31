@@ -79,7 +79,7 @@ Review skills before installing. The skills.sh ecosystem runs routine security a
 
 ### Optional pstack integration
 
-Run the same Supermario commands with or without pstack. Skills with a matching guide read it when the decision comes up. If the guide is missing, they use local instructions. A global `~/.agents/skills` installation needs no setup. Set `PSTACK_ROOT` to the directory containing pstack's `skills/` to select a particular installation.
+Run the same Supermario commands with or without pstack. Skills with a matching guide read it when the decision comes up. If the guide is missing, they use local instructions. Supermario bundles synced pstack skills directly in `skills/`, so full installations find sibling pstack guides with no setup. Standalone single-skill installs fall back to `~/.agents/skills`, and `PSTACK_ROOT` overrides both.
 
 | Task | What pstack contributes | What Supermario keeps |
 | --- | --- | --- |

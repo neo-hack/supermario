@@ -7,3 +7,6 @@
 [submodule "vendor/beautiful-mermaid"]
 	path = vendor/beautiful-mermaid
 	url = https://github.com/lukilabs/beautiful-mermaid.git
+[submodule "vendor/pstack"]
+	path = vendor/pstack
+	url = https://github.com/backnotprop/pstack.git

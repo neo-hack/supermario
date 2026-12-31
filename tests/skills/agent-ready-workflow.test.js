@@ -181,6 +181,48 @@ test('an explicit root confines both principles and playbooks to that installati
   assert.equal(sources['explain-the-number'], 'native');
 });
 
+test('bundled sibling pstack takes precedence over global and host copies', t => {
+  const report = preflight(t, {
+    'test bundle': [...stack, proof],
+    '.agents': [...stack, proof, measurement, 'blast-radius/SKILL.md'],
+    '.claude/plugins/cache/vendor/pstack/1.2': [...stack, proof, measurement, 'blast-radius/SKILL.md'],
+  });
+  assert.match(report, /^execution +autopilot-stack$/m);
+  assert.match(report, /^pstack +.*\/test bundle$/m);
+  assert.match(report, /^impact +native$/m);
+  const sources = principles(report);
+  assert.ok(sources['prove-it-works']?.endsWith('/test bundle/skills/' + proof), report);
+  assert.equal(sources['explain-the-number'], 'native');
+});
+
+test('an explicit PSTACK_ROOT overrides bundled sibling pstack', t => {
+  const report = preflight(t, {
+    'test bundle': [...stack, measurement],
+    'custom root': [proof],
+  }, 'custom root');
+  assert.match(report, /^execution +local$/m);
+  const sources = principles(report);
+  assert.ok(sources['prove-it-works']?.endsWith('/custom root/skills/' + proof), report);
+  assert.equal(sources['explain-the-number'], 'native');
+});
+
+test('repo checkout preflight resolves bundled sibling pstack with an empty home', t => {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-ready-live-'));
+  t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
+  const result = spawnSync('bash', [path.join(root, 'scripts/preflight.sh')], {
+    cwd, env: { HOME: cwd, PATH: '/usr/bin:/bin' }, encoding: 'utf8',
+  });
+  if (result.error) throw result.error;
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  const repoRoot = path.resolve(root, '../..');
+  assert.match(result.stdout, /^execution +autopilot-stack$/m);
+  assert.match(result.stdout, /^impact +blast-radius$/m);
+  assert.ok(result.stdout.includes(repoRoot), result.stdout);
+  const sources = principles(result.stdout);
+  assert.ok(sources['prove-it-works']?.endsWith('/skills/' + proof), result.stdout);
+  assert.ok(sources['explain-the-number']?.endsWith('/skills/' + measurement), result.stdout);
+});
+
 test('audit and plan share default HTML reports independent of the execution route', () => {
   for (const [mode, page] of [['audit', 'architecture-review'], ['plan', 'architecture-comparison']]) {
     const text = read('playbooks/' + mode + '.md');
