@@ -33,7 +33,7 @@ Goal: find dead-code candidates and prove which ones are safe enough to remove.
 
 1. Establish a safe baseline.
    - Run `git status --short` and note user-owned changes before editing.
-   - Record the revision and relevant local edits. Reuse caller or explorer evidence for the same candidate, snapshot and consumer paths. Refresh stale evidence when inputs change.
+   - Record the revision and relevant local edits. Before reusing caller or explorer evidence, [Check Which Version Was Tested](references/check-which-version-was-tested.md) for the same candidate, snapshot and consumer paths.
    - Inspect the top-level repo shape just enough to identify entry points and checks. Keep the working tree unchanged during analysis.
 
 2. Choose how to investigate.

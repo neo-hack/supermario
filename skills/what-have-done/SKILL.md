@@ -124,18 +124,15 @@ Choose the form that explains the behavior:
 | Requests, responses, and ordering across components | `sequenceDiagram` |
 | Lifecycle states and transition conditions | `stateDiagram-v2` |
 
-Use Mermaid fenced blocks. Name nodes and arrows in the reader's terms, label
-branch conditions, and preserve meaningful async boundaries and ownership.
-Show the path affected by the change, including relevant error or recovery
-branches; leave unrelated calls out. Link the key transitions to the relevant
-files and revisions in a short caption or the explanation beside the diagram.
+Apply [Diagrams Must Match Code](references/diagrams-must-match-code.md) to the
+changed path. Use Mermaid fenced blocks, name nodes and arrows in the reader's
+terms, and label branch conditions. Link key transitions to the relevant
+files and revisions in the caption or beside the diagram.
 
 Show **Before** and **After** diagrams when requested or when the fix depends
 on a changed route, decision, ordering, ownership, or state transition that a
-single current-flow diagram would hide. Use the same triggering input, labels,
-and level of detail so the important difference is visible. If the baseline
-cannot be established, show only the current flow and state what evidence is
-missing. Do not invent a previous flow from the intended fix.
+single current-flow diagram would hide. Keep labels and detail consistent
+across the two diagrams.
 
 Explain the mechanism beside the diagram: the original trigger and failure or
 limitation; the specific changed decision, ordering, ownership, or state
@@ -144,14 +141,14 @@ outcome. Connect that reasoning to code reasoning, tests, or a live observation
 as available, and state assumptions and unverified paths. Label an untested
 mechanism as code reasoning, not as a confirmed runtime result.
 
-These are explanatory diagrams, not formal verification. No TLA+ model or
-additional rendering tool is required for this summary. Do not claim a diagram
-was rendered or a model checked unless that actually ran. Diagram generation
-does not move any behavior into the Verified bucket.
+Rendering and formal verification are optional. Claim either only if it ran.
 
 ### 4. Separate Verification
 
-Apply [`principle-prove-it-works`](references/pstack-adapter.md) to the evidence in the selected session range. Match each claim to the observed artifact and revision. Keep the reporting boundary even when evidence is missing.
+Apply [`principle-prove-it-works`](references/pstack-adapter.md) to the observed
+artifacts in the selected session range. [Check Which Version Was Tested](references/check-which-version-was-tested.md)
+before crediting a result to the final state. Stay within the reporting boundary
+even when evidence is missing.
 
 - `Verified`: Commands, tests, builds, screenshots, or checks that actually ran.
 - `Not verified`: Checks that would be useful but were not run.
@@ -159,7 +156,6 @@ Apply [`principle-prove-it-works`](references/pstack-adapter.md) to the evidence
   business logic confirmation, credentials, external systems, or workflows that
   require human access or intent.
 
-Do not present a test run before later edits as verification of the final state.
 In incremental mode, report changes to verification rather than replaying
 unchanged test history.
 

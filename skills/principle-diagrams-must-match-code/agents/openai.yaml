@@ -1,0 +1,6 @@
+interface:
+  display_name: "Diagrams Must Match Code"
+  short_description: "Check diagram arrows and ordering against the source"
+  default_prompt: "Use $principle-diagrams-must-match-code to compare this diagram with the implementation and flag unsupported arrows."
+policy:
+  allow_implicit_invocation: false

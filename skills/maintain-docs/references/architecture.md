@@ -50,7 +50,7 @@ Name modules from real directories or files. Include each module's responsibilit
 
 ## Diagrams
 
-Use Mermaid when a diagram reduces reading effort.
+When a diagram reduces reading effort, apply [Diagrams Must Match Code](diagrams-must-match-code.md) and use Mermaid.
 
 Prefer this:
 
@@ -62,8 +62,6 @@ flowchart TD
   Facts --> Draft["Documentation edit"]
   Reference --> Draft
 ```
-
-Do not draw diagrams from guesses. Read the files first.
 
 ## Data Flow or Request Flow
 

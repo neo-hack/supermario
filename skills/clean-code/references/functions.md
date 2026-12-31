@@ -1,10 +1,9 @@
 # Functions
 
-One function, one responsibility. Keep each function at one abstraction level.
+Trace the main path and identify who owns each decision or side effect.
 
-- Extract when a named function hides a coherent responsibility or meaningful complexity. Inline wrappers that add navigation without adding understanding.
-- Prefer few arguments. Group related values instead of growing the parameter list.
-- Do not use a boolean flag to fuse two functions into one.
-- Keep the happy path visible. Simplify control flow first; extract a nested block only when it forms a coherent responsibility.
-- Hide parsing, encoding, and I/O behind the business step that needs them.
-- Separate decisions from effects when it reduces reasoning complexity; keep a simple, coherent operation together.
+- Can a caller tell which effects will run and in what order? Check flags that quietly switch between a preview and a write.
+- Does low-level parsing or I/O obscure a business rule? Would a named operation let the reader follow that rule in one place?
+- Would a guard clause keep the main path visible without skipping validation, cleanup, or a required write?
+
+A long but coherent operation can stay together. Flag a split only when the boundary makes a specific decision easier to check.

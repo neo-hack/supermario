@@ -2,30 +2,44 @@
 name: mario-mode
 description: >-
   Use proactively for UI building, polishing, refactoring, redesigning,
-  reference adaptation, motion, and mobile tasks on Web, Expo, and SwiftUI/iOS,
-  even when the user does not name Mario Mode. Select the matching playbook
-  before editing UI files.
+  reference adaptation, motion, and reviews on Web, Expo, iOS, and macOS,
+  including native Mac workspaces, launchers, and overlays. Cover windows,
+  materials, focus, menus, and multiple displays in SwiftUI and AppKit.
+  Select the matching playbook before editing UI files, even when the user
+  does not name Mario Mode.
 ---
 
 # Mario Mode
 
-Choose one UI playbook. Keep design decisions, user approvals, and verification here. Use specialists for the step that needs them.
+Choose one playbook per task or phase, then apply the relevant platform checks. Keep the user's scope, edit permissions, and selection steps in force across every guide and specialist.
 
 ## Choose a playbook
 
-State the goal, surface, platform, and smallest sufficient change. Open the matching playbook and put its steps in the task list before editing. If no task list is available, keep a short plan in the session.
+State the requested outcome and surface. Use the first matching row for that outcome. A platform, reference product, or animation library alone never selects a playbook.
 
-| Request | Playbook |
+| Requested outcome | Playbook |
 | --- | --- |
-| Improve spacing, typography, feel, stability, or individual animations | [Polish](./playbooks/polish.md) |
-| Reshape components, primitives, or tokens while preserving appearance and behavior | [Refactor](./playbooks/refactor.md) |
-| Change layout, interactions, or states, or adapt a reference | [Modify](./playbooks/modify.md) |
+| Findings, advice, or an audit with no implementation requested. Default here if permission to edit is unclear. | [Review](./playbooks/review.md) |
+| Change internal structure while preserving appearance and behavior | [Refactor](./playbooks/refactor.md) |
 | Replace the visual system or interaction model, including `forget-design` | [Redesign](./playbooks/redesign.md) |
-| Create a new component or surface | [Build something new](./playbooks/build-something-new.md) |
-| Review motion across an existing app | [Existing app](./playbooks/existing-app.md) |
-| Build touch-first UI, drawers, or gestures | [Build for mobile](./playbooks/build-for-mobile.md) |
+| Create a new component or surface as the deliverable | [Build](./playbooks/build.md) |
+| Change an existing layout, state, or interaction, fix broken behavior, or adapt existing UI to a reference | [Modify](./playbooks/modify.md) |
+| Improve spacing, typography, stability, or motion within the current layout and behavior, from one component to the whole app | [Polish](./playbooks/polish.md) |
 
-For mixed work, verify the behavior-preserving refactor before making intentional visual or interaction changes.
+For mixed requests, verify the behavior-preserving refactor before starting any requested visual or interaction change. When a review also requests fixes, report the findings and route only the authorized fixes through the matching change playbook.
+
+Open the selected playbook and put its steps in the task list before editing. If no task list is available, keep a short plan in the session.
+
+## Apply platform guidance
+
+Read the relevant guide before capturing the baseline or choosing a design. Use it again for verification. A guide cannot start implementation or skip the playbook's selection steps.
+
+| Surface | Guide |
+| --- | --- |
+| Native Mac windows, commands, and the native host of a hybrid app | [macOS](./platforms/macos.md) |
+| Touch-first web, Expo, React Native, or native iOS | [Mobile](./platforms/mobile.md) |
+
+Use the web workflow for a website viewed on a Mac. For mixed surfaces, apply each guide only to the part it covers.
 
 ## Use the right guide
 
@@ -48,22 +62,28 @@ When delegating through Poteto Mode, follow its [`poteto-mode/worker.md`](refere
 
 ## UI specialists
 
-Resolve these skills by name through the host. For motion decisions, read `emil-design-eng` and the relevant `improve-animations` documents. If a specialist is unavailable, use project conventions and report any checks you could not perform.
+Resolve specialists by name through the host only when needed. If a specialist is unavailable, use project conventions, preserve the playbook's selection steps, and report any checks you could not perform.
 
 | Need | Specialist |
 | --- | --- |
-| Design craft and single-element motion | `emil-design-eng` |
-| Motion review, removal, interruption, performance, audit, or discovery | `improve-animations` |
+| Design craft, whether to animate, and single-element motion | `emil-design-eng` |
+| Existing motion | `improve-animations` for the mode that fits the task and its edit permissions |
 | Multi-element motion | `choreograph` |
 | Drag, swipe, sheets, and snap points | `gestures` |
 | Layout stability | `fix-layout-shift` |
 | Web or Expo primitives | `pick-ui-library` |
 | Expo animation | `animate-expo` |
-| Apple interaction and SwiftUI implementation | `apple-design`, `write-swift` |
+| Apple interaction principles and Swift implementation | `apple-design` for design principles, `write-swift` for Swift code |
 | Mobile web ergonomics | `mobile-native` |
 | Worst-case data and states | `break-ui` |
 | Unfamiliar patterns or competing directions | `ui-research`, `prototype` |
 | Approved design lessons | `learn-taste` |
+
+### Optional motion preset
+
+Read [Playful Spring](./presets/playful-spring.md) only when the user names `playful-spring` or explicitly asks for playful bounce or exaggerated spring motion. A request for smoother motion, a spring curve, or React Spring alone stays on the default path.
+
+Keep the selected playbook. Let `emil-design-eng` decide whether motion fits and `choreograph` coordinate multiple elements. Apply the preset only to the requested interaction.
 
 ## Verify the result
 
@@ -73,13 +93,14 @@ For multi-step changes use [`principle-sequence-verifiable-units`](references/ps
 | --- | --- |
 | Web | Drive the browser across relevant states, widths, themes, and input modes. |
 | Expo or React Native | Replay the flow and gestures on a matching simulator or device. Flag checks that need hardware. |
-| Native iOS or SwiftUI | Capture and inspect every affected state on a native preview, simulator, or device. A build or HTML mockup cannot prove native rendering. |
+| Native iOS | Capture and inspect every affected state on a native preview, simulator, or device. A build or HTML mockup cannot prove native rendering. |
+| Native macOS | Run the relevant [native checks](./platforms/macos.md#native-verification) in the Mac app. Follow the first input after dismissal and on reopening. Limit preview evidence to appearance. |
 
 If the surface is unavailable, identify the unverified states. A failed check stays failed.
 
 ## Reply
 
-Use [`unslop`](references/pstack-adapter.md) for the final wording. Lead with the user-visible result. Name the playbook, surface, and any principles you read that changed a decision. Include any evidence the playbook requests.
+Use [`unslop`](references/pstack-adapter.md) for the final wording. Lead with the user-visible result. Name the playbook, surface, and any principles you read that changed a decision. For reviews, report findings and evidence. For implemented changes, use the comparison below.
 
 | Location | Before | After | Why |
 | --- | --- | --- | --- |

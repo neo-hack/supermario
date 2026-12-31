@@ -106,9 +106,17 @@ test('both trigger paths check structure before writing comments', () => {
   assert.match(trigger, /inline annotation[\s\S]*Structure Before Comments/);
   assertIncludesAll(phase2, [
     'Apply Structure Before Comments before adding or rewriting an annotation.',
-    'use `clean-code` for one pass on the exact accepted scope',
     'Re-read the resulting code before deciding which comments remain necessary.',
   ]);
+});
+
+test('clean-code consults docs-code for comments without starting a nested self-review', () => {
+  const review = fs.readFileSync(path.join(root, 'skills/clean-code/SKILL.md'), 'utf8');
+  const comments = readSkill();
+
+  assert.match(review, /`docs-code`/);
+  assert.doesNotMatch(comments, /`clean-code`/);
+  assert.match(comments, /\[`no-comments`\]\(references\/pstack-adapter\.md\)/);
 });
 
 test('structure changes respect behavior, explicit comment-only requests, and proactive scope', () => {

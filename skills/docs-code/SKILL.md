@@ -1,238 +1,93 @@
 ---
 name: docs-code
-description: Use when the user asks to add, modify, or delete code comments, or when about to write comments.
+description: Use when reviewing, adding, rewriting, or removing code comments, including before writing one during an edit. Refactor the code that made an explanation necessary and preserve useful contracts and constraints.
 ---
 
 # Docs Code
 
-Maintain useful code comments. Inspect the implementation, prefer small structural improvements over explanatory patches, then add, rewrite, or delete comments that still help maintainers. Preserve observable behavior.
+Read the code without the existing or proposed comment. What would a maintainer get wrong? If a change to code we control can make the answer obvious, make that change in scope. A verified refactor with no new comments is a complete result.
 
-Deliver a scoped maintenance diff and verification results.
-
-## When NOT to Use
-
-- The request is only to explain code, architecture, or design history: answer through a read-only explanation workflow. Do not edit code or comments as part of that request.
-- The primary goal is a general simplification or refactoring pass: use `clean-code`. This skill starts from a comment or documentation need and uses `clean-code` for the specific structural problems it exposes.
-- The goal is deleting unused code: use `fire` instead.
-- To maintain the repository’s README, product, feature, architecture, contributing, or tutorial files, use `maintain-docs`.
+For a walkthrough or read-only review, use the table below to assess only the requested symbols. Return findings and supporting evidence without editing files or running the maintenance phases. Use `fire` for unused code and `maintain-docs` for repository documents.
 
 ## Structure Before Comments
 
-Read the relevant implementation and callers before judging a comment. Choose the action from what makes the code hard to understand:
-
-| Finding | Action |
+| What the comment does | Action |
 | --- | --- |
-| A comment translates an unclear name or explains mixed responsibilities or misplaced code | Prefer a precise name, a cohesive function, or placing code beside its owner. Use the smallest behavior-preserving change. |
-| A comment explains a public contract, external limitation, compatibility requirement, or durable design tradeoff | Keep or improve the explanation where future maintainers need it. |
-| A comment describes a logic defect or compensates for a broken invariant | Reproduce a suspected logic bug and handle it through the bug-fix workflow with a regression test, within the user's authorized scope. Do not present a comment as the fix. |
-| A comment repeats obvious code, duplicates another explanation, or records obsolete experiments | Delete it or retain only the verified, durable reason. |
+| Decodes a name, positional flag, or tangled condition | Express the domain choice in a name, type, or simpler branch. |
+| Tells callers to repeat a step or remember an order | Trace who owns the operation. Put the rule there once when the affected callers are in scope. |
+| Justifies a workaround or suppresses a type or lint error | Inspect the failing case and the rule. Fix the cause and verify with the suppression removed. Retain justified tool exceptions. |
+| Describes a possible defect | Reproduce a suspected logic bug and handle it through the bug-fix workflow with a regression test only when a behavior change is authorized. Otherwise report the failing case. |
+| Repeats clear code or records a stale investigation | Remove the redundant text after checking for a constraint. |
+| Explains a contract or a decision that still matters after simplification | Keep the shortest accurate explanation of what would break and why. |
 
-Preserve observable behavior, public contracts, side-effect ordering, and compatibility. A rename, extraction, or move must improve clarity without adding layers merely to eliminate prose. Do not move code across ownership boundaries or change public paths as incidental cleanup.
+Preserve observable behavior, public contracts, side-effect ordering, and compatibility. Deleting a comment alone leaves a structural problem open. Never add a workaround explanation, suppression, `TODO`, or `FIXME` to stand in for a fix.
 
-If the user explicitly requests comments only, change only comments (add, rewrite, or delete) and report structural findings separately. A proactive trigger does not expand the current task: make structural changes only inside its authorized code scope. When a needed refactor or bug fix exceeds that scope, report the exact location and required follow-up instead of adding a reassuring explanation or deleting a still-needed warning.
+If the user explicitly requests comments only, change only comments (add, rewrite, or delete) and report structural findings separately. A proactive trigger does not expand the current task. If a fix requires edits outside the allowed scope, name the symbol and the needed change. Leave necessary warnings intact and skip any proposed comment that would merely excuse the problem.
 
-Keep legal and license notices, public API contracts, external constraints and source links, and durable internal ownership or compatibility reasons that code alone does not explain. A useful comment may remain beside a type or test when it explains why the enforced rule exists.
+Keep legal and license notices, public API contracts, external constraints and source links. A useful comment may remain beside a type or test if it explains a decision the check cannot convey. Apply [Keep the Reason Behind the Code](references/keep-the-reason-behind-the-code.md) before deleting that reason.
 
-For a disputed warning, use [`why`](references/pstack-adapter.md) to recover the decision that introduced it. When a constraint is uncertain, inspect callers, tests, and relevant history before deleting it. If evidence is still missing, keep it and report the uncertainty.
+For a disputed warning, use [`why`](references/pstack-adapter.md) to recover the original decision. When a constraint is uncertain, inspect callers, tests, and relevant history before deleting it. If evidence is still missing, keep it and report the uncertainty.
 
 ## Trigger Scope
 
-Pick one path based on how the skill was triggered:
-
-1. `full pass` (when the user asks to maintain comments across a codebase, directory, or module): run all phases for that scope.
-2. `inline annotation` (when triggered proactively — e.g., the agent is about to write a comment — or the target is a single file, function, or small comment change): keep analysis proportional to the target and its relevant callers. Apply Structure Before Comments and the same verification rules. Do not start a repository-wide cleanup from an inline trigger.
+- **Full pass.** Follow the requested diff, path, module, or repository. With no target, use the current diff against the base branch including staged, unstaged, and relevant untracked files. An empty diff ends an untargeted pass.
+- **Single file or inline annotation.** Apply Structure Before Comments at the exact symbol. Inspect its callers and dependencies for context. Edit only the requested target, even when other files could benefit.
+- Skip generated files, dependencies, caches, and build output. If a named path is missing, report it without widening the scope.
 
 ## Execution
 
-Work in the current thread by default. Briefly state the planned maintenance, then proceed within the authorized scope. Honor user-requested checkpoints; pause when a required decision or scope expansion needs their input. Do not require an execution-mode choice or per-module approval by default.
-
-If work is delegated and the session permits it, give each agent disjoint owned files and the same scope, comment-only restrictions, and verification requirements. Review its diff and results before accepting the work.
-
-## Argument Handling
-
-This skill accepts an optional target path:
-
-- No argument: operate on the whole codebase.
-- Directory argument: scope analysis and annotation to that directory.
-- File argument: analyze that file plus one-hop local importers/imports, then edit only the target file. Caller or public-path changes require an explicitly expanded scope.
-- Missing path: stop and report the missing path.
-
-Resolve the argument relative to the project root.
-
-Always skip generated and dependency directories:
-
-```text
-node_modules
-.git
-dist
-build
-.next
-out
-target
-vendor
-__pycache__
-.cache
-coverage
-.turbo
-.changeset
-*.tsbuildinfo
-```
+Work in the current thread by default. Keep any delegated work within the same file and permission boundaries. Honor explicit checkpoints.
 
 ## Phase 1: Module Analysis
 
-Complete this phase before editing. Analysis supports the maintenance diff; it is not a separate code walkthrough.
+1. Record existing user changes and identify the focused checks for the affected behavior.
+2. Read the target, callers, tests, and public entry points. Scan existing comments in the target files for experimental data. Review proposed comments, workaround warnings, and compiler or lint directives as well.
+3. For each confusing passage, identify the symbol, what the reader has to infer, and the first place in the code that can express or enforce it. Separate genuine external requirements from choices we control.
 
-1. Establish a baseline of user-owned changes and identify verification commands for the target scope.
-2. Read the target implementation, relevant local imports and callers, public entrypoints, and tests. Identify responsibilities, ownership boundaries, and contracts before judging comments. For a directory or module, cover its relevant files; for a file argument, inspect one-hop local dependencies and dependents without expanding the edit scope.
-3. Scan existing comments in the target files for experimental data. Identify outdated, redundant, or missing explanations, and verify any constraints they describe.
-4. Apply Structure Before Comments to each candidate. Identify the exact symbol, clarity problem, smallest proposed fix, and constraint that must remain documented.
-5. Briefly summarize the planned changes and unresolved findings, then proceed within the authorized scope. Report caller or public-path changes needed outside it separately.
+## Phase 2: Refactor and Reassess
 
-## Phase 2: Improve Structure, Then Annotations
+Apply Structure Before Comments before adding or rewriting an annotation. In comment-only mode skip the refactor, report the finding, and edit only independently useful or redundant comments.
 
-After scope analysis, follow the authorized plan. Apply Structure Before Comments before adding or rewriting an annotation.
+1. For a workaround, consult [`no-comments`](references/pstack-adapter.md) only for its root-cause analysis and choice of refactor. Skip its worker and deletion steps. With or without pstack, trace the unexpected state to its producer. Identify the smallest in-scope change that removes the need for the workaround.
+2. Run the focused behavior check before editing. If coverage is missing, add a small characterization test when permitted. If no behavior check is possible, leave the refactor open.
+3. Apply the smallest behavior-preserving change from the table directly within scope. Avoid wrappers that just move the confusing code. For a recurring mistake, use [`principle-encode-lessons-in-structure`](references/pstack-adapter.md) or a simple local type or test that catches the mistake.
+4. Verify each structural change before removing the explanation it replaces. Re-read the resulting code before deciding which comments remain necessary. If the original problem remains, fix it within scope or report it open. Skip the explanatory patch in either case.
 
-1. For an accepted structural finding, use `clean-code` for one pass on the exact accepted scope. Pass the existing authorization and preserve any comment-only restriction. If that skill is unavailable, follow the narrow refactor and verification rules here; do not invent a replacement cleanup framework.
-2. For a recurring mistake, use [`principle-encode-lessons-in-structure`](references/pstack-adapter.md) to decide whether an existing type or check can enforce the rule. In comment-only mode, report the idea. Verify each structural change before removing the explanation it replaces. Re-read the resulting code before deciding which comments remain necessary.
-3. Add, rewrite, or delete the remaining annotations using the rules below. For an explicit comment-only task, skip code edits and include unresolved structural findings in the report.
-
-- Add comments where missing and valuable, following "What to Add".
-- Modify comments that are outdated, wrong, vague, or fail the Comment Quality Rules.
-- Delete comments that restate code, duplicate other comments, or cannot be made useful.
-- Preserve good existing comments; do not rewrite for style alone. Experimental comments are not good comments; clean them as specified below.
-
-Primary goal: help future maintainers understand the project. Document public contracts and the internal intent that names, types, and structure cannot communicate. A comment should explain a durable reason, not apologize for a fixable organization or logic problem.
+For example, if a comment says “normalize before every lookup and write” because two branches independently trim the same string, compute the normalized key once and pass it to both operations. Check both paths with whitespace in the input. A separate note explaining a vendor's case-sensitivity rule may still matter.
 
 ### Comment Style
 
-Detect project conventions first. If a project already uses a comment style, follow it.
-
-| Language | File header | Doc comments | Inline |
-| --- | --- | --- | --- |
-| JS / TS | `/** @file ... */` or `//` | TSDoc `/** ... */` | `//` |
-| JSX / TSX | same as JS / TS | TSDoc on exports | `//` outside JSX, `{/* ... */}` inside JSX |
-| Python | `"""Module docstring."""` | `"""..."""` | `#` |
-| Shell | `# ...` | `# ...` | `#` |
-| Go | `// ...` | `// ...` | `//` |
-| Rust | `//! ...` | `/// ...` | `//` |
-| Java / Kotlin | `/** ... */` | `/** ... */` | `//` |
-| C / C++ | `/* ... */` | `/** ... */` | `//` |
-| Ruby | `# ...` | `# ...` | `#` |
-| Lua | `-- ...` | `--- ...` | `--` |
-
-For JS / TS config options, schema fields, interface properties, and public option metadata, prefer structured TSDoc / JSDoc tags over sentence-only doc blocks.
-
-Good:
-
-```ts
-/**
- * @description Skip workspace file-change subscriptions while keeping plugin resources enabled.
- * @default true
- */
-skipWorkspaceSubscriptions?: boolean;
-```
-
-Bad:
-
-```ts
-/** Skip workspace file-change subscriptions while keeping plugin resources enabled. Defaults to true. */
-skipWorkspaceSubscriptions?: boolean;
-```
-
-Use sentence-only doc blocks only for brief API summaries. For option metadata, include `@default` only when the default value is verified from implementation or existing docs.
-
-JSX / TSX rule: `//` and `/* */` are invalid inside JSX markup. Inside returned JSX, use `{/* ... */}`. Outside JSX markup, use normal JS comment syntax.
-
-### What to Add
-
-After the structural check, add comments only where useful information is still missing. Rewrite or delete existing comments that violate Comment Quality Rules:
-
-1. File header: a role or boundary that is not already clear from the filename, exports, and layout. Do not add a header to every file by default.
-2. Public functions, classes, interfaces, and class members: purpose, parameters, and return value when useful.
-   - For packages, determine public API from `package.json` `exports` and the entrypoint/barrel files reachable from those exports.
-   - Do not treat every `export` keyword as public API; exported symbols that are not reachable from a package entrypoint are internal implementation details.
-   - For JS / TS / JSX / TSX public APIs, add `@example` only when it demonstrates non-obvious real usage, integration flow, or configuration.
-   - Do not add trivial examples that merely restate a type shape, assign a dummy object, or call a function with placeholder values.
-   - Good `@example` targets include components, hooks, non-obvious helpers, and complex config types. Simple data shapes and internal reducer/action types usually need explanation, not examples.
-   - Treat exported symbols reachable from package entrypoints and public class members as public APIs. Do not require `@example` for private helpers.
-3. Internal contracts and maintainer-critical implementation details:
-   - Module boundaries and ownership rules.
-   - Cross-module data flow and lifecycle handoffs.
-   - State machines, reducer invariants, cache keys, dedupe rules, and race-condition guards.
-   - Legacy compatibility paths, protocol fallbacks, and intentional deviations from simpler designs.
-4. Non-obvious logic blocks: first check whether naming or structure can make the logic clear. Comment the remaining constraint or design reason; report defects through the bug-fix workflow.
+Only add or rewrite prose for information the resulting code cannot express or documentation the project requires. Use [Comment style](references/comment-style.md) when writing API docs, option metadata, or language-specific syntax. Leave accurate, useful comments alone.
 
 ## Comment Quality Rules
 
-- Explain why, not what.
-- Do not restate obvious code.
-- Do not duplicate existing comments. Rewriting an experimental comment is not duplication.
-- If a comment would be vague, leave it out and investigate the specific naming or responsibility problem through Structure Before Comments.
-- For bug workarounds, explain the bug and reference the issue when available.
-- For copied or adapted code, include a source link.
-- For standards or specs, include a source link.
-- Use `TODO:` for incomplete implementation and `FIXME:` for known bugs.
-- Add `NOTE:` for critical logic that requires extra care.
-- Do not add emojis to comments.
-- Match the natural language of existing comments, README, or the user's language.
-
-Do not add, and do not preserve, experimental comments. Existing comments that contain experimental data must be rewritten to the constraint reason or deleted if no durable reason remains.
-
-Remove from comments:
+Do not add, and do not preserve, experimental comments. Remove these details even from otherwise useful explanations.
 
 - One-off benchmark or timing measurements
 - One-time investigation conclusions
-- Phrases like "previously 577ms" or "later measured 1200ms"
 
-These belong in a performance report, not long-lived business code. Keep only the durable constraint reason.
-
-Good:
-
-```ts
-// Timeout must cover cold start so slow requests are not killed.
-```
-
-Bad:
-
-```ts
-// Previously 577ms; later measured 1200ms, so timeout was raised to 2000.
-```
-
-Do not skip a comment because it already exists. Review feedback about comments is in scope. If a reviewer asks to clean experimental comments, apply the cleanup. Do not leave those comments in place.
+Keep only the durable constraint reason. Do not skip a comment because it already exists. Review feedback about comments is in scope.
 
 ## Large File Rules
 
-- Treat size and complexity thresholds as investigation signals, not comment quotas.
-- If a function exceeds 50 lines or cyclomatic complexity exceeds 10, inspect mixed responsibilities, abstraction levels, and nesting before considering an explanation.
-- If a file exceeds 300 lines, inspect whether cohesive responsibilities belong in separate functions or files.
-- If lint config sets `max-lines`, `max-lines-per-function`, or `complexity`, use project thresholds instead.
-- Do not add section banners or split files solely because a line threshold was crossed. Keep a navigation comment only when it helps readers and a structural change would not improve the organization.
-- For large files, focus on ownership, top-level structure, and public contracts. Do not comment every line.
+Treat size and complexity thresholds as investigation signals, not comment quotas. Use project limits when available. Otherwise check for mixed responsibilities in functions over 50 lines, complexity over 10, or files over 300 lines. Do not add section banners or split files solely because a line threshold was crossed.
 
 ## Phase 3: Verify
 
-Run verification after Phase 2 and before the final report.
-
-The main thread owns final verification. Delegated checks are observations to review, not proof that the full task is verified.
-
-Verification steps:
+Run verification after Phase 2 and before the final report. The main thread owns final verification.
 
 1. Detect the project validation commands from package scripts, build files, CI config, or existing docs.
-2. Run the relevant commands for the changed scope, such as tests, type checks, lint, formatting checks, and builds.
-   For code changes, run the focused behavior tests before and after the refactor. If coverage is missing, add the smallest characterization test needed before changing code. Do not weaken assertions to make a refactor pass. Check affected imports, exports, and any ordering or compatibility guarantees when moving code.
-3. Report commands that were skipped and why, such as missing scripts or unavailable tooling.
-4. If verification fails, inspect whether the failure is caused by the code or comment changes.
-5. Fix failures caused by this pass and rerun the failing verification command. If the structural change cannot be verified, undo only that change, preserve user-owned edits and the still-needed explanation, and report it open.
-6. Do not present the task as complete until verification passes or the remaining failure is clearly reported as unrelated or blocked.
+2. For code changes, run the focused behavior tests before and after the refactor. Compare the results, including any ordering or compatibility guarantees. Do not weaken assertions to make a refactor pass.
+3. Check the final diff for user edits, scope, and preserved contracts. Run applicable tests, type checks, lint, builds, or documentation checks, including after comment-only edits.
+4. If verification fails, inspect whether the failure is caused by the code or comment changes. Fix failures caused by this pass and rerun the failing verification command. If a change cannot be verified, undo only that change and preserve the user's edits and any needed warning.
+5. Do not present the task as complete until verification passes or the remaining failure is clearly reported as unrelated or blocked.
 
 ## Final Report
 
 The final report comes after Phase 3 verification.
 
-Keep the report focused on the maintenance result:
-
 - Changed files by module.
-- Structural changes and the explanations they made unnecessary; preserved constraints and unresolved findings.
+- Problems fixed in code and any still open, with the affected symbol and reason.
 - Comments added, rewritten, or removed.
 - Verification commands and outcomes.
 - Skipped verification with reasons.
@@ -240,15 +95,6 @@ Keep the report focused on the maintenance result:
 
 ## Common Mistakes
 
-| Mistake | Fix |
-| --- | --- |
-| Commenting around confusing structure | Fix the scoped naming, responsibility, or placement problem first. |
-| Turning annotation into a broad rewrite | Use one focused `clean-code` pass, preserve behavior, and respect explicit comment-only scope. |
-| Deleting a warning before understanding it | Read its implementation, callers, tests, and history; preserve unresolved constraints. |
-| Hiding a logic defect behind a comment | Reproduce it and use the bug-fix workflow with a regression test. |
-| Leaving experimental comments | Rewrite to the constraint reason or delete. |
-| Skipping existing comments | Existing experimental comments must be cleaned, not preserved. |
-| Treating maintenance as a code walkthrough | Deliver the scoped diff and verification results; keep teaching requests separate. |
-| Using `//` inside JSX markup | Use `{/* ... */}` inside JSX. |
-| Commenting trivial code | Explain intent only where it reduces confusion. |
-| Adding comments to generated files | Skip generated, bundled, dependency, and build output files. |
+- Removing a warning while leaving the same hidden prerequisite in place.
+- Leaving experimental comments after a rewrite.
+- Changing a caller outside the requested file to make the example easier to explain.

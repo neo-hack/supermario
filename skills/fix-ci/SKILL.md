@@ -38,7 +38,7 @@ gh pr view <pr> --json number,url,headRefName,baseRefName,headRefOid,statusCheck
 gh run list --branch <headRefName> --limit 20 --json databaseId,displayTitle,workflowName,headSha,status,conclusion,createdAt,updatedAt,url
 ```
 
-Match results to the current PR head SHA. For a status-only request, report this snapshot and stop. If checks are pending without a confirmed failure, proceed to step 5 only when continuous follow-up was requested. Pending, cancelled, skipped, or missing checks alone are not evidence of a code defect.
+[Check Which Version Was Tested](references/check-which-version-was-tested.md) by comparing each run's `headSha` with the PR's current `headRefOid`. For a status-only request, report this snapshot and stop. If checks are pending without a confirmed failure, proceed to step 5 only when continuous follow-up was requested. Pending, cancelled, skipped, or missing checks alone are not evidence of a code defect.
 
 For each failed or cancelled run that belongs to the PR head SHA, inspect jobs and logs:
 

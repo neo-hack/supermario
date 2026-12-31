@@ -1,10 +1,9 @@
 # Naming
 
-Name reveals intent. A reader should know why the value exists without a comment.
+Read the call site before the definition. Where could a plausible reading lead to a mistake?
 
-- Prefer `daysUntilExpiry` over `d`, `data`, or `info`.
-- Use pronounceable, searchable names.
-- Keep one word per concept. Do not mix `fetch`, `get`, and `retrieve` for the same action.
-- Drop noise prefixes such as `the`, `my`, and `info` unless they change meaning.
-- Name booleans as predicates: `isReady`, `hasCache`, `canRetry`.
-- Improve names or structure when they clarify intent. A remaining comment does not by itself justify extraction; preserve necessary constraints and rationale under `comments.md`.
+- Does the name show the domain concept, unit, or direction? A caller might pass seconds to `timeout` when the implementation expects `timeoutMs`.
+- Does a predicate make both branches clear? Check whether a double negative reverses the intended meaning.
+- Does the same word mean the same thing nearby? A function named `getCached` that performs network I/O breaks a caller's expectation.
+
+Suggest a rename only when it resolves an ambiguity. Check public consumers before proposing changes to exported names.
