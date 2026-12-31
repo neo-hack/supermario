@@ -8,6 +8,7 @@ const skills = path.resolve(__dirname, '../../skills');
 const plugin = path.resolve(skills, '../plugins/supermario/skills');
 const sources = {
   'pstack-adapter.md': '_shared/pstack-adapter.md',
+  't3-adapter.md': '_shared/t3-adapter.md',
   'prove-code-is-unused.md': 'principle-prove-code-is-unused/SKILL.md',
   'less-is-more.md': 'principle-less-is-more/SKILL.md',
 };
@@ -69,6 +70,16 @@ test('standalone copies retain the guides without sibling skills or pstack', asy
       assert.ok(fs.lstatSync(file).isFile());
       assert.deepEqual(fs.readFileSync(file), fs.readFileSync(path.join(skills, sources[link.name])));
     }
+  }
+  const t3Consumers = consumers
+    .filter(({ links }) => links.some(link => link.name === 't3-adapter.md'))
+    .map(({ name }) => name)
+    .sort();
+  assert.deepEqual(t3Consumers, ['poteto-mode', 'setup-pstack']);
+  for (const name of ['poteto-mode', 'setup-pstack']) {
+    const file = path.join(scratch, name, 'references', 't3-adapter.md');
+    assert.ok(fs.lstatSync(file).isFile(), name);
+    assert.deepEqual(fs.readFileSync(file), fs.readFileSync(path.join(skills, '_shared/t3-adapter.md')));
   }
 });
 

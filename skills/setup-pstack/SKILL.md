@@ -9,6 +9,7 @@ Write pstack's model settings, one model per role:
 
 - **Cursor:** `~/.cursor/rules/pstack-models.mdc`, an always-applied rule.
 - **Claude Code:** `~/.claude/rules/pstack-models.md`. Claude Code loads every file in `~/.claude/rules/` into each new session.
+- **T3 Code:** `~/.agents/pstack-models.md`, shared across runtimes in T3 Code. Detect models via `orchestrator_capabilities` and write `<providerInstanceId>/<modelId> <optionId>=<value>` entries per [`references/t3-adapter.md#setup-pstack`](references/t3-adapter.md#setup-pstack).
 - **Every other harness** (Codex, Pi, OpenCode, and others): `~/.agents/pstack-models.md`. These harnesses don't load it on their own, so pstack skills read this file when they pick a model.
 
 "The settings file" below means the file for your harness. In Claude Code, if that file is missing, read `~/.agents/pstack-models.md` instead, where older versions of this skill wrote it.

@@ -1,0 +1,1 @@
+../../_shared/t3-adapter.md
