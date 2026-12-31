@@ -27,8 +27,25 @@ has_stack() {
 	done
 }
 
-roots=("${PSTACK_ROOT:-$HOME/.agents}")
-if [ -z "${PSTACK_ROOT:-}" ] && [ ! -s "$HOME/.agents/skills/poteto-mode/SKILL.md" ]; then
+skill_dir="$(CDPATH= cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+sibling_skills="${skill_dir%/*}"
+sibling_root=""
+if [ "${sibling_skills##*/}" = "skills" ]; then
+	sibling_root="${sibling_skills%/*}"
+fi
+
+roots=()
+if [ -n "${PSTACK_ROOT:-}" ]; then
+	roots=("$PSTACK_ROOT")
+elif [ -n "$sibling_root" ] && readable_file "$sibling_root/skills/poteto-mode/SKILL.md"; then
+	roots=("$sibling_root")
+elif readable_file "$HOME/.agents/skills/poteto-mode/SKILL.md"; then
+	roots=("$HOME/.agents")
+else
+	if [ -n "$sibling_root" ] && [ "$sibling_root" != "$HOME/.agents" ]; then
+		roots+=("$sibling_root")
+	fi
+	roots+=("$HOME/.agents")
 	codex="${CODEX_HOME:-$HOME/.codex}"
 	for host in "$HOME/.claude" "$HOME/.cursor" "$codex"; do
 		while IFS= read -r dir; do
@@ -58,9 +75,8 @@ else
 fi
 
 # Fire ships beside agent-ready or as a standalone skill, independently of pstack.
-skill_dir="$(CDPATH= cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 cleanup=native
-for dir in "${skill_dir%/*}" "$HOME/.agents/skills" "${CODEX_HOME:-$HOME/.codex}/skills" \
+for dir in "$sibling_skills" "$HOME/.agents/skills" "${CODEX_HOME:-$HOME/.codex}/skills" \
 	"$HOME/.claude/skills" "$HOME/.cursor/skills"; do
 	if readable_file "$dir/fire/SKILL.md" && readable_file "$dir/fire/references/dead-code-risk.md"; then
 		cleanup="$dir/fire/SKILL.md"

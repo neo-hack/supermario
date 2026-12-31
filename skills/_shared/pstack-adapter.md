@@ -9,10 +9,11 @@ Resolve a name such as `why` to `why/SKILL.md`. Use a path ending in `.md` as gi
 Use the caller's preflight result first. A path identifies the guide or its installation. `native` means use the local method. Without a result for this method, check in order.
 
 1. If `PSTACK_ROOT` is set, use only `$PSTACK_ROOT/skills/`.
-2. Otherwise try `~/.agents/skills/`. If it contains `poteto-mode/SKILL.md`, stay with that installation. Never fill gaps from another version.
-3. With neither installation pinned, use the host's active pstack guides. Ignore stale plugin caches and copies in the project under review.
+2. Otherwise check the caller's sibling `skills/` directory (the parent directory of the calling skill). If it contains `poteto-mode/SKILL.md`, stay with that installation. Never fill gaps from another version.
+3. Otherwise try `~/.agents/skills/`. If it contains `poteto-mode/SKILL.md`, stay with that installation. Never fill gaps from another version.
+4. With no installation pinned, use the host's active pstack guides. Ignore stale plugin caches and copies in the project under review.
 
-For a shared name such as `in-your-own-words`, read the file directly in the chosen pstack installation. If the global `poteto-mode` is a symlink, look beside its resolved directory. A copy that points back to this adapter is still Mario. Never invoke the caller by name. If no distinct pstack file can be identified, use the local instructions.
+For a shared name such as `in-your-own-words`, read the file directly in the chosen pstack installation. If `poteto-mode` is a symlink, look beside its resolved directory. A copy that points back to this adapter is still Mario. Never invoke the caller by name. If no distinct pstack file can be identified, use the local instructions.
 
 ## Host compatibility
 
