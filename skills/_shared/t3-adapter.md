@@ -39,11 +39,16 @@ Some T3 Code tools are deferred and do not appear in the initial tool list. Call
 
 Read configured `providerInstanceId`, `driverKind`, available `models`, and per-model option IDs from `orchestrator_capabilities`.
 
-Confirm reasoning effort keys in `target.options` against the `orchestrator_capabilities` snapshot. Common keys are:
+Confirm reasoning effort keys in `target.options` against the `orchestrator_capabilities` snapshot, because option keys can vary even across models on the same provider instance. Common keys are:
 
 - `claudeAgent` uses `effort`.
 - `codex` and `muse` use `reasoningEffort`.
 - `antigravity` uses `thought_level`.
+- `cursor` uses `reasoning_effort` or `effort`, depending on the model.
+- `opencode` uses `variant`.
+- `acpRegistry` (such as Kimi Code) uses `thinking`.
+
+Always take `providerInstanceId` verbatim from `orchestrator_capabilities` instead of guessing from a model vendor name. For example, a `cursor` instance can host `grok-*` models.
 
 Write settings lines as `<providerInstanceId>/<modelId> <optionId>=<value>`. Split on the first `/` so model IDs containing `/` stay intact. Omit `<optionId>=<value>` when no option override is needed. Entries set to `inherit-parent` or `auto` omit `target` on `delegate_task`.
 
