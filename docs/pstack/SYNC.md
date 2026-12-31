@@ -107,7 +107,10 @@ pnpm plugin:validate
 
 ## Local adaptations
 
-Supermario currently maintains two intentional deviations from raw `vendor/pstack/skills/`.
+Supermario maintains these intentional deviations from raw `vendor/pstack/skills/`.
 
 1. `skills/in-your-own-words` (`local-override`). Supermario owns `skills/in-your-own-words` and delegates to pstack conventions through `references/pstack-adapter.md`. `policies.preserveLocalSkills` in `docs/pstack/baseline.json` keeps the sync script from overwriting it while still tracking upstream file hashes.
 2. `skills/<name>/agents/openai.yaml` (synthesized `interface`). Supermario requires `interface.display_name`, `interface.short_description`, and `interface.default_prompt` in every skill's `agents/openai.yaml` to pass `tests/skills/metadata.test.js`. During sync, `scripts/sync-pstack.mjs` synthesizes `interface` from each synced skill's `SKILL.md` frontmatter, preserves upstream `policy` verbatim when present, and writes a complete `agents/openai.yaml` for every synced skill including `setup-pstack`.
+3. `skills/_shared/t3-adapter.md` (local shared guide). Consolidates T3 Code adaptation rules for pstack into one standalone document covering detection, tool mappings, subagent fields, model syntax, `setup-pstack`, and Cursor-only fallbacks.
+4. `skills/poteto-mode/SKILL.md` (`local-modified`) and `skills/poteto-mode/references/t3-adapter.md` (symlink to `../../_shared/t3-adapter.md`). Adds a single **T3 Code** bullet under `## Harness` linking to `references/t3-adapter.md` so T3 Code sessions load the adapter once without duplicating rules in the mirrored skill.
+5. `skills/setup-pstack/SKILL.md` (`local-modified`) and `skills/setup-pstack/references/t3-adapter.md` (symlink to `../../_shared/t3-adapter.md`). Adds a single **T3 Code** bullet under the settings file list linking to `references/t3-adapter.md#setup-pstack` so T3 Code sessions detect models via `orchestrator_capabilities` and write `<providerInstanceId>/<modelId> <optionId>=<value>` entries to `~/.agents/pstack-models.md`.
