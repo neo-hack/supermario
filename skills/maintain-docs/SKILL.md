@@ -22,6 +22,10 @@ Read the matching document reference before drafting or editing.
 
 Engineering notes, such as `docs/notes/`, belong to `maintain-notes`. Keep validation steps, thresholds, and phased plans out of `PRODUCT.md`: they expire, so they go in notes or an issue.
 
+Use [Document layers](references/doc-layers.md) to decide which document owns a piece of content. Write it once in that document and link to it from the others.
+
+`GOALS.md` and `DECISIONS.md` belong to the user. Read both when present and never edit them, merge them into another document, or derive goals from the code. Link to `GOALS.md` from `PRODUCT.md`.
+
 ## Baseline Failures This Skill Prevents
 
 Agents without this skill tend to:
@@ -71,6 +75,8 @@ rg --files -g 'README*' -g 'PRODUCT*' -g 'FEATURES*' -g 'ARCHITECTURE*' -g 'CONT
 If a `.gitignore` exists, read it and add its top-level directory patterns as `-g '!<pattern>'` globs to the `rg` command.
 
 Read any existing target document. Preserve accurate project-specific content. Remove or rewrite content that conflicts with current repository facts.
+
+When a supported document contradicts `GOALS.md` or `DECISIONS.md`, report the conflict and leave both sides unchanged. The user decides which one is stale. When two supported documents state the same thing, keep it in the layer that owns it.
 
 ### Phase 3: Scan Repository Facts
 
@@ -158,6 +164,7 @@ In the final response, say:
 - Badge sources checked, when the target is README.
 - Omitted badges and their missing sources, when applicable.
 - Missing facts that limited the requested documentation.
+- Conflicts with `GOALS.md` or `DECISIONS.md`, when either exists.
 - Whether README boundaries were enforced, when the target is README.
 - Product references read and product facts verified, when the target is `PRODUCT.md`.
 - Feature references read and feature facts verified, when the target is `FEATURES.md`.

@@ -19,6 +19,7 @@ A collection of agent skills for documentation, code annotation, visual mockups,
 | [fast-commit](skills/fast-commit/SKILL.md) | Stage all changes and commit with an automatically selected message. | `:wrench:` | ✅ Available |
 | [fire](skills/fire/SKILL.md) | Investigate dead code and report duplicates. Use [optional pstack guidance](skills/fire/references/dead-code-risk.md) for uncertain cases and [swarm](skills/fire/references/parallel-analysis.md) for parallel checks across packages. Read-only by default. | `:fire:` | ✅ Available |
 | [in-your-own-words](skills/in-your-own-words/SKILL.md) | Restate the user's goal and problem when it helps align on the intended outcome. | `:speech_balloon:` | ✅ Available |
+| [jobs-mode](skills/jobs-mode/SKILL.md) | Stand in as product lead at an agent's checkpoint: settle what the principles and goals settle, and queue what only the user can decide. Invoke explicitly. | `:necktie:` | ✅ Available |
 | [maintain-docs](skills/maintain-docs/SKILL.md) | Maintain README, PRODUCT, FEATURES, ARCHITECTURE, CONTRIBUTING, and TUTORIAL from repository facts. | `:memo:` | ✅ Available |
 | [maintain-notes](skills/maintain-notes/SKILL.md) | Verify engineering notes against the code, delete what no longer holds, and merge the rest into decisions, follow-ups, and directions. | `:memo:` | ✅ Available |
 | [mario-mode](skills/mario-mode/SKILL.md) | Build, review, polish, refactor, redesign, or match a reference across web, Expo, iOS, and macOS, including motion and gesture checks. | `:art:` | ✅ Available |
@@ -49,9 +50,12 @@ Each principle answers one question. Invoke it directly or let a workflow read i
 | --- | --- | --- |
 | [principle-check-which-version-was-tested](skills/principle-check-which-version-was-tested/SKILL.md) | Does this result still apply after the latest edits or push? | `agent-ready`, `create-mr`, `fire`, `fix-ci`, `what-have-done` |
 | [principle-diagrams-must-match-code](skills/principle-diagrams-must-match-code/SKILL.md) | What in the implementation supports each arrow? | `codemermaid`, `create-mr`, `maintain-docs`, `what-have-done` |
+| [principle-fewest-steps](skills/principle-fewest-steps/SKILL.md) | How many actions does the most frequent task take? | `jobs-mode`, `mario-mode` |
+| [principle-follow-the-system](skills/principle-follow-the-system/SKILL.md) | Does the app behave like the platform it runs on? | `jobs-mode` |
 | [principle-keep-the-reason-behind-the-code](skills/principle-keep-the-reason-behind-the-code/SKILL.md) | If we remove this explanation, will the next maintainer know why the constraint exists? | `clean-code`, `docs-code`, `maintain-notes` |
-| [principle-less-is-more](skills/principle-less-is-more/SKILL.md) | What can we remove while keeping the primary task easy? | `mario-mode` |
+| [principle-less-is-more](skills/principle-less-is-more/SKILL.md) | Does this flow need every mode and branch it has? Ask before cutting. | `jobs-mode`, `mario-mode` |
 | [principle-prove-code-is-unused](skills/principle-prove-code-is-unused/SKILL.md) | Could a supported input or consumer still need this code? | `agent-ready`, `clean-code`, `fire` |
+| [principle-put-an-expert-in-the-tool](skills/principle-put-an-expert-in-the-tool/SKILL.md) | Whose judgment does this feature build in? | `jobs-mode` |
 
 ## Quick Start
 

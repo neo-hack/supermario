@@ -1,0 +1,6 @@
+interface:
+  display_name: "Jobs Mode"
+  short_description: "Stand in as product lead at an agent's checkpoint"
+  default_prompt: "Use $jobs-mode to review the agent's checkpoint against the product's principles and goals, settle what the record settles, and queue what only I can decide."
+policy:
+  allow_implicit_invocation: false

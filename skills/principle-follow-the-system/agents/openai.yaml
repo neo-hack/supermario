@@ -1,0 +1,6 @@
+interface:
+  display_name: "Follow the System"
+  short_description: "Follow the platform inside the app and give the brand its own style outside it"
+  default_prompt: "Use $principle-follow-the-system to keep app interaction on the platform's current design language and reserve a distinct style for the landing page."
+policy:
+  allow_implicit_invocation: false

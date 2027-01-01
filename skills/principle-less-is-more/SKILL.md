@@ -1,17 +1,18 @@
 ---
 name: principle-less-is-more
-description: "Apply when shaping product scope, UI, interactions, code, or prompts. Prefer the smallest sufficient surface and require every feature, option, abstraction, and visual element to earn its place."
+description: "Apply when an interaction or flow has grown several modes, branches, or states for one outcome. Find the single-path version, show it next to the current design, and ask before cutting anything."
 disable-model-invocation: true
 ---
 
 # Less Is More
 
-Deliver the desired outcome with the smallest sufficient product surface. Added complexity should serve a demonstrated user need and provide a concrete benefit.
+Complexity enters a flow one reasonable branch at a time. Use this principle to check the path through an interaction. Product scope, visual character, and how much to verify are outside it.
 
-- Start with the essential outcome and remove elements whose absence would not weaken it.
-- Prefer one clear primary path and sensible defaults; reveal advanced options when the task needs them.
-- Choose fewer concepts, states, configuration options, abstractions, and visual elements when they deliver the same result.
-- Extend existing skills and components before creating overlapping ones.
-- Let content and results lead; remove repeated information and decorative UI.
+- State the one outcome the flow exists for and trace the shortest path to it.
+- Count the modes, branches, and states the design adds beyond that path. Name the need each one serves.
+- Propose the version with one primary path, where the rest becomes a default or appears only when the task calls for it.
+- Show both versions and ask. What the user asked for or approved stays until they agree to cut it.
 
-The test: a new user can achieve the primary outcome through one clear path, and every additional element serves a recognizable purpose.
+Fewer steps outranks fewer elements. When removing an element would cost the user an extra step, keep the element, per `principle-fewest-steps`.
+
+The test: a new user reaches the outcome without choosing a mode, and the user saw the simpler version before the complex one was built.
