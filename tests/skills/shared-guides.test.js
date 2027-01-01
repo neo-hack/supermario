@@ -97,8 +97,8 @@ test('standalone copies retain the guides without sibling skills or pstack', asy
     .filter(({ links }) => links.some(link => link.name === 't3-adapter.md'))
     .map(({ name }) => name)
     .sort();
-  assert.deepEqual(t3Consumers, ['poteto-mode', 'setup-pstack']);
-  for (const name of ['poteto-mode', 'setup-pstack']) {
+  assert.deepEqual(t3Consumers, ['jobs-mode', 'poteto-mode', 'setup-pstack']);
+  for (const name of t3Consumers) {
     const file = path.join(scratch, name, 'references', 't3-adapter.md');
     assert.ok(fs.lstatSync(file).isFile(), name);
     assert.deepEqual(fs.readFileSync(file), fs.readFileSync(path.join(skills, '_shared/t3-adapter.md')));
