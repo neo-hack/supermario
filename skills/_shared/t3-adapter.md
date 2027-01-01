@@ -15,7 +15,7 @@ Some T3 Code tools are deferred and do not appear in the initial tool list. Call
 | Cursor or pstack action | T3 Code tool and rule |
 | --- | --- |
 | `Task` (same provider, a model it offers, default settings, foreground) | Use the runtime's native subagent tool. In Claude Code use `Agent` with `run_in_background: false`. In Codex use `spawn_agent`. In Antigravity use `invoke_subagent`. |
-| `Task` (another provider, explicit model or options, `isolation: "worktree"`, background agent, or multi-model panels in `arena`, `interrogate`, or `swarm`) | Use `delegate_task`. Call `orchestrator_capabilities` once per thread before the first `delegate_task`, and call it again only after an error or a user-named provider change. |
+| `Task` (another provider, explicit model or options, `isolation: "worktree"`, background agent, or multi-model panels in `arena`, `interrogate`, or `swarm`) | Use `delegate_task`. Call `orchestrator_capabilities` once per thread before the first `delegate_task`, and call it again only after an error or a user-named provider change. Never shell out to background provider CLIs (`agy`, `codex`, `claude`) instead of `delegate_task`. |
 | Waiting on a running delegate | Follow the `next` instruction returned by the delegate call. Never poll with `task_status`, `sleep`, loops, or `schedule_task`. Stop or replace a delegate with `task_cancel`, never `t3_thread_interrupt` on a `childThreadId`. |
 | New review or re-check round | Launch a new `delegate_task` with the brief, findings, and objections. Never use `t3_thread_send` for a new review round. Fix small review findings yourself instead of starting a delegate. |
 | `environment: "cloud"` or isolated writer checkout | Use `delegate_task` with `isolation: "worktree"`. Never create a child checkout in the shell or inside `task`. Use `t3_thread_launch` or `create_threads` with `workspaceStrategy` only when the user explicitly asks for a new top-level thread. |
@@ -37,6 +37,13 @@ Some T3 Code tools are deferred and do not appear in the initial tool list. Call
 
 ## Models
 
+In T3 Code, check the active runtime's own model sheet first; if it does not exist, fall back to the shared sheet `~/.agents/pstack-models.md` (do not merge across files):
+
+- Claude Code: `~/.claude/rules/pstack-models.md`
+- Codex: `${CODEX_HOME:-~/.codex}/pstack-models.md`
+- Antigravity: `~/.gemini/config/pstack-models.md`
+- Shared fallback: `~/.agents/pstack-models.md`
+
 Read configured `providerInstanceId`, `driverKind`, available `models`, and per-model option IDs from `orchestrator_capabilities`.
 
 Confirm reasoning effort keys in `target.options` against the `orchestrator_capabilities` snapshot, because option keys can vary even across models on the same provider instance. Common keys are:
@@ -56,7 +63,7 @@ For multi-vendor panels in `arena` and `interrogate`, select entries from distin
 
 ## setup-pstack
 
-- **Settings path.** Write `~/.agents/pstack-models.md` by default so Claude Code, Codex, and Antigravity inside T3 Code share one model sheet. Omit YAML frontmatter.
+- **Settings path.** Write `~/.agents/pstack-models.md` as the shared default across T3 Code runtimes, or write to the active runtime's own path (`~/.claude/rules/pstack-models.md`, `${CODEX_HOME:-~/.codex}/pstack-models.md`, or `~/.gemini/config/pstack-models.md`) when the user wants per-runtime role overrides. Omit YAML frontmatter.
 - **Detect.** Call `orchestrator_capabilities` once and list each configured `providerInstanceId`, its listed `models`, and each model's effort option ID and allowed values.
 - **Map and validate.** Format each role entry as `<providerInstanceId>/<modelId> <optionId>=<value>`, `inherit-parent`, or `auto`. Validate every entry against the `orchestrator_capabilities` snapshot. Never write raw Cursor slugs such as `claude-opus-5-5-xhigh-fast` or unconfirmed model IDs.
 - **Write.** Keep `# defaults: 3` and `# budget: <label> (<effort>)`, and add a header comment stating that `<providerInstanceId>/<modelId> <optionId>=<value>` maps onto `delegate_task`'s `target`.
