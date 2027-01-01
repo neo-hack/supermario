@@ -1,6 +1,6 @@
 interface:
   display_name: "Less Is More"
-  short_description: "Deliver outcomes with the smallest sufficient product surface"
-  default_prompt: "Use $principle-less-is-more to identify the essential outcome, simplify the primary path, and remove additions that do not serve a demonstrated user need."
+  short_description: "Find the single-path version of a flow and ask before cutting"
+  default_prompt: "Use $principle-less-is-more to trace the shortest path to the outcome, count the modes and branches beyond it, and show me the single-path version next to the current design."
 policy:
   allow_implicit_invocation: false

@@ -1,0 +1,1 @@
+../../principle-fewest-steps/SKILL.md

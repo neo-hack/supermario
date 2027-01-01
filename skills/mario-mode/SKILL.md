@@ -52,7 +52,7 @@ Use the [pstack adapter](references/pstack-adapter.md) for linked pstack methods
 | The work is reversible and the goal is clear | Proceed within scope using [`principle-never-block-on-the-human`](references/pstack-adapter.md). Respect explicit selection steps. |
 | The user asks to resume a design | Use [`recall`](references/pstack-adapter.md) with authorized sources. Check the last approved direction against the current brief and files. |
 | An existing interaction is unclear | Trace the input to rendered state with [`how`](references/pstack-adapter.md). For disputed intent, use [`why`](references/pstack-adapter.md) to check the design record. |
-| A new control or option competes with the primary task | Apply [`principle-subtract-before-you-add`](references/pstack-adapter.md). Remove redundant UI before expanding the surface. |
+| A new control or option competes with the primary task | Apply [`principle-subtract-before-you-add`](references/pstack-adapter.md). Remove redundant UI before expanding the surface. Keep a control that saves the user a step, per [Fewest Steps](references/fewest-steps.md). |
 | A design tradeoff affects the user | Use [`principle-experience-first`](references/pstack-adapter.md) to protect the main task and [`principle-laziness-protocol`](references/pstack-adapter.md) to limit the diff. |
 | UI states interact | Map events, valid states, and transitions with [`principle-model-the-domain`](references/pstack-adapter.md) before implementation. |
 | A new feature changes shared behavior | Use [`poteto-mode/playbooks/feature.md`](references/pstack-adapter.md) to trace consumers and plan how to update and test them. |

@@ -129,7 +129,7 @@ test('Mario Mode links playbooks, platform guides and presets in the plugin, Cur
   for (const dir of [standalone, path.join(plugin, 'mario-mode'), path.resolve(skills, '../.cursor/skills/mario-mode')]) {
     const entries = fs.readdirSync(dir, { recursive: true });
     assert.deepEqual(entries.filter(file => path.basename(file) === 'SKILL.md'), ['SKILL.md']);
-    assert.deepEqual(fs.readdirSync(path.join(dir, 'references')).sort(), ['less-is-more.md', 'pstack-adapter.md']);
+    assert.deepEqual(fs.readdirSync(path.join(dir, 'references')).sort(), ['fewest-steps.md', 'less-is-more.md', 'pstack-adapter.md']);
     const linked = new Set();
     for (const page of ['SKILL.md', ...guides]) {
       const file = path.join(dir, page);

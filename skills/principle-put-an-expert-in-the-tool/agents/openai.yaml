@@ -1,0 +1,6 @@
+interface:
+  display_name: "Put an Expert in the Tool"
+  short_description: "Build the expert's judgment into the product instead of handing the choice to the user"
+  default_prompt: "Use $principle-put-an-expert-in-the-tool to name the expert this feature stands in for, make their judgment the default, and question every new option."
+policy:
+  allow_implicit_invocation: false

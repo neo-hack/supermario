@@ -1,0 +1,6 @@
+interface:
+  display_name: "Fewest Steps"
+  short_description: "Reduce the steps to finish a common task, not the things on screen"
+  default_prompt: "Use $principle-fewest-steps to count the actions from intent to result for the most frequent tasks and remove steps before removing elements."
+policy:
+  allow_implicit_invocation: false
