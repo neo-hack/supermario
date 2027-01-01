@@ -37,7 +37,12 @@ Some T3 Code tools are deferred and do not appear in the initial tool list. Call
 
 ## Models
 
-In T3 Code (including Claude Code sessions), read `~/.agents/pstack-models.md` at task start for role model overrides before checking `~/.claude/rules/pstack-models.md`.
+In T3 Code, check the active runtime's own model sheet first; if it does not exist, fall back to the shared sheet `~/.agents/pstack-models.md` (do not merge across files):
+
+- Claude Code: `~/.claude/rules/pstack-models.md`
+- Codex: `${CODEX_HOME:-~/.codex}/pstack-models.md`
+- Antigravity: `~/.gemini/config/pstack-models.md`
+- Shared fallback: `~/.agents/pstack-models.md`
 
 Read configured `providerInstanceId`, `driverKind`, available `models`, and per-model option IDs from `orchestrator_capabilities`.
 
@@ -58,7 +63,7 @@ For multi-vendor panels in `arena` and `interrogate`, select entries from distin
 
 ## setup-pstack
 
-- **Settings path.** Write `~/.agents/pstack-models.md` by default so Claude Code, Codex, and Antigravity inside T3 Code share one model sheet. Omit YAML frontmatter.
+- **Settings path.** Write `~/.agents/pstack-models.md` as the shared default across T3 Code runtimes, or write to the active runtime's own path (`~/.claude/rules/pstack-models.md`, `${CODEX_HOME:-~/.codex}/pstack-models.md`, or `~/.gemini/config/pstack-models.md`) when the user wants per-runtime role overrides. Omit YAML frontmatter.
 - **Detect.** Call `orchestrator_capabilities` once and list each configured `providerInstanceId`, its listed `models`, and each model's effort option ID and allowed values.
 - **Map and validate.** Format each role entry as `<providerInstanceId>/<modelId> <optionId>=<value>`, `inherit-parent`, or `auto`. Validate every entry against the `orchestrator_capabilities` snapshot. Never write raw Cursor slugs such as `claude-opus-5-5-xhigh-fast` or unconfirmed model IDs.
 - **Write.** Keep `# defaults: 3` and `# budget: <label> (<effort>)`, and add a header comment stating that `<providerInstanceId>/<modelId> <optionId>=<value>` maps onto `delegate_task`'s `target`.
