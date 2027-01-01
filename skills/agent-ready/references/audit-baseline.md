@@ -28,7 +28,7 @@ Git cannot establish the following facts. Even on a clean clone with no diff, re
 | `enforcement` | Verify the rule covers the edited path, the linter sees the file and the applicable check still runs. |
 | `test-discovery` | Follow the nearest example and run its documented selector. Confirm the intended test actually ran with the current toolchain. |
 
-If a needed service or runner is unavailable, report the gap. Mark a check blocked when the missing evidence prevents a verdict. Never report a prior pass as current. For unchanged evidence the stored SHA can stay the same to avoid a baseline-only commit.
+If a needed service or runner is unavailable, report the gap. Mark a check blocked when the missing evidence prevents a verdict. For rows eligible for reuse, [Check Which Version Was Tested](check-which-version-was-tested.md) before carrying evidence forward. Unchanged evidence can keep its stored SHA to avoid a baseline-only commit.
 
 - Verify new inputs, moved code, shared dependencies and the requested user action against the coverage paths. Add affected consumers to the work even if absent from `recheck`. A new question needs fresh evidence.
 - A missing or malformed baseline, incompatible version, unavailable or divergent history, shared config change or uncovered file falls back to full coverage, even with `--diff`. Run a full audit if the helper is unavailable or you cannot bound the impact. State why.

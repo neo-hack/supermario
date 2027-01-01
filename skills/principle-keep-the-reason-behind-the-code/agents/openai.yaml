@@ -1,0 +1,6 @@
+interface:
+  display_name: "Keep the Reason Behind the Code"
+  short_description: "Keep comments and notes that explain why code works this way"
+  default_prompt: "Use $principle-keep-the-reason-behind-the-code to check which comments and notes still explain an important choice and which can be removed."
+policy:
+  allow_implicit_invocation: false

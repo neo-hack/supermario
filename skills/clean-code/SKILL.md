@@ -1,6 +1,6 @@
 ---
 name: clean-code
-description: Use when asked to simplify, clean, or refactor code for readability. Triggers include unclear names, long functions, mixed abstraction levels, duplication, nested conditionals, or messy error handling. Also use when asked to apply Clean Code or run successive simplification passes. Targets the current diff unless a path is given.
+description: Use after writing or changing code, before reporting completion or committing, or when asked to self-review a diff, file, or module. Check behavior, readability, error handling, duplication, and AI-generated noise. Standalone reviews are read-only by default.
 argument-hint: "[scope]"
 arguments:
   - scope
@@ -8,96 +8,40 @@ arguments:
 
 # Clean Code
 
-Simplify live code in successive passes. Preserve observable behavior. Read the matching Clean Code reference before applying that class of change.
+Review the change once from the caller's point of view. What could break, and what might the next maintainer misunderstand?
 
-## When to Use
+## Set the scope
 
-- "Simplify this"
-- "Clean this up"
-- "Make this readable"
-- "Apply Clean Code"
-- Unclear names, long functions, mixed abstraction levels, duplication, or nested conditionals
+- During implementation, review the code and tests changed for this task. Separate your edits from pre-existing work, even in the same file.
+- For a standalone review, follow the requested `$scope` (diff, file, module, or package). With no target, review the diff from the requested base or the merge base with the target branch, including staged, unstaged, and relevant untracked files. If there is no diff, stop. An explicit file can be reviewed unchanged.
+- Read callers and tests for context. Keep findings and fixes within scope. A standalone review leaves files and the index untouched unless the user asks for fixes.
 
-Do not use this skill to add comments only (`use docs-code`) or to delete unused code as the primary goal (`use fire`).
+## Review the change
 
-## Scope
+1. **Behavior.** State the intended outcome to yourself. Trace a normal input, a boundary case, and a failure through the changed code to a caller. Check return values, side effects, and the tests that would catch a regression. Prioritize a demonstrated failure over a style concern.
+2. **AI-generated noise.** If the host exposes `deslop` from `cursor-team-kit`, use its checks on this scope only. Reuse any findings for the same diff. Skip its edit instructions during review. Without it, look for redundant comments, defensive checks or catches on trusted paths, type escapes such as `as any`, needless nesting, and departures from nearby conventions. Confirm the input is trusted before questioning a guard.
+3. **Maintainability.** Use the relevant questions below. Report a concrete consequence, such as two copies of a rule drifting apart. Omit interchangeable style choices.
 
-- `$scope`: optional path, package, module, or file. When given, simplify that code.
-- No scope: use the current diff against the base branch, including the working tree. The base branch is the one the user names, otherwise the repository's merge baseline. Simplify only code the diff adds or changes. Read surrounding code for context, but leave untouched code as it is.
-- An empty diff with no scope: report that there is nothing to simplify and stop.
-
-## References
-
-Load only the reference that matches the current pass:
-
-| Remaining issue | Reference |
+| Question | Guide |
 | --- | --- |
-| Unclear names | `references/naming.md` |
-| Long or mixed-level functions | `references/functions.md` |
-| Comments that compensate for structure or explain constraints | `references/comments.md` |
-| Swallowed or vague errors | `references/error-handling.md` |
-| What to do in the next pass | `references/successive-refinement.md` |
+| Can a caller tell what a name promises, including units and state? | [Naming](references/naming.md) |
+| Does a function hide a second responsibility or an unexpected effect? | [Functions](references/functions.md) |
+| Is a decision duplicated, or does an abstraction make it harder to follow? | [Abstractions](references/abstractions.md) |
+| Can callers distinguish failure from a valid empty result? | [Error handling](references/error-handling.md) |
+| Does a comment explain a real constraint or compensate for confusing code? | [Comments](references/comments.md) |
 
-Do not paste the book. Use these operational checklists.
+For a questionable comment, consult `docs-code` in read-only mode at that symbol if available. Otherwise use the comments guide. Keep one finding per cause, even when several checks flag it.
 
-Local readability first, architecture later. Early passes use naming, functions, comments, and error handling. Do not introduce new architectural layers or design-pattern machinery to finish a pass.
+If a suggestion depends on a path being unused, apply [Prove Code Is Unused](references/prove-code-is-unused.md). Leave the code in place. Use `fire` for a separate unused-code investigation when requested.
 
-## Iteration Loop
+## Resolve and verify
 
-There is no pass limit. Keep running passes until one finds no worthwhile simplification left in scope. If the user names a pass count, treat it as a ceiling, not a quota.
+During implementation or an explicit fix request, correct only confirmed, local issues within the authorized task. Preserve behavior except where the requested behavior requires a fix. Leave broader refactors and uncertain changes as findings. Never stage changes as part of review.
 
-Before pass 1:
-
-1. Record the starting state, including user-owned and already staged changes. Track this skill's edits separately: create a snapshot directory outside the repository for this run, with one subdirectory per pass.
-2. Detect verification commands for the changed scope and record relevant baseline results. If no applicable result is available, run the smallest useful check before editing. If no test, type check, lint, or build covers the scope, follow "Without verification" below.
-3. Read `references/successive-refinement.md`.
-
-Repeat for each pass:
-
-1. Re-read the target files and the current diff. In diff scope, recompute the diff so the pass sees its own earlier edits.
-2. Read the matching Clean Code reference before applying that class of change.
-3. If no worthwhile simplification remains in scope, stop. This is the normal end of the loop.
-4. Before the first edit to each file in this pass, copy the file as it stands into this pass's snapshot directory. Then apply the smallest behavior-preserving simplifications found in this pass.
-5. Run verification for the changed scope.
-6. If verification fails, stop and compare with the baseline. For a regression introduced by this pass, undo only this pass's own edits by restoring the files from this pass's snapshot directory. That keeps earlier passes and user changes, and leaves the index alone. Do not use `git checkout`, `git restore`, or `git stash` for this. For an existing failure, environment blocker, or uncertain cause, report the evidence and verification gap instead of blindly reverting or claiming success.
-7. Record what changed in this pass.
-
-### Without verification
-
-When nothing can verify the scope, run one pass only. Limit it to renames and local restructuring whose behavior can be checked by reading. Do not change control flow, error handling, or signatures. Report the pass as unverified and list the remaining issues instead of looping.
-
-Do not repeat the same rewrite across passes. Each pass must target remaining issues. A pass that would undo or reshuffle an earlier pass means the loop is done.
-
-Local readability first, architecture later.
-
-## Guardrails
-
-- Preserve observable behavior.
-- Do not run a comment-only campaign.
-- If a simplification depends on a branch or helper being unused, apply [Prove Code Is Unused](references/prove-code-is-unused.md). Keep the code in this pass. Report likely dead code for separate investigation with `fire`.
-- Match existing project style. Do not reformat unrelated code.
-- Prefer making code obvious over adding comments; extract or inline only when it reduces the reader's work.
-- Apply `references/comments.md` when changing comments. Uncertainty about a comment is a reason to investigate, not delete it.
-- Stop a pass rather than force a rewrite that only reshuffles style.
+Reuse verification that covers the exact code reviewed. For a fix, compare a focused check before and after and inspect the final diff. If the fix introduces a regression, undo only that fix. Report pre-existing failures and gaps separately. Verification ends the review. Do not start another cleanup cycle.
 
 ## Report
 
-After the loop stops, list:
+Lead with open findings in order of impact. Give the location (`file:line`), triggering case, consequence, and smallest useful correction. For example, “`orders.ts:42` returns an empty list on timeout, so the caller displays ‘no orders’ and skips retry. Propagate the timeout.”
 
-- Scope used, with the base branch for diff scope.
-- Passes run and why the loop stopped.
-- Files changed per pass.
-- References used per pass.
-- Verification commands and outcomes.
-- Remaining issues left for a later pass.
-
-## Common Mistakes
-
-| Mistake | Fix |
-| --- | --- |
-| One giant rewrite | Run the iteration loop. Smallest change per pass. |
-| Commenting instead of simplifying | Make the code obvious, or `use docs-code`. |
-| Deleting unused code | `use fire`. |
-| Skipping verification | Run verification after every pass. With no check available, one restricted pass, reported as unverified. |
-| Repeating the same diff | Stop when a pass finds no remaining simplifications. |
-| Architecture in an early pass | Local readability first, architecture later. |
+If nothing actionable remains, say so briefly. Mention any fixes, checks and gaps. When reviewing your own implementation, fold this into the task summary.

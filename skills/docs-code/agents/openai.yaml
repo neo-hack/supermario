@@ -1,4 +1,4 @@
 interface:
   display_name: "Docs Code"
-  short_description: "Maintain code comments with scoped structural fixes"
-  default_prompt: "Use $docs-code to maintain comments in the requested scope: make behavior-preserving structural improvements where needed, then add, rewrite, or remove comments while retaining useful contracts and constraints. Honor explicit comment-only requests and report the diff and verification results."
+  short_description: "Refactor confusing code before adding comments"
+  default_prompt: "Use $docs-code to fix confusing code behind existing or proposed comments, verify behavior, and keep only useful contracts and reasons. Respect comment-only requests and report any blocked fixes."

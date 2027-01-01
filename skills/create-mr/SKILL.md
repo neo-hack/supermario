@@ -96,12 +96,11 @@ Apply [`technical-writing`](references/pstack-adapter.md) to the reviewer briefi
 - **Verification** records the revision, environment, commands, expected behavior, observed results, and unverified areas. Use a table for multiple scenarios.
 - **Risks** covers compatibility, migration, and rollback when relevant.
 
-For a complex change, link the entry points and explain the invariant a reviewer should check. Use a diagram when a change in ordering or ownership is hard to see in the diff.
+For a complex change, link the entry points and explain the invariant a reviewer should check. When ordering or ownership is hard to see in the diff, apply [Diagrams Must Match Code](references/diagrams-must-match-code.md) to illustrate the change at the reviewed revision.
 
 Evidence requirements:
 
-- Derive diagrams from the reviewed implementation. For asynchronous or cross-process changes, distinguish requests, notifications, waits, and return points, including relevant failure and cancellation paths. A diagram explains implementation; execution evidence proves behavior.
-- Tie code, diagrams, and verification conclusions to the reviewed version. Label historical results with their applicable scope. Record actual commands and outcomes, or link runs containing exit codes and pass/fail counts; distinguish passed, failed, and not-run checks from planned verification.
+- [Check Which Version Was Tested](references/check-which-version-was-tested.md) before citing local or CI results. Record actual commands and outcomes or link runs with exit codes and pass/fail counts. Distinguish passed, failed, and unrun checks from planned verification.
 - For a bug fix, explain how the check exposes the original defect. For performance claims, use [`benchmark-checklist`](references/pstack-adapter.md) to check comparability and completed work. Link the before and after runs or state the evidence gap.
 - Match verification to the affected boundary. Full-suite tests, real providers, deployed environments, and recordings are not universal requirements; state any missing evidence that limits the conclusion.
 

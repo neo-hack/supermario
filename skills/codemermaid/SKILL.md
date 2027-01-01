@@ -87,14 +87,14 @@ Module B → imports from → Module D
 Module C → imports from → Module D (optional)
 ```
 
-This becomes the edge list for Mermaid diagrams. Use Glob and Grep extensively. Read actual code. Do NOT guess.
+Use this list for the module graph. Apply [Diagrams Must Match Code](references/diagrams-must-match-code.md) before drawing runtime flows from these dependencies.
 
 ## Phase 2: Analyze
 
 From scan results:
 
 1. **Architecture pattern** — MVC, microservices, monolith, event-driven, hexagonal, layered, etc.
-2. **Data flow.** Use [`how`](references/pstack-adapter.md) for the primary request and its branches. Trace each edge from input to response in source. For a design decision, use [`why`](references/pstack-adapter.md) or cite the introducing diff. Label inferred motives.
+2. **Data flow.** Use [`how`](references/pstack-adapter.md) for the primary request and its branches. For a design decision, use [`why`](references/pstack-adapter.md) or cite the introducing diff. Label inferred motives.
 3. **Module graph** — full dependency graph from Phase 1.3, identify cycles and layers
 4. **Key abstractions** — interfaces, base classes, core types that define the system's vocabulary
 5. **Module categorization** — group modules into layers:
@@ -265,14 +265,12 @@ Code-walk is the primary teaching unit — it shows real code with line-by-line 
 **Rules:**
 
 - Every core source file in a module MUST have at least one `code-walk`. A core file is one that defines the module's primary export, public interface, or contains non-trivial logic (not just re-exports or type definitions).
-- Every `diagram` unit on any page (perspective or module) shows edges/arrows representing real data flow or calls. The code that implements each edge MUST appear in a `code-walk` on the SAME page or on the target module's page. If a diagram shows "Hooks → Store", either that page or the hooks module page must have a code-walk showing the hook writing to the store.
+- For each arrow in a `diagram`, show the implementing code in a `code-walk` on the same page or the relevant module's page. For "Hooks → Store", show the hook writing to the store.
 - For every 1 `concept` unit, there should be at least 1 `code-walk` unit. Concepts explain *why*; code-walks prove it with real code. A concept without a following code-walk is an unfulfilled promise to the reader.
 - The target ratio is `code-walk` ≥ `concept`. A module page with 3 concepts and 1 code-walk needs more code-walks.
 - `code-walk` count is NOT capped. A module with 5 core files should have roughly 5 code-walks — one per core file, covering its primary function or class.
 
 **ANTI-PATTERN: Concept-heavy pages.** A module page with 3+ concept units but only 1 code-walk means the reader is reading descriptions of code they never see. Every concept that mentions a specific function, class, pattern, or data structure MUST be followed by a code-walk that shows the relevant source.
-
-**ANTI-PATTERN: Diagram-only coverage.** A page contains a `diagram` unit showing edges between modules, but no code-walk on that page or the referenced module pages shows the code behind those edges. Every edge in a diagram represents real code — show it.
 
 ### Pedagogy enforcement (mandatory)
 

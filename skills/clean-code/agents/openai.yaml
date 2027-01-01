@@ -1,4 +1,4 @@
 interface:
   display_name: "Clean Code"
-  short_description: "Successive simplification passes over live code"
-  default_prompt: "Use $clean-code to simplify the target code with successive Clean Code passes."
+  short_description: "Self-review code changes before handoff"
+  default_prompt: "Use $clean-code to review the current diff. Report concrete risks, suggested fixes, and verification gaps without editing files."

@@ -1,0 +1,1 @@
+../../principle-diagrams-must-match-code/SKILL.md

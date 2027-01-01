@@ -101,7 +101,7 @@ For independent batches, use [`swarm`](references/pstack-adapter.md) in partitio
 Apply the verdicts:
 
 - **Holds**: rewrite the claim as an entry in the matching file, using the reference template. Merge claims about the same code into one entry.
-- **Resolved, Superseded, Code gone**: delete. Do not keep them as history, and do not move them to an archive folder. The exception is a claim that records why something is deliberately the way it is. That one becomes a `decisions.md` entry even when its original problem is solved. The exception does not apply when a test, a lint rule, or a comment beside the code already states the reason. Then the code carries it, and the note is deleted.
+- **Resolved, Superseded, Code gone**: apply [Keep the Reason Behind the Code](references/keep-the-reason-behind-the-code.md) before deleting. Move any unique reason for a live choice into `decisions.md`. Delete the obsolete history without archiving it.
 - **Misfiled**: move it into `ARCHITECTURE.md` or `PRODUCT.md` with `maintain-docs` only when the user asked for that. Otherwise keep it as an entry in the closest of the three files, usually `decisions.md`, and name it in the report as misfiled with the document it belongs in. Never drop it before it lives in its new home.
 - **Unverified**: do not silently keep or silently delete. Keep the entry, name it in the report as unverified, and let the user decide. When only one sentence of an entry cannot be checked, such as a claim about an external library, keep the verified part, restate the rest as an open question, and report it.
 
