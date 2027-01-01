@@ -15,7 +15,7 @@ Some T3 Code tools are deferred and do not appear in the initial tool list. Call
 | Cursor or pstack action | T3 Code tool and rule |
 | --- | --- |
 | `Task` (same provider, a model it offers, default settings, foreground) | Use the runtime's native subagent tool. In Claude Code use `Agent` with `run_in_background: false`. In Codex use `spawn_agent`. In Antigravity use `invoke_subagent`. |
-| `Task` (another provider, explicit model or options, `isolation: "worktree"`, background agent, or multi-model panels in `arena`, `interrogate`, or `swarm`) | Use `delegate_task`. Call `orchestrator_capabilities` once per thread before the first `delegate_task`, and call it again only after an error or a user-named provider change. |
+| `Task` (another provider, explicit model or options, `isolation: "worktree"`, background agent, or multi-model panels in `arena`, `interrogate`, or `swarm`) | Use `delegate_task`. Call `orchestrator_capabilities` once per thread before the first `delegate_task`, and call it again only after an error or a user-named provider change. Never shell out to background provider CLIs (`agy`, `codex`, `claude`) instead of `delegate_task`. |
 | Waiting on a running delegate | Follow the `next` instruction returned by the delegate call. Never poll with `task_status`, `sleep`, loops, or `schedule_task`. Stop or replace a delegate with `task_cancel`, never `t3_thread_interrupt` on a `childThreadId`. |
 | New review or re-check round | Launch a new `delegate_task` with the brief, findings, and objections. Never use `t3_thread_send` for a new review round. Fix small review findings yourself instead of starting a delegate. |
 | `environment: "cloud"` or isolated writer checkout | Use `delegate_task` with `isolation: "worktree"`. Never create a child checkout in the shell or inside `task`. Use `t3_thread_launch` or `create_threads` with `workspaceStrategy` only when the user explicitly asks for a new top-level thread. |
@@ -36,6 +36,8 @@ Some T3 Code tools are deferred and do not appear in the initial tool list. Call
 - **Unavailable provider or model.** Report the unavailability and stop. Never switch providers silently or fall back to native tools, workflows, or external CLIs.
 
 ## Models
+
+In T3 Code (including Claude Code sessions), read `~/.agents/pstack-models.md` at task start for role model overrides before checking `~/.claude/rules/pstack-models.md`.
 
 Read configured `providerInstanceId`, `driverKind`, available `models`, and per-model option IDs from `orchestrator_capabilities`.
 
