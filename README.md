@@ -33,7 +33,7 @@ A collection of agent skills for documentation, code annotation, visual mockups,
 
 During implementation, `clean-code` reviews the task's changes once and can fix confirmed issues in scope. It uses `deslop` from `cursor-team-kit` for AI-generated noise and `docs-code` for questionable comments when available. Both checks also work locally without those skills.
 
-Mario Mode picks one playbook per phase by outcome. [Review](skills/mario-mode/playbooks/review.md) is read-only. Changes use [Refactor](skills/mario-mode/playbooks/refactor.md), [Redesign](skills/mario-mode/playbooks/redesign.md), [Build](skills/mario-mode/playbooks/build.md), [Modify](skills/mario-mode/playbooks/modify.md), or [Polish](skills/mario-mode/playbooks/polish.md). An app-wide motion audit uses Review, while a requested motion cleanup uses Polish.
+Mario Mode picks one playbook per phase by outcome. [Review](skills/mario-mode/playbooks/review.md) and [Research](skills/mario-mode/playbooks/research.md) are read-only: Review audits existing UI, while Research combines `design-inspiration` for visual direction and `ui-research` for interaction evidence. Changes use [Refactor](skills/mario-mode/playbooks/refactor.md), [Redesign](skills/mario-mode/playbooks/redesign.md), [Build](skills/mario-mode/playbooks/build.md), [Modify](skills/mario-mode/playbooks/modify.md), or [Polish](skills/mario-mode/playbooks/polish.md). An app-wide motion audit uses Review, while a requested motion cleanup uses Polish.
 
 The [macOS](skills/mario-mode/platforms/macos.md) and [mobile](skills/mario-mode/platforms/mobile.md) guides add platform checks without changing the playbook or its permissions. The Mac guide covers workspaces, launchers, and overlays.
 
