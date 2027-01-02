@@ -1,0 +1,6 @@
+interface:
+  display_name: "Design Inspiration"
+  short_description: "Find and analyze design references on recent.design and posts.design"
+  default_prompt: "Use $design-inspiration to find relevant work on recent.design or posts.design, inspect the actual designs, and return a direction with concrete moves to borrow."
+policy:
+  allow_implicit_invocation: false

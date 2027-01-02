@@ -19,14 +19,15 @@ State the requested outcome and surface. Use the first matching row for that out
 
 | Requested outcome | Playbook |
 | --- | --- |
-| Findings, advice, or an audit with no implementation requested. Default here if permission to edit is unclear. | [Review](./playbooks/review.md) |
+| Findings, advice, or an audit of existing UI with no implementation requested. Default here if permission to edit is unclear. | [Review](./playbooks/review.md) |
+| Research how other products look or work to choose a direction, with no implementation requested | [Research](./playbooks/research.md) |
 | Change internal structure while preserving appearance and behavior | [Refactor](./playbooks/refactor.md) |
 | Replace the visual system or interaction model, including `forget-design` | [Redesign](./playbooks/redesign.md) |
 | Create a new component or surface as the deliverable | [Build](./playbooks/build.md) |
 | Change an existing layout, state, or interaction, fix broken behavior, or adapt existing UI to a reference | [Modify](./playbooks/modify.md) |
 | Improve spacing, typography, stability, or motion within the current layout and behavior, from one component to the whole app | [Polish](./playbooks/polish.md) |
 
-For mixed requests, verify the behavior-preserving refactor before starting any requested visual or interaction change. When a review also requests fixes, report the findings and route only the authorized fixes through the matching change playbook.
+Review and Research are read-only and never authorize edits. When research or a review leads to implementation, choose the matching change playbook and keep its selection steps. For mixed requests, verify the behavior-preserving refactor before starting any requested visual or interaction change. When a review also requests fixes, report the findings and route only the authorized fixes through the matching change playbook.
 
 Open the selected playbook and put its steps in the task list before editing. If no task list is available, keep a short plan in the session.
 
@@ -76,6 +77,7 @@ Resolve specialists by name through the host only when needed. If a specialist i
 | Apple interaction principles and Swift implementation | `apple-design` for design principles, `write-swift` for Swift code |
 | Mobile web ergonomics | `mobile-native` |
 | Worst-case data and states | `break-ui` |
+| Visual references and launch or social posts | `design-inspiration` |
 | Unfamiliar patterns or competing directions | `ui-research`, `prototype` |
 | Approved design lessons | `learn-taste` |
 

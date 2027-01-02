@@ -114,7 +114,8 @@ test('Mario Mode selects tasks independently of platform and preset links', () =
   const links = [...routes[0].matchAll(/\]\(\.\/([^)]+)\)/g)].map(match => match[1]);
   assert.deepEqual(links.sort(), [
     'playbooks/build.md', 'playbooks/modify.md', 'playbooks/polish.md',
-    'playbooks/redesign.md', 'playbooks/refactor.md', 'playbooks/review.md'
+    'playbooks/redesign.md', 'playbooks/refactor.md', 'playbooks/research.md',
+    'playbooks/review.md'
   ]);
 });
 

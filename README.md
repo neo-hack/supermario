@@ -15,6 +15,7 @@ A collection of agent skills for documentation, code annotation, visual mockups,
 | [codemermaid](skills/codemermaid/SKILL.md) | Generate interactive multi-page HTML codebase courses with Mermaid diagrams, architecture walkthroughs, and module dependency tutorials. | `:memo:` | ✅ Available |
 | [create-mr](skills/create-mr/SKILL.md) | Create a GitHub pull request from the current branch, respecting project PR templates. | `:twisted_rightwards_arrows:` | ✅ Available |
 | [create-tone](skills/create-tone/SKILL.md) | Learn your voice from your own conversation history and create a personal tone.md for multilingual rewriting. | `:speech_balloon:` | ✅ Available |
+| [design-inspiration](skills/design-inspiration/SKILL.md) | Find and analyze design references on recent.design and posts.design, then return a direction with concrete moves to borrow. Invoke explicitly. | `:art:` | ✅ Available |
 | [docs-code](skills/docs-code/SKILL.md) | Refactor confusing code before adding comments. Keep public contracts and reasons the code cannot express. Defaults to the current diff. | `:bulb:` | ✅ Available |
 | [fast-commit](skills/fast-commit/SKILL.md) | Stage all changes and commit with an automatically selected message. | `:wrench:` | ✅ Available |
 | [fire](skills/fire/SKILL.md) | Investigate dead code and report duplicates. Use [optional pstack guidance](skills/fire/references/dead-code-risk.md) for uncertain cases and [swarm](skills/fire/references/parallel-analysis.md) for parallel checks across packages. Read-only by default. | `:fire:` | ✅ Available |
@@ -32,11 +33,11 @@ A collection of agent skills for documentation, code annotation, visual mockups,
 
 During implementation, `clean-code` reviews the task's changes once and can fix confirmed issues in scope. It uses `deslop` from `cursor-team-kit` for AI-generated noise and `docs-code` for questionable comments when available. Both checks also work locally without those skills.
 
-Mario Mode picks one playbook per phase by outcome. [Review](skills/mario-mode/playbooks/review.md) is read-only. Changes use [Refactor](skills/mario-mode/playbooks/refactor.md), [Redesign](skills/mario-mode/playbooks/redesign.md), [Build](skills/mario-mode/playbooks/build.md), [Modify](skills/mario-mode/playbooks/modify.md), or [Polish](skills/mario-mode/playbooks/polish.md). An app-wide motion audit uses Review, while a requested motion cleanup uses Polish.
+Mario Mode picks one playbook per phase by outcome. [Review](skills/mario-mode/playbooks/review.md) and [Research](skills/mario-mode/playbooks/research.md) are read-only: Review audits existing UI, while Research combines `design-inspiration` for visual direction and `ui-research` for interaction evidence. Changes use [Refactor](skills/mario-mode/playbooks/refactor.md), [Redesign](skills/mario-mode/playbooks/redesign.md), [Build](skills/mario-mode/playbooks/build.md), [Modify](skills/mario-mode/playbooks/modify.md), or [Polish](skills/mario-mode/playbooks/polish.md). An app-wide motion audit uses Review, while a requested motion cleanup uses Polish.
 
 The [macOS](skills/mario-mode/platforms/macos.md) and [mobile](skills/mario-mode/platforms/mobile.md) guides add platform checks without changing the playbook or its permissions. The Mac guide covers workspaces, launchers, and overlays.
 
-Mario Mode links to shared copies of Less Is More and the [pstack adapter](skills/_shared/pstack-adapter.md). Standalone installs include those two local documents. The agent resolves optional skills such as `macos-design`, `emil-design-eng`, and `improve-animations` by name. See [Optional pstack integration](#optional-pstack-integration).
+Mario Mode links to shared copies of Less Is More and the [pstack adapter](skills/_shared/pstack-adapter.md). Standalone installs include those two local documents. The agent resolves optional skills such as `macos-design`, `emil-design-eng`, `improve-animations`, `ui-research`, and `design-inspiration` by name. See [Optional pstack integration](#optional-pstack-integration).
 
 Use `$mario-mode Review the native macOS experience` for a read-only review. For a targeted fix, try `$mario-mode Restore the original text insertion point when I cancel the launcher.`
 
