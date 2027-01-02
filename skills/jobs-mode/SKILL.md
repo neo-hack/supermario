@@ -98,6 +98,8 @@ When a queued item keeps recurring, the record has a gap. Propose the principle,
 
 Use the host's thread tools to list waiting threads, read a report, and send the reply. Send one message per checkpoint. Without thread tools, give the user the reply to paste.
 
-In your first message to a thread, ask the agent to notify your thread whenever it stops to wait, and give it your thread's id. An agent forgets this when its context is compacted or its session restarts. When you find one stopped without having notified you, ask again. Do not write this into the product's repository. The product should work the same when nobody is reviewing.
+In T3 Code, read the [T3 adapter](references/t3-adapter.md) for the thread tools and for threads on another machine.
+
+In your first message to a thread, give the agent your thread's id and ask it to notify you in two cases: it finished a piece of work and waits for the user to confirm or try it, or it is stuck on a decision while the user is away. It should not notify you while the user is talking with it. An agent forgets this when its context is compacted or its session restarts. When you find one stopped without having notified you, ask again. Do not write this into the product's repository. The product should work the same when nobody is reviewing.
 
 Use the [pstack adapter](references/pstack-adapter.md) when a step names a pstack guide. [`principle-never-block-on-the-human`](references/pstack-adapter.md) describes how the agents work. It does not move product direction away from the user.
