@@ -15,6 +15,7 @@ A collection of agent skills for documentation, code annotation, visual mockups,
 | [codemermaid](skills/codemermaid/SKILL.md) | Generate interactive multi-page HTML codebase courses with Mermaid diagrams, architecture walkthroughs, and module dependency tutorials. | `:memo:` | ✅ Available |
 | [create-mr](skills/create-mr/SKILL.md) | Create a GitHub pull request from the current branch, respecting project PR templates. | `:twisted_rightwards_arrows:` | ✅ Available |
 | [create-tone](skills/create-tone/SKILL.md) | Learn your voice from your own conversation history and create a personal tone.md for multilingual rewriting. | `:speech_balloon:` | ✅ Available |
+| [design-inspiration](skills/design-inspiration/SKILL.md) | Find and analyze design references on recent.design and posts.design, then return a direction with concrete moves to borrow. Invoke explicitly. | `:art:` | ✅ Available |
 | [docs-code](skills/docs-code/SKILL.md) | Refactor confusing code before adding comments. Keep public contracts and reasons the code cannot express. Defaults to the current diff. | `:bulb:` | ✅ Available |
 | [fast-commit](skills/fast-commit/SKILL.md) | Stage all changes and commit with an automatically selected message. | `:wrench:` | ✅ Available |
 | [fire](skills/fire/SKILL.md) | Investigate dead code and report duplicates. Use [optional pstack guidance](skills/fire/references/dead-code-risk.md) for uncertain cases and [swarm](skills/fire/references/parallel-analysis.md) for parallel checks across packages. Read-only by default. | `:fire:` | ✅ Available |
