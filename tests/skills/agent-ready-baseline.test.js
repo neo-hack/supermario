@@ -49,9 +49,9 @@ function project(t) {
       fs.writeFileSync(results, JSON.stringify(data));
       return inspect('--trunk', 'main', ...args, '--results', results, '--write');
     };
-    function impact(changes, head = git('rev-parse', 'HEAD')) {
+    function impact(changes, head = git('rev-parse', 'HEAD'), scope) {
       const file = path.join(root, 'impact.json');
-      fs.writeFileSync(file, JSON.stringify({ head, changes }));
+      fs.writeFileSync(file, JSON.stringify({ head, scope, changes }));
       return ['--impact', file];
     }
     return { git, write, commit, run, inspect, save, impact, dir };
@@ -86,7 +86,7 @@ test('a full audit only previews the baseline until explicitly saved, then survi
   const data = { head: a.head, checks: a.checks };
   fs.writeFileSync(a.results, JSON.stringify(data));
   const preview = a.inspect('--trunk', 'main', '--results', a.results);
-  assert.equal(preview.version, 1);
+  assert.equal(preview.version, 2);
   assert.equal(a.git('status', '--porcelain'), '');
   assert.deepEqual(a.save(data), preview);
   assert.equal(a.git('ls-files', '--others', '--exclude-standard'), baseline);
@@ -202,7 +202,7 @@ test('each check advances independently, rechecks open findings and retains bloc
 test('a different baseline version requires a new full audit', t => {
   const a = project(t);
   const saved = a.save({ head: a.head, checks: a.checks });
-  a.write(baseline, JSON.stringify({ ...saved, version: 2 }));
+  a.write(baseline, JSON.stringify({ ...saved, version: 999 }));
   a.commit('unknown schema');
   const scope = a.inspect('--diff');
   assert.equal(scope.mode, 'full');
@@ -230,9 +230,9 @@ test('shallow clones, incomplete history, global changes and unknown files force
   a.commit('share');
   const shallow = a.clone('--depth', '1');
   assert.equal(shallow.inspect('--diff').mode, 'full');
-  a.write('src/AGENTS.md', 'new layering rules');
+  a.write('AGENTS.md', 'new layering rules');
   assert.equal(a.inspect().mode, 'full');
-  fs.unlinkSync(path.join(a.dir, 'src/AGENTS.md'));
+  fs.unlinkSync(path.join(a.dir, 'AGENTS.md'));
   a.write('other/new.js', 'new subsystem');
   assert.equal(a.inspect().mode, 'full');
 });
@@ -382,4 +382,270 @@ test('invalid coverage, incomplete scores and blocked first runs never write a b
     assert.equal(a.run('--trunk', 'main', '--results', a.results, '--write').status, 2);
     assert.equal(fs.existsSync(path.join(a.dir, baseline)), false);
   }
+});
+
+const editor = 'packages/editor';
+const ui = 'packages/ui';
+const scopeFlags = ['--scope', editor];
+const isolated = { consumers: [], evidence: 'No callers outside the changed example.' };
+
+function areaChecks(a, dir) {
+  return Object.fromEntries(Object.entries(a.checks).map(([key, row]) => [key, {
+    ...row, paths: [dir + '/'], evidence: 'Replayed the edit in ' + dir,
+  }]));
+}
+
+function workspace(t) {
+  const a = project(t);
+  a.write(ui + '/index.js', 'ui');
+  a.write('apps/web/index.js', 'web');
+  const start = a.commit('workspace');
+  a.checks.examples.paths = ['packages/', 'apps/web/'];
+  a.checks.placement.paths = ['packages/'];
+  const rows = a.save({ head: start, checks: a.checks });
+  a.write(baseline, JSON.stringify({ ...rows, version: 1 }));
+  a.commit('legacy whole-repo audit');
+  return { ...a, start };
+}
+
+function addEditor(a) {
+  a.write(editor + '/package.json', '{"name":"editor"}');
+  a.write(editor + '/index.js', 'editor');
+  return a.commit('add an editor package');
+}
+
+test('a scoped v2 upgrade preserves pending UI edits and traces editor consumers in another clone', t => {
+  const a = workspace(t);
+  a.write(ui + '/index.js', 'unreviewed change');
+  a.commit('edit UI');
+  const head = addEditor(a);
+  const initial = a.inspect('--diff');
+  assert.deepEqual(initial.suggestedScopes, [editor]);
+  assert.equal(initial.mode, 'diff');
+  const focused = a.inspect('--scope', editor + '/', '--diff');
+  assert.equal(focused.scope, editor);
+  assert.equal(focused.mode, 'full');
+  assert.deepEqual(focused.previous, {});
+  assert.equal(focused.recheck.length, 9);
+  const checks = areaChecks(a, editor);
+  const saved = a.save({ head, scope: editor, checks }, ...scopeFlags);
+  assert.equal(saved.version, 2);
+  assert.equal(saved.checks.examples.sha, a.start);
+  assert.equal(saved.checks.examples.scoped[editor].sha, head);
+  a.commit('share scoped verification');
+  const b = a.clone();
+  assert.deepEqual(b.inspect(...scopeFlags).recheck, live);
+  assert.equal(b.inspect('--scope', ui).mode, 'full');
+  const pending = b.inspect();
+  assert.equal(pending.mode, 'incremental');
+  assert.deepEqual(pending.affected.examples, [ui + '/index.js']);
+  assert.equal(pending.needsImpact, true);
+  assert.deepEqual(pending.changed, [editor + '/index.js', editor + '/package.json', ui + '/index.js']);
+  const impact = b.impact({
+    [ui + '/index.js']: isolated, [editor + '/package.json']: isolated,
+    [editor + '/index.js']: { consumers: ['apps/web/index.js'], evidence: 'Web uses the changed API.' },
+  });
+  const global = b.inspect(...impact);
+  assert.deepEqual(global.indirect.examples, ['apps/web/index.js']);
+  assert.ok(!global.reviewScopes.examples);
+  assert.ok(global.recheck.includes('placement'));
+  const updated = b.save({
+    head: global.head, verifiedScopes: global.reviewScopes,
+    checks: Object.fromEntries(global.recheck.map(key => [key, a.checks[key]])),
+  }, ...impact);
+  assert.equal(updated.checks.examples.scoped[editor].sha, head);
+  assert.equal(updated.checks.examples.sha, global.head);
+  assert.equal(updated.checks.enforcement.scoped, undefined);
+  const next = b.commit('refresh the checks that covered UI and the live checks');
+  // The other root rows still predate editor, so its callers remain in scope.
+  assert.deepEqual(b.inspect().changed, [editor + '/index.js', editor + '/package.json']);
+  const full = b.save({ head: next, checks: a.checks }, '--full');
+  assert.equal(full.checks.examples.scoped, undefined);
+  assert.equal(full.checks.examples.sha, next);
+});
+
+test('separate diffs catch a reversion to the root snapshot and a deleted scoped package', t => {
+  const a = workspace(t);
+  a.write(ui + '/index.js', 'v2');
+  const head = a.commit('change an existing package');
+  a.save({ head, scope: ui, checks: areaChecks(a, ui) }, '--scope', ui);
+  a.commit('record UI v2');
+  a.write(ui + '/index.js', 'ui');
+  a.commit('revert UI to its original contents');
+  const reverted = a.inspect('--diff');
+  assert.deepEqual(reverted.affected.examples, [ui + '/index.js']);
+  assert.deepEqual(reverted.reviewScopes.examples, [ui]);
+  assert.deepEqual(a.inspect('--scope', ui).changed, [ui + '/index.js']);
+  const editorHead = addEditor(a);
+  a.save({ head: editorHead, scope: editor, checks: areaChecks(a, editor) }, ...scopeFlags);
+  a.commit('track a second directory');
+  a.git('rm', '-rq', editor);
+  const removed = a.commit('remove editor entirely');
+  const plan = a.inspect();
+  assert.deepEqual(plan.reviewScopes.examples, [editor, ui]);
+  assert.ok(plan.changed.includes(editor + '/package.json'));
+  assert.ok(plan.affected.examples.includes(editor + '/index.js'));
+  const impact = a.impact(Object.fromEntries(plan.changed.map(p => [p, isolated])));
+  const updated = a.save({ head: removed, verifiedScopes: plan.reviewScopes, checks: a.checks }, ...impact);
+  assert.equal(updated.checks.examples.scoped, undefined);
+});
+
+test('scoped results work before a global audit, retry blocked work and preserve sibling findings', t => {
+  const a = project(t);
+  const head = addEditor(a);
+  const checks = areaChecks(a, editor);
+  const first = a.save({ head, scope: editor, checks }, ...scopeFlags);
+  assert.equal(first.checks.examples.sha, undefined);
+  a.commit('start with just editor');
+  assert.equal(a.inspect().mode, 'full');
+  assert.deepEqual(a.inspect(...scopeFlags, '--diff').recheck, live);
+  const shared = a.git('rev-parse', 'HEAD');
+  const blocked = a.save({ head: shared, scope: editor,
+    checks: { ...liveResults(checks), examples: { status: 'blocked' } } }, ...scopeFlags);
+  assert.deepEqual(blocked.checks.examples.scoped[editor], {
+    ...checks.examples, sha: head, blocked: true,
+  });
+  a.commit('record missing access');
+  assert.deepEqual(a.inspect(...scopeFlags, '--diff').recheck, ['examples', ...live]);
+  const other = areaChecks(a, 'src');
+  other.examples.status = 'fail';
+  other.examples.findings = ['Missing example in src'];
+  const updated = a.save({ head: a.git('rev-parse', 'HEAD'), scope: 'src', checks: other }, '--scope', 'src');
+  assert.deepEqual(updated.checks.examples.scoped[editor], blocked.checks.examples.scoped[editor]);
+  a.commit('share another scope');
+  const saved = a.save({ head: a.git('rev-parse', 'HEAD'), scope: editor,
+    checks: { ...liveResults(checks), examples: checks.examples } }, ...scopeFlags);
+  assert.equal(saved.checks.examples.scoped[editor].blocked, undefined);
+  assert.deepEqual(saved.checks.examples.scoped.src.findings, ['Missing example in src']);
+  a.commit('editor recovered');
+  assert.equal(a.inspect().effectiveStatus.examples, 'fail');
+});
+
+test('scoped impact follows both directions across boundaries and remembers an outside producer', t => {
+  const a = workspace(t);
+  const head = addEditor(a);
+  const checks = areaChecks(a, editor);
+  a.save({ head, scope: editor, checks }, ...scopeFlags);
+  a.commit('share');
+  a.write('src/app.js', 'contract');
+  const current = a.commit('change outside editor');
+  const pending = a.inspect(...scopeFlags);
+  assert.equal(pending.needsImpact, true);
+  assert.deepEqual(pending.recheck, live);
+  const changes = {
+    'src/app.js': { consumers: [editor + '/index.js', 'apps/web/index.js'], evidence: 'Both use this API.' },
+  };
+  assert.match(a.run(...scopeFlags, ...a.impact(changes)).stderr, /scope/);
+  const impact = a.impact(changes, current, editor);
+  const expanded = a.inspect(...scopeFlags, ...impact);
+  assert.equal(expanded.recheck.length, 9);
+  assert.deepEqual(expanded.externalConsumers, ['apps/web/index.js']);
+  const saved = a.save({ head: current, scope: editor, checks }, ...scopeFlags, ...impact);
+  assert.ok(saved.checks.examples.scoped[editor].paths.includes('src/app.js'));
+  a.commit('remember dependency');
+  a.write('src/app.js', 'contract v2');
+  assert.deepEqual(a.inspect(...scopeFlags, '--diff').affected.examples, ['src/app.js']);
+  assert.deepEqual(a.inspect().reviewScopes.examples, [editor]);
+  a.write('pnpm-lock.yaml', 'root');
+  assert.equal(a.inspect(...scopeFlags).mode, 'full');
+  assert.equal(a.inspect().mode, 'full');
+});
+
+test('scope paths, overlapping baselines and mismatched results fail closed', t => {
+  const a = workspace(t);
+  const head = addEditor(a);
+  const checks = areaChecks(a, editor);
+  const data = { head, scope: editor, checks };
+  fs.writeFileSync(a.results, JSON.stringify(data));
+  assert.match(a.run('--full', '--results', a.results).stderr, /scope/);
+  fs.writeFileSync(a.results, JSON.stringify({ ...data, scope: ui }));
+  assert.match(a.run(...scopeFlags, '--results', a.results).stderr, /scope/);
+  a.save(data, ...scopeFlags);
+  a.commit('register editor');
+  a.write(editor + '/src/app.js', 'app');
+  a.write(editor + '-old/AGENTS.md', 'different package');
+  fs.symlinkSync(ui, path.join(a.dir, 'link'));
+  assert.match(a.run(...scopeFlags, '--scope', ui).stderr, /one --scope/);
+  for (const dir of ['', '.', '..', 'src/../packages', '.git', 'link', a.dir, 'missing',
+    'src/app.js', 'packages', editor + '/src']) {
+    assert.equal(a.run('--scope', dir).status, 2, dir);
+  }
+  assert.equal(a.inspect('--scope', editor + '-old').scope, editor + '-old');
+  assert.deepEqual(a.inspect(...scopeFlags).affected.examples, [editor + '/src/app.js']);
+  const malformed = JSON.parse(fs.readFileSync(path.join(a.dir, baseline), 'utf8'));
+  malformed.checks.examples.scoped.packages = malformed.checks.examples.scoped[editor];
+  a.write(baseline, JSON.stringify(malformed));
+  const badHead = a.commit('overlapping scope entries');
+  assert.equal(a.inspect().mode, 'full');
+  fs.writeFileSync(a.results, JSON.stringify({ ...data, head: badHead }));
+  assert.equal(a.run(...scopeFlags, '--results', a.results, '--trunk', 'main', '--write').status, 2);
+  assert.equal(a.git('status', '--porcelain'), '');
+});
+
+test('an editor outside every root coverage path still requires consumer tracing after a scoped pass', t => {
+  const a = project(t);
+  a.save({ head: a.head, checks: a.checks });
+  a.commit('only src and tests are covered');
+  const head = addEditor(a);
+  assert.deepEqual(a.inspect().suggestedScopes, [editor]);
+  const checks = areaChecks(a, editor);
+  a.save({ head, scope: editor, checks }, ...scopeFlags);
+  a.commit('editor audited independently');
+  const pending = a.inspect('--diff');
+  assert.deepEqual(pending.recheck, live);
+  assert.equal(pending.needsImpact, true);
+  const impact = a.impact({
+    [editor + '/index.js']: { consumers: ['src/app.js'], evidence: 'App loads this export.' },
+    [editor + '/package.json']: isolated,
+  });
+  const final = a.inspect('--diff', ...impact);
+  assert.ok(final.recheck.includes('examples'));
+  assert.deepEqual(final.indirect.examples, ['src/app.js']);
+  const data = { head: pending.head, checks: a.checks };
+  fs.writeFileSync(a.results, JSON.stringify(data));
+  assert.match(a.run('--diff', ...impact, '--results', a.results).stderr, /verifiedScopes/);
+  const shallow = a.clone('--depth', '1');
+  assert.equal(shallow.inspect(...scopeFlags).mode, 'full');
+  assert.equal(shallow.inspect().mode, 'full');
+});
+
+test('a first blocked scoped check keeps no invented score and a retry only verifies outstanding checks', t => {
+  const a = workspace(t);
+  const head = addEditor(a);
+  const checks = areaChecks(a, editor);
+  const saved = a.save({ head, scope: editor, checks: {
+    ...checks, examples: { status: 'blocked' },
+  } }, ...scopeFlags);
+  assert.equal(saved.checks.examples.sha, a.start);
+  assert.deepEqual(saved.checks.examples.scoped[editor], { blocked: true });
+  const shared = a.commit('share eight complete checks');
+  for (const flags of [[], ['--diff']]) {
+    assert.deepEqual(a.inspect(...scopeFlags, ...flags).recheck, ['examples', ...live]);
+    assert.deepEqual(a.inspect(...flags).reviewScopes.examples, [editor]);
+  }
+  const retry = a.save({ head: shared, scope: editor,
+    checks: { ...liveResults(checks), examples: checks.examples } }, ...scopeFlags);
+  assert.equal(retry.checks.examples.scoped[editor].sha, shared);
+  assert.equal(retry.checks.examples.sha, a.start);
+});
+
+test('a scoped pass leaves global failures open and narrower path lists cannot hide edits', t => {
+  const a = project(t);
+  const head = addEditor(a);
+  a.checks.examples = {
+    ...a.checks.examples, status: 'fail', findings: ['UI still broken'], paths: ['packages/'],
+  };
+  a.save({ head, checks: a.checks });
+  const shared = a.commit('global finding');
+  const checks = areaChecks(a, editor);
+  checks.examples.paths = [editor + '/package.json'];
+  a.save({ head: shared, scope: editor, checks }, ...scopeFlags);
+  a.commit('a pass for editor only');
+  const global = a.inspect();
+  assert.equal(global.effectiveStatus.examples, 'fail');
+  assert.deepEqual(global.previous.examples.findings, ['UI still broken']);
+  a.write(editor + '/index.js', 'new example');
+  assert.deepEqual(a.inspect('--diff').reviewScopes.examples, [editor]);
+  a.write('packages/AGENTS.md', 'new shared rules');
+  assert.ok(a.inspect(...scopeFlags, '--diff').affected.examples.includes('packages/AGENTS.md'));
 });

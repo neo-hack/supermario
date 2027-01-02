@@ -6,7 +6,7 @@ Build the approved scope. Hand verified changes to the operator for merge. Repor
 
 ## Before the first PR
 
-1. Quote the authorization at the top of the implementation log in scratch. Build only the PRs it names. Keep uncommitted planning files out of the implementation commits unless explicitly included.
+1. Quote the authorization at the top of the implementation log in scratch. Build only the PRs it names. For a directory plan, change outside files only when explicitly authorized and listed in the PR boundary. Keep uncommitted planning files out of the implementation commits unless explicitly included.
 2. Run `scripts/repo-facts.sh <trunk>` with the plan's integration branch. Confirm the push state and the red checks on trunk. Record each existing failure, its owner and which PRs depend on the fix.
 3. Confirm no other agent writes to the tree. Give each PR its own worktree.
 

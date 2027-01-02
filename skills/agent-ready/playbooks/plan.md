@@ -2,7 +2,9 @@
 
 Turns audit findings into a target architecture, then a PR plan an owner runs box by box. Writes documents only. No product code changes.
 
-**Inputs.** Handoff in: the audit report. For a standalone plan, run audit steps 2 to 6 in scope. Use those findings for the Now pane of the comparison.
+**Inputs.** Use an audit report for the same HEAD, local edits and directory. Inherit its scope unless the operator selects another. For a standalone plan or a mismatched report, run audit steps 1 to 6 with the requested `--scope` and audit flags. Use those findings for the Now pane of the comparison.
+
+For `$agent-ready plan --scope packages/editor`, name the directory and representative edit in both documents. Keep proposed files inside the directory. List necessary outside changes separately with the file, reason and verification needed. Include them in a PR boundary only when the operator explicitly expands scope. Reading shared configuration or tracing a caller grants no write access.
 
 ## Part A. Target proposal
 

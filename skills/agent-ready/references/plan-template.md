@@ -15,6 +15,7 @@ This plan uses the native format and <local or autopilot-stack> execution. Imple
 
 ## Program
 
+- Audit scope and representative edit. <Whole repo or exact directory, edit and any approved outside files.>
 - Trunk: <branch that holds the code>, at <SHA>, <push status>.
 - Target design: <relative path to the companion Markdown file>. <Key decisions and any setup needed to reproduce the checks.>
 - Delivery: <single PR, independent PRs or dependent chains>. <Merge method and who maintains the branches>.

@@ -2,6 +2,8 @@
 
 Use these defaults with pstack and with the local workflow. Both pages work as local files without a network connection, a plugin or a publishing service.
 
+Name the audited directory or whole repo in each header. In a directory report, show outside callers and integration risks separately from the directory verdict. Use the scoped scratch path from `SKILL.md`.
+
 | Mode | Default output | Location |
 |---|---|---|
 | Audit | `architecture-review-<date>.html` | Scratch, unless the operator requests a repo copy |
