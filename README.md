@@ -37,7 +37,7 @@ Mario Mode picks one playbook per phase by outcome. [Review](skills/mario-mode/p
 
 The [macOS](skills/mario-mode/platforms/macos.md) and [mobile](skills/mario-mode/platforms/mobile.md) guides add platform checks without changing the playbook or its permissions. The Mac guide covers workspaces, launchers, and overlays.
 
-Mario Mode links to shared copies of Less Is More and the [pstack adapter](skills/_shared/pstack-adapter.md). Standalone installs include those two local documents. The agent resolves optional skills such as `macos-design`, `emil-design-eng`, and `improve-animations` by name. See [Optional pstack integration](#optional-pstack-integration).
+Mario Mode links to shared copies of Less Is More and the [pstack adapter](skills/_shared/pstack-adapter.md). Standalone installs include those two local documents. The agent resolves optional skills such as `macos-design`, `emil-design-eng`, `improve-animations`, `ui-research`, and `design-inspiration` by name. See [Optional pstack integration](#optional-pstack-integration).
 
 Use `$mario-mode Review the native macOS experience` for a read-only review. For a targeted fix, try `$mario-mode Restore the original text insertion point when I cancel the launcher.`
 

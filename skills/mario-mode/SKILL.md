@@ -76,6 +76,7 @@ Resolve specialists by name through the host only when needed. If a specialist i
 | Apple interaction principles and Swift implementation | `apple-design` for design principles, `write-swift` for Swift code |
 | Mobile web ergonomics | `mobile-native` |
 | Worst-case data and states | `break-ui` |
+| Visual references and launch or social posts | `design-inspiration` |
 | Unfamiliar patterns or competing directions | `ui-research`, `prototype` |
 | Approved design lessons | `learn-taste` |
 
