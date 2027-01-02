@@ -1,6 +1,6 @@
 interface:
   display_name: "Mario Mode"
-  short_description: "Build, review, and polish web, mobile, and native macOS UI"
+  short_description: "Build, review, and polish web, mobile, native iOS, and native macOS UI"
   default_prompt: "Use $mario-mode to choose a playbook by outcome, apply the relevant platform guidance, and verify the result. Keep reviews read-only."
 policy:
   allow_implicit_invocation: true
