@@ -1,0 +1,6 @@
+interface:
+  display_name: "Red Book"
+  short_description: "Audit and simplify product scope and features"
+  default_prompt: "Use $redbook to select the appropriate product playbook and produce evidence-backed scope decisions."
+policy:
+  allow_implicit_invocation: true

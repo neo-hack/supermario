@@ -26,6 +26,7 @@ A collection of agent skills for documentation, code annotation, visual mockups,
 | [mario-mode](skills/mario-mode/SKILL.md) | Build, review, polish, refactor, redesign, or match a reference across web, Expo, iOS, and macOS, including motion and gesture checks. | `:art:` | ✅ Available |
 | [mockup](skills/mockup/SKILL.md) | Create framed PNG screenshot mockups from images, URLs, or local HTML in Chrome, Safari, iPhone, or iPad frames. | `:camera_flash:` | 🚧 WIP |
 | [qa](skills/qa/SKILL.md) | Systematically QA test a web page with agent-browser, record evidence, and produce Markdown and HTML reports. | `:mag:` | 🚧 WIP |
+| [redbook](skills/redbook/SKILL.md) | Audit product scope and feature necessity, with keep, merge, simplify, defer, and remove recommendations. | `:mag:` | ✅ Available |
 | [request-plan-review](skills/request-plan-review/SKILL.md) | Convert markdown plan/spec files into styled HTML review pages with code highlighting, Mermaid diagrams, inline comments, and a theme toggle. | `:mag:` | ✅ Available |
 | [use-my-tone](skills/use-my-tone/SKILL.md) | Rewrite or translate text in your voice using your existing personal tone.md. | `:speech_balloon:` | ✅ Available |
 | [ux-explore](skills/ux-explore/SKILL.md) | Systematically explore a web page's interactive elements, record interactions, and produce a UX audit report. | `:compass:` | 🚧 WIP |
