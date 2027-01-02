@@ -35,9 +35,9 @@ During implementation, `clean-code` reviews the task's changes once and can fix 
 
 Mario Mode picks one playbook per phase by outcome. [Review](skills/mario-mode/playbooks/review.md) and [Research](skills/mario-mode/playbooks/research.md) are read-only: Review audits existing UI, while Research combines `design-inspiration` for visual direction and `ui-research` for interaction evidence. Changes use [Refactor](skills/mario-mode/playbooks/refactor.md), [Redesign](skills/mario-mode/playbooks/redesign.md), [Build](skills/mario-mode/playbooks/build.md), [Modify](skills/mario-mode/playbooks/modify.md), or [Polish](skills/mario-mode/playbooks/polish.md). An app-wide motion audit uses Review, while a requested motion cleanup uses Polish.
 
-The [macOS](skills/mario-mode/platforms/macos.md) and [mobile](skills/mario-mode/platforms/mobile.md) guides add platform checks without changing the playbook or its permissions. The Mac guide covers workspaces, launchers, and overlays.
+The [iOS](skills/mario-mode/platforms/ios.md), [macOS](skills/mario-mode/platforms/macos.md), and [mobile](skills/mario-mode/platforms/mobile.md) guides add platform checks without changing the playbook or its permissions. The iOS guide covers native iOS architecture, iPhone-framed HTML prototypes, and translating HTML prototypes or web references into native iOS controls; the Mac guide covers workspaces, launchers, and overlays.
 
-Mario Mode links to shared copies of Less Is More and the [pstack adapter](skills/_shared/pstack-adapter.md). Standalone installs include those two local documents. The agent resolves optional skills such as `macos-design`, `emil-design-eng`, `improve-animations`, `ui-research`, and `design-inspiration` by name. See [Optional pstack integration](#optional-pstack-integration).
+Mario Mode links to shared copies of Less Is More, Fewest Steps, Follow the System, and the [pstack adapter](skills/_shared/pstack-adapter.md). Standalone installs include those local documents. The agent resolves optional skills such as `macos-design`, `emil-design-eng`, `improve-animations`, `ui-research`, and `design-inspiration` by name. See [Optional pstack integration](#optional-pstack-integration).
 
 Use `$mario-mode Review the native macOS experience` for a read-only review. For a targeted fix, try `$mario-mode Restore the original text insertion point when I cancel the launcher.`
 
@@ -52,7 +52,7 @@ Each principle answers one question. Invoke it directly or let a workflow read i
 | [principle-check-which-version-was-tested](skills/principle-check-which-version-was-tested/SKILL.md) | Does this result still apply after the latest edits or push? | `agent-ready`, `create-mr`, `fire`, `fix-ci`, `what-have-done` |
 | [principle-diagrams-must-match-code](skills/principle-diagrams-must-match-code/SKILL.md) | What in the implementation supports each arrow? | `codemermaid`, `create-mr`, `maintain-docs`, `what-have-done` |
 | [principle-fewest-steps](skills/principle-fewest-steps/SKILL.md) | How many actions does the most frequent task take? | `jobs-mode`, `mario-mode` |
-| [principle-follow-the-system](skills/principle-follow-the-system/SKILL.md) | Does the app behave like the platform it runs on? | `jobs-mode` |
+| [principle-follow-the-system](skills/principle-follow-the-system/SKILL.md) | Does the app behave like the platform it runs on? | `jobs-mode`, `mario-mode` |
 | [principle-keep-the-reason-behind-the-code](skills/principle-keep-the-reason-behind-the-code/SKILL.md) | If we remove this explanation, will the next maintainer know why the constraint exists? | `clean-code`, `docs-code`, `maintain-notes` |
 | [principle-less-is-more](skills/principle-less-is-more/SKILL.md) | Does this flow need every mode and branch it has? Ask before cutting. | `jobs-mode`, `mario-mode` |
 | [principle-prove-code-is-unused](skills/principle-prove-code-is-unused/SKILL.md) | Could a supported input or consumer still need this code? | `agent-ready`, `clean-code`, `fire` |

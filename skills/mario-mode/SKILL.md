@@ -37,14 +37,15 @@ Read the relevant guide before capturing the baseline or choosing a design. Use 
 
 | Surface | Guide |
 | --- | --- |
+| Native iOS apps (SwiftUI, UIKit) and native iOS surfaces | [iOS](./platforms/ios.md) |
 | Native Mac windows, commands, and the native host of a hybrid app | [macOS](./platforms/macos.md) |
-| Touch-first web, Expo, React Native, or native iOS | [Mobile](./platforms/mobile.md) |
+| Touch-first web, PWA, Expo, or React Native | [Mobile](./platforms/mobile.md) |
 
-Use the web workflow for a website viewed on a Mac. For mixed surfaces, apply each guide only to the part it covers.
+Use the web workflow for a website viewed on a Mac. For Expo or React Native apps targeting iOS, apply both [Mobile](./platforms/mobile.md) and [iOS](./platforms/ios.md). For other mixed surfaces, apply each guide only to the part it covers.
 
 ## Use the right guide
 
-Read [Less Is More](references/less-is-more.md), `DESIGN.md`, `PRODUCT.md`, and the project's tokens and primitives where present. Only redesign may set aside the old visual system during exploration. Keep the product constraints.
+Read [Less Is More](references/less-is-more.md), [Follow the System](references/follow-the-system.md), `DESIGN.md`, `PRODUCT.md`, and the project's tokens and primitives where present. Only redesign may set aside the old visual system during exploration. Keep the product constraints.
 
 Use the [pstack adapter](references/pstack-adapter.md) for linked pstack methods. Read only the guide for the current decision. Keep the selected UI playbook and its approval steps. If a guide is missing, follow the local action in that step. A small visual fix needs no engineering playbook.
 
@@ -74,11 +75,11 @@ Resolve specialists by name through the host only when needed. If a specialist i
 | Layout stability | `fix-layout-shift` |
 | Web or Expo primitives | `pick-ui-library` |
 | Expo animation | `animate-expo` |
-| Apple interaction principles and Swift implementation | `apple-design` for design principles, `write-swift` for Swift code |
+| Apple fluid motion principles and Swift code | `apple-design` for motion physics (web-translated; apply the physics, not CSS/DOM patterns), `write-swift` for Swift code |
 | Mobile web ergonomics | `mobile-native` |
 | Worst-case data and states | `break-ui` |
 | Visual references and launch or social posts | `design-inspiration` |
-| Unfamiliar patterns or competing directions | `ui-research`, `prototype` |
+| Unfamiliar patterns or competing directions | `ui-research`, `prototype` (apply the active platform guide when designing variants and promoting a winner into native UI) |
 | Approved design lessons | `learn-taste` |
 
 ### Optional motion preset
@@ -95,7 +96,7 @@ For multi-step changes use [`principle-sequence-verifiable-units`](references/ps
 | --- | --- |
 | Web | Drive the browser across relevant states, widths, themes, and input modes. |
 | Expo or React Native | Replay the flow and gestures on a matching simulator or device. Flag checks that need hardware. |
-| Native iOS | Capture and inspect every affected state on a native preview, simulator, or device. A build or HTML mockup cannot prove native rendering. |
+| Native iOS | Run the relevant [native checks](./platforms/ios.md#native-verification) on a native preview, simulator, or device. A build or HTML prototype cannot prove native rendering. |
 | Native macOS | Run the relevant [native checks](./platforms/macos.md#native-verification) in the Mac app. Follow the first input after dismissal and on reopening. Limit preview evidence to appearance. |
 
 If the surface is unavailable, identify the unverified states. A failed check stays failed.
